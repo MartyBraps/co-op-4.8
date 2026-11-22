@@ -15,9 +15,11 @@ var pitch : float
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
-	if is_multiplayer_authority():
-		camera.current = true
 
+func _ready() -> void:
+	if is_multiplayer_authority():
+		camera.make_current()
+	else: camera.clear_current()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if !is_multiplayer_authority(): return # don't read inputs if not multiplayer authority
