@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d1cja727da4vw"]
+
+[ext_resource type="Script" uid="uid://bc8uru3sw5qcw" path="res://Scripts/player.gd" id="1_rpqav"]
+[ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_kyqiw"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
+radius = 0.2
+height = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a3k6x"]
+radius = 0.2
+height = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_a3k6x"]
+size = Vector3(0.21972656, 0.078125, 0.19506836)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rpqav"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1556551879]
+script = ExtResource("1_rpqav")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1252289651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=90899339]
+shape = SubResource("CapsuleShape3D_a3k6x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=624043545]
+mesh = SubResource("CapsuleMesh_a3k6x")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1510359171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.305, -0.1)
+material_override = ExtResource("2_kyqiw")
+mesh = SubResource("BoxMesh_a3k6x")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1348284445]
+replication_config = SubResource("SceneReplicationConfig_rpqav")

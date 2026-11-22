@@ -1,0 +1,16 @@
+res://Scenes/empty_world.tscn
+res://addons/godotsteam/editor/updater.tres
+res://Scripts/main.gd
+res://Scenes/Player.tscn
+res://Scenes/main_menu.tscn
+res://Scenes/main_menu.gd
+res://Scenes/player.gd
+res://Scripts/main_menu.gd
+res://Scripts/player.gd
+res://addons/godotsteam/godotsteam.gdextension
+res://addons/godotsteam/godotsteam_plugin.gd
+res://addons/godotsteam/readme.md
+res://addons/godotsteam/editor/updating.gd
+res://addons/godotsteam/editor/updating.tscn
+res://Globals/debug_draw.gd
+res://Resources/Mats/WorldGrid.tres

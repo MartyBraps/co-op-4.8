@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dmqlf1uak8tgy"]
+
+[ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_3pqqo"]
+[ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="1_sya2j"]
+[ext_resource type="PackedScene" uid="uid://d1cja727da4vw" path="res://Scenes/Player.tscn" id="2_8es1h"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_a3k6x"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_a3k6x"]
+size = Vector2(250, 250)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_28flt"]
+
+[sub_resource type="Sky" id="Sky_ds6s2"]
+sky_material = SubResource("ProceduralSkyMaterial_28flt")
+
+[sub_resource type="Environment" id="Environment_0j345"]
+background_mode = 2
+sky = SubResource("Sky_ds6s2")
+tonemap_mode = 4
+tonemap_agx_contrast = 2.0
+
+[node name="World" type="Node3D" unique_id=1856120290]
+script = ExtResource("1_3pqqo")
+player_scene = ExtResource("2_8es1h")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1729059629]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=619958314]
+shape = SubResource("WorldBoundaryShape3D_a3k6x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1539278145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003017962, 0.00094121695, -0.0035560727)
+material_override = ExtResource("1_sya2j")
+mesh = SubResource("PlaneMesh_a3k6x")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
+_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
+spawn_path = NodePath("..")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81235735]
+environment = SubResource("Environment_0j345")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=1033718154]
+transform = Transform3D(1, 0, 0, 0, 0.57966834, 0.81485254, 0, -0.81485254, 0.57966834, 0, 1, 0)
+light_energy = 2.0
+shadow_enabled = true
+sky_mode = 1
