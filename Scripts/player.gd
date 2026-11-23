@@ -41,7 +41,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		yrot = - mouse_x * sensitivity * 0.001
 		pitch = - mouse_y * sensitivity * 0.001
 		
-	if event.is_action_pressed("shoot"):	
+	if event.is_action_pressed("shoot"): ##this isn't synced correctly rn
 		print("bang")
 		var instance := BULLET.instantiate()
 		instance.global_position = camera.global_position ##needs to be gun barrel position also something is wrong with this code
