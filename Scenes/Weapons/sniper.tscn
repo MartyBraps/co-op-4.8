@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://wt8cx8waxnmy"]
+
+[ext_resource type="PackedScene" uid="uid://bdbq2kcpftwxb" path="res://Resources/Models/QuaterniusSniper6 .blend" id="1_hfjfm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0j345"]
+size = Vector3(1.1634521, 0.24353027, 0.060791016)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_hfjfm"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Sniper" type="RigidBody3D" unique_id=1062576974]
+
+[node name="QuaterniusSniper6 " parent="." unique_id=82014817 instance=ExtResource("1_hfjfm")]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1922947278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26295137, 0.0024096966, 0)
+shape = SubResource("BoxShape3D_0j345")
+
+[node name="BarrelMarker" type="Marker3D" parent="." unique_id=26122770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8611092, 0.048429012, 0)
+
+[node name="ScopeMarker" type="Marker3D" parent="." unique_id=1469509036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023233771, 0.09299998, 0)
+
+[node name="HandleMarker" type="Marker3D" parent="." unique_id=998076188]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1403919080]
+replication_config = SubResource("SceneReplicationConfig_hfjfm")

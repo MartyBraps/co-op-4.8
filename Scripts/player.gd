@@ -19,11 +19,15 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if is_multiplayer_authority():
 		camera.make_current()
-	else: camera.clear_current()
+	else: 
+		camera.clear_current()
+		# disable if not mp authority
+		set_process(false)
+		set_physics_process(false)
+		set_process_unhandled_input(false)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if !is_multiplayer_authority(): return # don't read inputs if not multiplayer authority
-	
+
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -34,8 +38,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		
 func _process(_delta: float) -> void:
-	if !is_multiplayer_authority(): return # don't read inputs if not multiplayer authority
-	
+
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -49,8 +52,7 @@ func _process(_delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if !is_multiplayer_authority(): return # don't read inputs if not multiplayer authority
-	
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta

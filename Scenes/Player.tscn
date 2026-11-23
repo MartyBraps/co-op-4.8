@@ -3,16 +3,19 @@
 [ext_resource type="Script" uid="uid://bc8uru3sw5qcw" path="res://Scripts/player.gd" id="1_rpqav"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_kyqiw"]
 
+[sub_resource type="BoxMesh" id="BoxMesh_a3k6x"]
+size = Vector3(0.38867188, 0.1262207, 0.27207947)
+
+[sub_resource type="SphereMesh" id="SphereMesh_a3k6x"]
+radius = 0.28
+height = 0.56
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
-radius = 0.2
-height = 1.0
+radius = 0.28
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_a3k6x"]
-radius = 0.2
-height = 1.0
-
-[sub_resource type="BoxMesh" id="BoxMesh_a3k6x"]
-size = Vector3(0.21972656, 0.078125, 0.19506836)
+radius = 0.28
+height = 1.4770508
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rpqav"]
 properties/0/path = NodePath(".:position")
@@ -32,18 +35,25 @@ properties/3/replication_mode = 1
 script = ExtResource("1_rpqav")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1252289651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=658409933]
+target_position = Vector3(0, 0, -2)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Camera3D" unique_id=1510359171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04810524, -0.13850555)
+material_override = ExtResource("2_kyqiw")
+mesh = SubResource("BoxMesh_a3k6x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Camera3D" unique_id=126514508]
+mesh = SubResource("SphereMesh_a3k6x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=90899339]
 shape = SubResource("CapsuleShape3D_a3k6x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=624043545]
+transform = Transform3D(1, 0, 0, 0, 0.9999988, -0.0015314074, 0, 0.0015314074, 0.9999988, 0, -0.2614743, -0.00040042415)
 mesh = SubResource("CapsuleMesh_a3k6x")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1510359171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.305, -0.1)
-material_override = ExtResource("2_kyqiw")
-mesh = SubResource("BoxMesh_a3k6x")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1348284445]
 replication_config = SubResource("SceneReplicationConfig_rpqav")

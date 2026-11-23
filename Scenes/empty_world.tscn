@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_3pqqo"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="1_sya2j"]
 [ext_resource type="PackedScene" uid="uid://d1cja727da4vw" path="res://Scenes/Player.tscn" id="2_8es1h"]
+[ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/sniper.tscn" id="4_foq1k"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_a3k6x"]
 
@@ -30,7 +31,6 @@ player_scene = ExtResource("2_8es1h")
 shape = SubResource("WorldBoundaryShape3D_a3k6x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1539278145]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003017962, 0.00094121695, -0.0035560727)
 material_override = ExtResource("1_sya2j")
 mesh = SubResource("PlaneMesh_a3k6x")
 
@@ -46,3 +46,6 @@ transform = Transform3D(1, 0, 0, 0, 0.57966834, 0.81485254, 0, -0.81485254, 0.57
 light_energy = 2.0
 shadow_enabled = true
 sky_mode = 1
+
+[node name="Sniper" parent="." unique_id=1062576974 instance=ExtResource("4_foq1k")]
+transform = Transform3D(1, 0, 0, 0, 0.9954427, 0.09536126, 0, -0.09536126, 0.9954427, -0.44637644, 0.43907285, 0.2423597)
