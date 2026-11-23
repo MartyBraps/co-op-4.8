@@ -31,11 +31,12 @@ player_scene = ExtResource("2_8es1h")
 shape = SubResource("WorldBoundaryShape3D_a3k6x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1539278145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010095596, 0.007019639, 0.0055959225)
 material_override = ExtResource("1_sya2j")
 mesh = SubResource("PlaneMesh_a3k6x")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
-_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
+_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw", "uid://dgpbmhwobf5ik")
 spawn_path = NodePath("..")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81235735]
@@ -48,4 +49,10 @@ shadow_enabled = true
 sky_mode = 1
 
 [node name="Sniper" parent="." unique_id=1062576974 instance=ExtResource("4_foq1k")]
-transform = Transform3D(1, 0, 0, 0, 0.9954427, 0.09536126, 0, -0.09536126, 0.9954427, -0.44637644, 0.43907285, 0.2423597)
+transform = Transform3D(1, 0, 0, 0, 0.9954427, 0.09536126, 0, -0.09536126, 0.9954427, -0.44637644, 1.2125622, -1.0576403)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=978817717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+material_override = ExtResource("1_sya2j")
+use_collision = true
+size = Vector3(2, 1, 1)

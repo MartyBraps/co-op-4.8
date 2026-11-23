@@ -1,3 +1,9 @@
 res://Scenes/Player.tscn
 res://addons/godotsteam/editor/updater.tres
 res://Scenes/Weapons/sniper.tscn
+res://Scenes/camera_3d.gd
+res://Scripts/player.gd
+res://Scenes/interpolation-fix.gd
+res://Scenes/empty_world.tscn
+res://Scenes/Weapons/bullet.tscn
+res://Scripts/bullet.gd

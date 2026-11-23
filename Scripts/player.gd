@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
-@onready var camera: Camera3D = $Camera3D
+@onready var camera: Camera3D = $head/Camera3D
+
+const BULLET = preload("uid://dgpbmhwobf5ik")
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -12,6 +14,9 @@ var mouse_x : float
 var mouse_y : float
 var yrot : float
 var pitch : float
+
+var gun_equipped : bool
+var equipped_item : PackedScene
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -35,6 +40,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		mouse_y = event.get_relative().y
 		yrot = - mouse_x * sensitivity * 0.001
 		pitch = - mouse_y * sensitivity * 0.001
+		
+	if event.is_action_pressed("shoot"):
+		print("bang")
+		var instance := BULLET.instantiate()
+		instance.global_position = camera.global_position ##needs to be gun barrel position also something is wrong with this code
+		instance.barrel_basis = camera.global_basis #needs to be gun barrel basis
+		
+		get_tree().root.call_deferred("add_child", instance)
 		
 		
 func _process(_delta: float) -> void:

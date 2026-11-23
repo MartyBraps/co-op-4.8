@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1795401811
+::res://::1795404732
 icon.svg::CompressedTexture2D::7043626045145267625::1795332230::1795332244::1::::<><><>0<>0<>f5f5424249e932f949b135d8a16d96d0<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://addons/::1795320366
 ::res://addons/godotsteam/::1795332230
@@ -9,8 +9,8 @@ license.md::TextFile::-1::1795332230::0::1::::<><><>0<>0<><>::
 plugin.cfg::TextFile::-1::1795332230::0::1::::<><><>0<>0<><>::
 readme.md::TextFile::-1::1795332230::0::1::::<><><>0<>0<><>::
 ::res://addons/godotsteam/androidarm64/::1795332230
-::res://addons/godotsteam/editor/::1795393630
-updater.tres::Theme::3010334859058173464::1795393630::0::1::::<><><>0<>0<><>::
+::res://addons/godotsteam/editor/::1795401833
+updater.tres::Theme::3010334859058173464::1795401833::0::1::::<><><>0<>0<><>::
 updating.gd::GDScript::6963905025587561942::1795332230::0::1::::<>PopupPanel<><>0<>1<><>::
 updating.tscn::PackedScene::4844468035779095226::1795332230::0::1::::<><><>0<>0<><>::uid://bi5h1mi6a0inw::::res://addons/godotsteam/editor/updater.tres<>uid://c6hmq7cphoksk::::res://addons/godotsteam/editor/updating.gd
 ::res://addons/godotsteam/linux32/::1795332230
@@ -29,13 +29,15 @@ QuaterniusSniper6 .blend::PackedScene::2600071809693049903::1795394392::17953944
 ::res://Resources/Textures/::1795394140
 sniper-scope-alpha.png::CompressedTexture2D::547200939086818328::1795394139::1795394140::1::::<><><>0<>0<>b6a1135c6ccae4239577e6cd304594a9<>res://.godot/imported/sniper-scope-alpha.png-ca3952e034905733d6c974340b3cc5a3.ctex::
 texture_02.png::CompressedTexture2D::6099085897055962968::1795332229::1795332244::1::::<><><>0<>0<>e73b6f2c80c53f05fdd3026d1ca3fb61<>res://.godot/imported/texture_02.png-4b8127a5c2d45562148e4af73418e601.s3tc.ctex::
-::res://Scenes/::1795399405
+::res://Scenes/::1795404732
 empty_world.tscn::PackedScene::8035236431208478424::1795395180::0::1::::<><><>0<>0<><>::uid://c47icl3ukgv05::::res://Scripts/main.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres<>uid://d1cja727da4vw::::res://Scenes/Player.tscn<>uid://wt8cx8waxnmy::::res://Scenes/Weapons/sniper.tscn
 main_menu.tscn::PackedScene::1315127359541393960::1795332229::0::1::::<><><>0<>0<><>::uid://b8q6002nqnqxq::::res://Scripts/main_menu.gd
-Player.tscn::PackedScene::8988848918026063556::1795399405::0::1::::<><><>0<>0<><>::uid://bc8uru3sw5qcw::::res://Scripts/player.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres
-::res://Scenes/Weapons/::1795397500
-sniper.tscn::PackedScene::1585386229729049116::1795397500::0::1::::<><><>0<>0<><>::uid://bdbq2kcpftwxb::::res://Resources/Models/QuaterniusSniper6 .blend
-::res://Scripts/::1795398443
+Player.tscn::PackedScene::8988848918026063556::1795404734::0::1::::<><><>0<>0<><>::uid://bc8uru3sw5qcw::::res://Scripts/player.gd<>uid://dk7foyildx2pc::::res://Scripts/camera_3d.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres<>uid://bvaf3cjti0yhi::::res://Scenes/interpolation-fix.gd
+::res://Scenes/Weapons/::1795402977
+sniper.tscn::PackedScene::1585386229729049116::1795402977::0::1::::<><><>0<>0<><>::uid://bdbq2kcpftwxb::::res://Resources/Models/QuaterniusSniper6 .blend
+::res://Scripts/::1795404732
+camera_3d.gd::GDScript::7927540435091613876::1795404232::0::1::::<>Camera3D<><>0<>0<><>::
 main.gd::GDScript::6874867850482703636::1795332229::0::1::::<>Node3D<><>0<>0<><>::
 main_menu.gd::GDScript::4737610794842553894::1795332229::0::1::::<>Control<><>0<>0<><>::
-player.gd::GDScript::2596168629774812202::1795398443::0::1::::<>CharacterBody3D<><>0<>0<><>::
+player.gd::GDScript::2596168629774812202::1795403558::0::1::::<>CharacterBody3D<><>0<>0<><>::
+interpolation-fix.gd::GDScript::3860740107109864894::1795404627::0::1::::<>MeshInstance3D<><>0<>0<><>::
