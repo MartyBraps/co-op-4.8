@@ -36,7 +36,7 @@ material_override = ExtResource("1_sya2j")
 mesh = SubResource("PlaneMesh_a3k6x")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
-_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw", "uid://dgpbmhwobf5ik")
+_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
 spawn_path = NodePath("..")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81235735]
