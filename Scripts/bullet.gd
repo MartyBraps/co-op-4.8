@@ -4,15 +4,19 @@ extends Node3D
 
 @export var muzzle_velocity : float = 200.0
 @export var life_time : float = 3.0
-#DEBUG
-@export var resolution : int = 3 # number of raycasts per arc
 
 var barrel_basis : Basis
 var gravity := 9.8
-#var air_resistance #will help control arcs
+var air_resistance : float
+var mass : float
+var owner_ID : int
 
+var last_pos : Vector3
+var current_speed : float
 var current_lifetime := 0.0
 var current_interval := 0.0
+#DEBUG
+@export var resolution : int = 3 # number of raycasts per arc
 var last_debug_pos
 
 func _ready() -> void:
@@ -22,16 +26,7 @@ func _ready() -> void:
 		global_basis = barrel_basis
 	
 func _physics_process(delta: float) -> void:
-	## Raycast bullets with gravity and travel time that don't miss because of physics tickrate:
-	## Every frame we: 
-	## - set a new target for the raycast
-	## - see if it hits anything
-	## - if it hits something, get the hit normal and distance, then calculate the new angle and add the lost distance to the ricochet
-	## - penetrable materials can be done as wells 
-	## - if it hits something that can take damage, apply damage
-	## - if no hit, continue on taking into account air resistance and gravity
-	## we calculate the current "velocity" ourselves each frame
-	
+
 	current_lifetime += delta
 	var raycast = RayCast3D.new()
 	var target = -barrel_basis.z * muzzle_velocity * delta
