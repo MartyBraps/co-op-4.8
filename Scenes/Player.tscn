@@ -56,6 +56,9 @@ mesh = SubResource("BoxMesh_a3k6x")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="head/Camera3D" unique_id=126514508]
 mesh = SubResource("SphereMesh_a3k6x")
 
+[node name="BulletSpawnpoint" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.148, -1.007)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=90899339]
 shape = SubResource("CapsuleShape3D_a3k6x")
 

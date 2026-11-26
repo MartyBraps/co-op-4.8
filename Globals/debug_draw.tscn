@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bic03a3rcwk4r"]
+
+[ext_resource type="Script" uid="uid://ike8dr4cwh1m" path="res://Globals/debug_draw.gd" id="1_1cpu5"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4g5cr"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+disable_receive_shadows = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ckhy6"]
+
+[node name="DebugDraw" type="Node" unique_id=75305651]
+script = ExtResource("1_1cpu5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=200634821]
+material_override = SubResource("StandardMaterial3D_4g5cr")
+cast_shadow = 0
+mesh = SubResource("ImmediateMesh_ckhy6")

@@ -1,7 +1,7 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1795404732
+::res://::1795712019
 icon.svg::CompressedTexture2D::7043626045145267625::1795332230::1795332244::1::::<><><>0<>0<>f5f5424249e932f949b135d8a16d96d0<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://addons/::1795320366
+::res://addons/::1795710302
 ::res://addons/godotsteam/::1795332230
 godotsteam.gdextension::GDExtension::6945652237728916506::1795332230::0::1::::<><><>0<>0<><>::
 godotsteam_plugin.gd::GDScript::3760372618818852495::1795332230::0::1::::GodotSteamPlugin<>EditorPlugin<><>0<>1<><>::
@@ -9,8 +9,8 @@ license.md::TextFile::-1::1795332230::0::1::::<><><>0<>0<><>::
 plugin.cfg::TextFile::-1::1795332230::0::1::::<><><>0<>0<><>::
 readme.md::TextFile::-1::1795332230::0::1::::<><><>0<>0<><>::
 ::res://addons/godotsteam/androidarm64/::1795332230
-::res://addons/godotsteam/editor/::1795401833
-updater.tres::Theme::3010334859058173464::1795401833::0::1::::<><><>0<>0<><>::
+::res://addons/godotsteam/editor/::1795709979
+updater.tres::Theme::3010334859058173464::1795709979::0::1::::<><><>0<>0<><>::
 updating.gd::GDScript::6963905025587561942::1795332230::0::1::::<>PopupPanel<><>0<>1<><>::
 updating.tscn::PackedScene::4844468035779095226::1795332230::0::1::::<><><>0<>0<><>::uid://bi5h1mi6a0inw::::res://addons/godotsteam/editor/updater.tres<>uid://c6hmq7cphoksk::::res://addons/godotsteam/editor/updating.gd
 ::res://addons/godotsteam/linux32/::1795332230
@@ -18,26 +18,31 @@ updating.tscn::PackedScene::4844468035779095226::1795332230::0::1::::<><><>0<>0<
 ::res://addons/godotsteam/linuxarm64/::1795332230
 ::res://addons/godotsteam/osx/::1795332230
 ::res://addons/godotsteam/win32/::1795332230
-::res://addons/godotsteam/win64/::1795401808
-::res://Globals/::1795332229
-debug_draw.gd::GDScript::7886096710176938327::1795332229::0::1::::<>Node<><>0<>0<><>::
+::res://addons/godotsteam/win64/::1795712016
+::res://Globals/::1795711131
+debug_draw.gd::GDScript::582456510967683404::1795710339::0::1::::<>Node<><>0<>0<><>::
+debug_draw.tscn::PackedScene::2953628159384454147::1795711131::0::1::::<><><>0<>0<><>::uid://ike8dr4cwh1m::::res://Globals/debug_draw.gd
 ::res://Resources/::1795393368
-::res://Resources/Mats/::1795394885
+::res://Resources/Mats/::1795709979
+bullet.tres::VisualShader::805695716186573286::1795709979::0::1::::<><><>0<>0<><>::
+particle_bullet.tres::ShaderMaterial::4429867136146619987::1795709979::0::1::::<><><>0<>0<><>::
 WorldGrid.tres::StandardMaterial3D::2508921915487830628::1795394885::0::1::::<><><>0<>0<><>::uid://cs5pb3ae60yjo::::res://Resources/Textures/texture_02.png
 ::res://Resources/Models/::1795394402
 QuaterniusSniper6 .blend::PackedScene::2600071809693049903::1795394392::1795394402::1::::<><><>0<>0<>6a9b2618f2793347cf68ab98c827bb28<>res://.godot/imported/QuaterniusSniper6 .blend-44b79e47fd531052e7a0e4e035f970ad.scn::
 ::res://Resources/Textures/::1795394140
 sniper-scope-alpha.png::CompressedTexture2D::547200939086818328::1795394139::1795394140::1::::<><><>0<>0<>b6a1135c6ccae4239577e6cd304594a9<>res://.godot/imported/sniper-scope-alpha.png-ca3952e034905733d6c974340b3cc5a3.ctex::
 texture_02.png::CompressedTexture2D::6099085897055962968::1795332229::1795332244::1::::<><><>0<>0<>e73b6f2c80c53f05fdd3026d1ca3fb61<>res://.godot/imported/texture_02.png-4b8127a5c2d45562148e4af73418e601.s3tc.ctex::
-::res://Scenes/::1795404732
-empty_world.tscn::PackedScene::8035236431208478424::1795395180::0::1::::<><><>0<>0<><>::uid://c47icl3ukgv05::::res://Scripts/main.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres<>uid://d1cja727da4vw::::res://Scenes/Player.tscn<>uid://wt8cx8waxnmy::::res://Scenes/Weapons/sniper.tscn
+::res://Scenes/::1795630178
+empty_world.tscn::PackedScene::8035236431208478424::1795630178::0::1::::<><><>0<>0<><>::uid://c47icl3ukgv05::::res://Scripts/main.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres<>uid://d1cja727da4vw::::res://Scenes/Player.tscn<>uid://wt8cx8waxnmy::::res://Scenes/Weapons/sniper.tscn
 main_menu.tscn::PackedScene::1315127359541393960::1795332229::0::1::::<><><>0<>0<><>::uid://b8q6002nqnqxq::::res://Scripts/main_menu.gd
-Player.tscn::PackedScene::8988848918026063556::1795404734::0::1::::<><><>0<>0<><>::uid://bc8uru3sw5qcw::::res://Scripts/player.gd<>uid://dk7foyildx2pc::::res://Scripts/camera_3d.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres<>uid://bvaf3cjti0yhi::::res://Scenes/interpolation-fix.gd
-::res://Scenes/Weapons/::1795402977
-sniper.tscn::PackedScene::1585386229729049116::1795402977::0::1::::<><><>0<>0<><>::uid://bdbq2kcpftwxb::::res://Resources/Models/QuaterniusSniper6 .blend
-::res://Scripts/::1795404732
+Player.tscn::PackedScene::8988848918026063556::1795629943::0::1::::<><><>0<>0<><>::uid://bc8uru3sw5qcw::::res://Scripts/player.gd<>uid://dk7foyildx2pc::::res://Scripts/camera_3d.gd<>uid://bb0ltvp0bx37m::::res://Resources/Mats/WorldGrid.tres<>uid://bvaf3cjti0yhi::::res://Scripts/interpolation-fix.gd
+::res://Scenes/Weapons/::1795711973
+bullet.tscn::PackedScene::7611443328024831242::1795711973::0::1::::<><><>0<>0<><>::uid://mwl6070bt3i8::::res://Scripts/bullet.gd<>uid://b4d4i81ypywj0::::res://Resources/Mats/particle_bullet.tres
+sniper.tscn::PackedScene::1585386229729049116::1795405549::0::1::::<><><>0<>0<><>::uid://bdbq2kcpftwxb::::res://Resources/Models/QuaterniusSniper6 .blend
+::res://Scripts/::1795711950
+bullet.gd::GDScript::888407044432682857::1795711950::0::1::::<>Node3D<><>0<>0<><>::
 camera_3d.gd::GDScript::7927540435091613876::1795404232::0::1::::<>Camera3D<><>0<>0<><>::
+interpolation-fix.gd::GDScript::3860740107109864894::1795404627::0::1::::<>MeshInstance3D<><>0<>0<><>::
 main.gd::GDScript::6874867850482703636::1795332229::0::1::::<>Node3D<><>0<>0<><>::
 main_menu.gd::GDScript::4737610794842553894::1795332229::0::1::::<>Control<><>0<>0<><>::
-player.gd::GDScript::2596168629774812202::1795403558::0::1::::<>CharacterBody3D<><>0<>0<><>::
-interpolation-fix.gd::GDScript::3860740107109864894::1795404627::0::1::::<>MeshInstance3D<><>0<>0<><>::
+player.gd::GDScript::2596168629774812202::1795710094::0::1::::<>CharacterBody3D<><>0<>0<><>::

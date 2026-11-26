@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://bjanwujye83eg"]
+
+[sub_resource type="GDScript" id="GDScript_m1elj"]
+script/source = "extends Node
+
+@onready var draw_debug: MeshInstance3D = $MeshInstance3D
+@export var show_debug_draw := true
+
+func _physics_process(delta: float) -> void:
+	if show_debug_draw == false:
+		draw_debug.hide()
+	else:
+		draw_debug.show()
+	#clear()
+
+func draw_line(point_a: Vector3, point_b: Vector3, color:Color = Color.RED):
+	if point_a.is_equal_approx(point_b):
+		return
+	if draw_debug.mesh is ImmediateMesh:
+		draw_debug.mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+		draw_debug.mesh.surface_set_color(color)
+		
+		draw_debug.mesh.surface_add_vertex(point_a)
+		draw_debug.mesh.surface_add_vertex(point_b)
+		
+		draw_debug.mesh.surface_end()
+
+func draw_line_relative(point_a: Vector3, point_b: Vector3, color: Color = Color.RED):
+	draw_line(point_a, point_a + point_b, color)
+
+func clear():
+	if draw_debug.mesh is ImmediateMesh:
+		draw_debug.mesh.clear_surfaces()
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4g5cr"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+disable_receive_shadows = true
+
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_ckhy6"]
+
+[node name="DebugDraw" type="Node" unique_id=885198819]
+script = SubResource("GDScript_m1elj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=374431238]
+material_override = SubResource("StandardMaterial3D_4g5cr")
+cast_shadow = 0
+mesh = SubResource("ImmediateMesh_ckhy6")

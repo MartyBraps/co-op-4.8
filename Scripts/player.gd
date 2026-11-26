@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 @onready var camera: Camera3D = $head/Camera3D
+@onready var bullet_spawnpoint: Marker3D = $head/Camera3D/BulletSpawnpoint
 
 const BULLET = preload("uid://dgpbmhwobf5ik")
 
@@ -41,14 +42,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		yrot = - mouse_x * sensitivity * 0.001
 		pitch = - mouse_y * sensitivity * 0.001
 		
-	if event.is_action_pressed("shoot"): ##this isn't synced correctly rn
-		print("bang")
-		var instance := BULLET.instantiate()
-		instance.global_position = camera.global_position ##needs to be gun barrel position also something is wrong with this code
-		instance.barrel_basis = camera.global_basis #needs to be gun barrel basis
-		
-		get_tree().root.call_deferred("add_child", instance)
-		
 		
 func _process(_delta: float) -> void:
 
@@ -62,7 +55,14 @@ func _process(_delta: float) -> void:
 	yrot = 0.0
 	pitch = 0.0
 	
-
+	if Input.is_action_just_pressed("shoot"):
+		var bullet := BULLET.instantiate()
+		add_child(bullet)
+		bullet.barrel_basis = bullet_spawnpoint.global_basis
+		bullet.global_transform.origin = bullet_spawnpoint.global_transform.origin
+		bullet.top_level = true
+		#DEBUG
+		bullet.last_debug_pos = bullet.global_position
 
 func _physics_process(delta: float) -> void:
 
