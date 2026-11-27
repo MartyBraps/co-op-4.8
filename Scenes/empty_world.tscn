@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_3pqqo"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="1_sya2j"]
-[ext_resource type="PackedScene" uid="uid://s0b7qr02i5km" path="res://Scenes/main_menu.tscn" id="2_2qxwb"]
 [ext_resource type="PackedScene" uid="uid://d1cja727da4vw" path="res://Scenes/Player.tscn" id="2_8es1h"]
 [ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/sniper.tscn" id="4_foq1k"]
 
@@ -32,7 +31,6 @@ tonemap_agx_contrast = 2.0
 
 [node name="World" type="Node3D" unique_id=1856120290]
 script = ExtResource("1_3pqqo")
-main_menu = ExtResource("2_2qxwb")
 player_scene = ExtResource("2_8es1h")
 
 [node name="PlayerSpawner" type="Marker3D" parent="." unique_id=1192983679]

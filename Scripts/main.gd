@@ -1,6 +1,7 @@
 extends Node3D
 
-@export var main_menu: PackedScene
+const MAIN_MENU = preload("uid://s0b7qr02i5km")
+
 @export var player_scene: PackedScene
 @onready var player_spawner: Marker3D = %PlayerSpawner
 
@@ -17,11 +18,12 @@ var spawn_radius := 5.0
 
 var is_host : bool = false
 var is_joining : bool = false
+var main_menu : Control
 
 func _ready() -> void:
 	#add main menu to tree
-	var mm=  main_menu.instantiate()
-	add_child(mm)
+	main_menu =  MAIN_MENU.instantiate()
+	add_child(main_menu)
 	#connect main menu signals to main functions
 	main_menu.host_button.connect(on_host_button_pressed)
 	main_menu.join_button.connect(on_join_button_pressed)

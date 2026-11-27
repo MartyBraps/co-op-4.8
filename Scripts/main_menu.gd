@@ -1,8 +1,8 @@
 extends Control
 
-@onready var host: Button = $MarginContainer/CenterContainer/VBoxContainer/HostButton
-@onready var join: Button = $MarginContainer/CenterContainer/VBoxContainer/JoinButton
-@onready var line_edit: LineEdit = $MarginContainer/CenterContainer/VBoxContainer/LineEdit
+@onready var host: Button = $MarginContainer/CenterContainer/LobbyList/HostButton
+@onready var join: Button = $MarginContainer/CenterContainer/LobbyList/JoinButton
+@onready var line_edit: LineEdit = $MarginContainer/CenterContainer/LobbyList/LineEdit
 @onready var lobby_list: VBoxContainer = $MarginContainer/CenterContainer/LobbyList
 
 signal host_button

@@ -7,3 +7,5 @@ res://Scripts/bullet.gd
 res://Scripts/main.gd
 res://Scenes/main_menu.tscn
 res://Scripts/main_menu.gd
+res://Scripts/player.gd
+res://Scenes/Player.tscn
