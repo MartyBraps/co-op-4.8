@@ -2,21 +2,24 @@ extends Node3D
 
 @onready var lifespan: Timer = $lifespan
 
-@export var muzzle_speed : float = 20.0
+@export var muzzle_speed : float = 200.0
 @export var life_time : float = 3.0
+var max_ricochets : int = 3
 
+var owner_ID : int
 var raycast : RayCast3D
 var barrel_basis : Basis
 var gravity := 9.8
 var air_resistance : float
 var mass : float
-var owner_ID : int
 
-var last_pos : Vector3
 var current_speed : float
 var current_direction : Vector3
+
 var current_lifetime := 0.0
 var current_interval := 0.0
+var ricochet_count : int = 0
+var penetrated : bool = false
 #DEBUG
 @export var resolution : int = 16 # number of debug-lines per arc
 var last_debug_pos
@@ -26,8 +29,6 @@ func _ready() -> void:
 	if is_multiplayer_authority():
 		
 		current_direction = barrel_basis.z 
-		print(current_direction)
-		print(barrel_basis)
 		current_speed = muzzle_speed
 		
 		raycast = RayCast3D.new()
@@ -39,14 +40,20 @@ func _physics_process(delta: float) -> void:
 
 	current_lifetime += delta
 	
-	var target = current_direction * current_speed * delta 
-	var grav_velocity = gravity * current_lifetime
-	target.y -= grav_velocity * delta #add gravity
+	
+	var current_vel := (current_direction * current_speed)
+	var new_vel = current_vel - Vector3(0.0, gravity * delta, 0.0)
+	current_direction = new_vel.normalized()
+	
+	var target = current_vel * delta
 	raycast.target_position = target
 	
 	#DEBUG
 	if current_lifetime - current_interval > life_time/resolution:
-		DebugDraw.draw_line(last_debug_pos, self.global_position, Color.RED)
+		if ricochet_count:
+			DebugDraw.draw_line(last_debug_pos, self.global_position, Color.ORANGE)
+		else: 
+			DebugDraw.draw_line(last_debug_pos, self.global_position, Color.RED)
 		current_interval += life_time/resolution
 		last_debug_pos = self.global_position
 	#END DEBUG
@@ -56,23 +63,27 @@ func _physics_process(delta: float) -> void:
 		raycast.force_raycast_update()
 
 		if raycast.is_colliding():
-			print("collided with: ", raycast.get_collider())
-			
-			var dist_traveled := (global_position - raycast.get_collision_point()).length()
-			var dist_remaining : float = raycast.target_position.length() - dist_traveled
-			var hit_normal := raycast.get_collision_normal()
-			print("hit normal: ", hit_normal)
-			var new_dir = current_direction.bounce(hit_normal)  #bounce calculated with unit vector then scaled with distance remaining
-			print("new_dir type: ", typeof(new_dir))
-			
-			#raycast.target_position = target
-			#global_position = raycast.get_collision_point()
-			#raycast.force_raycast_update()
-			self.queue_free() #eventually only if there is no ricochet or penetration
-			
-	
-	#move bullet and raycast to next position
-	global_transform.origin += target
+			print("collided with: ", raycast.get_collider()) 
+			if ricochet_count < max_ricochets:
+				ricochet_count += 1
+				var dist_traveled := (global_position - raycast.get_collision_point()).length()
+				var dist_remaining : float = raycast.target_position.length() - dist_traveled
+				var hit_normal := raycast.get_collision_normal()
+				var new_dir = current_direction.bounce(hit_normal)  #bounce calculated with unit vector then scaled with distance remaining
+				#recast after ricochet to complete distance
+				current_direction = new_dir
+				global_position = raycast.get_collision_point() #move bullet to hit position
+				raycast.position = raycast.get_collision_point() #move raycast to hit position
+				raycast.target_position = new_dir * dist_remaining
+				raycast.force_raycast_update()
+				DebugDraw.draw_line_relative(raycast.global_position, new_dir, Color.HOT_PINK)
+				global_position += new_dir * dist_remaining
+			else:
+				print("ricocheted this many:", ricochet_count)
+				self.queue_free()
+		else:
+			#move bullet and raycast to next position
+			global_transform.origin += target
 
 func _on_lifespan_timeout() -> void:
 	call_deferred("queue_free")

@@ -5,7 +5,7 @@ const MAIN_MENU = preload("uid://s0b7qr02i5km")
 @export var player_scene: PackedScene
 @onready var player_spawner: Marker3D = %PlayerSpawner
 
-var use_steam:= false
+@export var use_steam:= false
 
 var lobby_id : int = 0
 var steam_peer : SteamMultiplayerPeer
