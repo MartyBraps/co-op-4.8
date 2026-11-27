@@ -16,7 +16,7 @@ var current_speed : float
 var current_lifetime := 0.0
 var current_interval := 0.0
 #DEBUG
-@export var resolution : int = 3 # number of raycasts per arc
+@export var resolution : int = 8 # number of lines per arc
 var last_debug_pos
 
 func _ready() -> void:

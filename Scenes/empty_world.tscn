@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_3pqqo"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="1_sya2j"]
+[ext_resource type="PackedScene" uid="uid://s0b7qr02i5km" path="res://Scenes/main_menu.tscn" id="2_2qxwb"]
 [ext_resource type="PackedScene" uid="uid://d1cja727da4vw" path="res://Scenes/Player.tscn" id="2_8es1h"]
 [ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/sniper.tscn" id="4_foq1k"]
 
@@ -31,7 +32,12 @@ tonemap_agx_contrast = 2.0
 
 [node name="World" type="Node3D" unique_id=1856120290]
 script = ExtResource("1_3pqqo")
+main_menu = ExtResource("2_2qxwb")
 player_scene = ExtResource("2_8es1h")
+
+[node name="PlayerSpawner" type="Marker3D" parent="." unique_id=1192983679]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
 
 [node name="Box" type="StaticBody3D" parent="." unique_id=1639698915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
@@ -53,10 +59,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010095596, 0.007019639, 0.
 material_override = ExtResource("1_sya2j")
 mesh = SubResource("PlaneMesh_a3k6x")
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
-_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw", "uid://dgpbmhwobf5ik")
-spawn_path = NodePath("..")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=81235735]
 environment = SubResource("Environment_0j345")
 
@@ -68,3 +70,7 @@ sky_mode = 1
 
 [node name="Sniper" parent="." unique_id=1062576974 instance=ExtResource("4_foq1k")]
 transform = Transform3D(1, 0, 0, 0, 0.9954427, 0.09536126, 0, -0.09536126, 0.9954427, -0.44637644, 1.2125622, -1.0576403)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
+_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw", "uid://dgpbmhwobf5ik")
+spawn_path = NodePath("..")

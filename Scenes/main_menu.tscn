@@ -27,23 +27,23 @@ theme_override_constants/margin_bottom = 24
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=710619445]
+[node name="LobbyList" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=710619445]
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="HostButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1571537064]
+[node name="HostButton" type="Button" parent="MarginContainer/CenterContainer/LobbyList" unique_id=1571537064]
 layout_mode = 2
 text = "Host"
 
-[node name="JoinButton" type="Button" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1889229755]
+[node name="JoinButton" type="Button" parent="MarginContainer/CenterContainer/LobbyList" unique_id=1889229755]
 layout_mode = 2
 disabled = true
 text = "Join"
 
-[node name="LineEdit" type="LineEdit" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=1984635124]
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/CenterContainer/LobbyList" unique_id=1984635124]
 layout_mode = 2
 placeholder_text = "lobby ID"
 
-[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/HostButton" to="." method="mm_host_button_pressed"]
-[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/JoinButton" to="." method="mm_join_button_pressed"]
-[connection signal="text_changed" from="MarginContainer/CenterContainer/VBoxContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="MarginContainer/CenterContainer/LobbyList/HostButton" to="." method="mm_host_button_pressed"]
+[connection signal="pressed" from="MarginContainer/CenterContainer/LobbyList/JoinButton" to="." method="mm_join_button_pressed"]
+[connection signal="text_changed" from="MarginContainer/CenterContainer/LobbyList/LineEdit" to="." method="_on_line_edit_text_changed"]

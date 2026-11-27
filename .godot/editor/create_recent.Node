@@ -1,10 +1,10 @@
+Marker3D
 Area3D
 Node3D
 MeshInstance3D
 CollisionShape3D
 StaticBody3D
 GPUParticles3D
-Marker3D
 Camera3D
 RigidBody3D
 MultiplayerSynchronizer
@@ -12,4 +12,3 @@ Timer
 CSGPolygon3D
 CSGBox3D
 RayCast3D
-DirectionalLight3D
