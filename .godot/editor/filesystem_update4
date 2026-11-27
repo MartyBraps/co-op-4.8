@@ -2,9 +2,3 @@ res://Scenes/Weapons/bullet.tscn
 res://addons/godotsteam/editor/updater.tres
 res://Resources/Mats/particle_bullet.tres
 res://Resources/Mats/bullet.tres
-res://Scripts/bullet.gd
-res://Globals/debug_draw.tscn
-res://Globals/debug_draw.gd
-res://Scripts/player.gd
-res://Scenes/Player.tscn
-res://Scenes/empty_world.tscn

@@ -57,12 +57,13 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("shoot"):
 		var bullet := BULLET.instantiate()
-		add_child(bullet)
-		bullet.barrel_basis = bullet_spawnpoint.global_basis
-		bullet.global_transform.origin = bullet_spawnpoint.global_transform.origin
 		bullet.top_level = true
+		bullet.barrel_basis = bullet_spawnpoint.global_basis #need to assign basis before adding bullet to tree
+		add_child(bullet)
+		bullet.global_position = bullet_spawnpoint.global_position # move bullet to barrel end
 		#DEBUG
-		bullet.last_debug_pos = bullet.global_position
+		bullet.last_debug_pos = bullet_spawnpoint.global_position
+		# needs to happen out here because we move the bullet to it's spawn after _ready()
 
 func _physics_process(delta: float) -> void:
 

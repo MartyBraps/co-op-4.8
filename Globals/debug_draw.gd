@@ -4,9 +4,6 @@ extends Node
 @export var do_debug_draw := true
 @export var show_debug_draw := true
 
-func _ready() -> void:
-	if not is_multiplayer_authority():
-		do_debug_draw = false
 
 func _physics_process(delta: float) -> void:
 	if show_debug_draw == false:
@@ -38,6 +35,5 @@ func draw_line_relative(point_a: Vector3, point_b: Vector3, color: Color = Color
 		draw_line(point_a, point_a + point_b, color)
 
 func clear():
-	if do_debug_draw:
-		if draw_debug.mesh is ImmediateMesh:
-			draw_debug.mesh.clear_surfaces()
+	if draw_debug.mesh is ImmediateMesh:
+		draw_debug.mesh.clear_surfaces()

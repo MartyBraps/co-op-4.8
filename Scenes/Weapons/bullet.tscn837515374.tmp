@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dgpbmhwobf5ik"]
+
+[ext_resource type="Script" uid="uid://mwl6070bt3i8" path="res://Scripts/bullet.gd" id="1_14wxs"]
+[ext_resource type="Script" uid="uid://hj1fpdt42nkv" path="res://Scenes/Weapons/bullet_lifespan.gd" id="3_8bitv"]
+[ext_resource type="Material" uid="uid://b4d4i81ypywj0" path="res://Resources/Mats/particle_bullet.tres" id="3_jxgah"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_a3k6x"]
+radius = 0.02
+height = 0.04
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lps4r"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1.353256, 1.1752774, 0, 1)
+use_particle_trails = true
+
+[sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_ds6s2"]
+material = SubResource("StandardMaterial3D_lps4r")
+shape = 0
+size = 0.06
+sections = 10
+section_length = 0.01
+section_segments = 1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_14wxs"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="Bullet" type="Node3D" unique_id=1932593494]
+script = ExtResource("1_14wxs")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=663193217]
+mesh = SubResource("SphereMesh_a3k6x")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=424580231]
+amount = 10
+transform_align = 4
+transform_align_axis = 1
+trail_enabled = true
+trail_lifetime = 0.08
+process_material = ExtResource("3_jxgah")
+draw_pass_1 = SubResource("RibbonTrailMesh_ds6s2")
+
+[node name="lifespan" type="Timer" parent="." unique_id=1028489841]
+process_callback = 0
+wait_time = 3.0
+autostart = true
+script = ExtResource("3_8bitv")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1427980336]
+replication_config = SubResource("SceneReplicationConfig_14wxs")
+
+[connection signal="timeout" from="lifespan" to="." method="_on_lifespan_timeout"]
