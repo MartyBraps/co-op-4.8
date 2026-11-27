@@ -37,7 +37,6 @@ text = "Host"
 
 [node name="JoinButton" type="Button" parent="MarginContainer/CenterContainer/LobbyList" unique_id=1889229755]
 layout_mode = 2
-disabled = true
 text = "Join"
 
 [node name="LineEdit" type="LineEdit" parent="MarginContainer/CenterContainer/LobbyList" unique_id=1984635124]

@@ -32,6 +32,9 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:rotation")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath("Nameplate:text")
+properties/4/spawn = true
+properties/4/replication_mode = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=1556551879]
 script = ExtResource("1_rpqav")
@@ -67,6 +70,10 @@ physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 0.9999988, -0.0015314074, 0, 0.0015314074, 0.9999988, 0, -0.2614743, -0.00040042415)
 mesh = SubResource("CapsuleMesh_a3k6x")
 script = ExtResource("4_dewec")
+
+[node name="Nameplate" type="Label3D" parent="." unique_id=92667696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000001, 0)
+billboard = 2
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1348284445]
 replication_config = SubResource("SceneReplicationConfig_rpqav")

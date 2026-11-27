@@ -26,7 +26,7 @@ func _ready() -> void:
 	add_child(main_menu)
 	#connect main menu signals to main functions
 	main_menu.host_button.connect(on_host_button_pressed)
-	main_menu.join_button.connect(on_join_button_pressed)
+	main_menu.join_button.connect(join)
 	_ready_steam()
 	
 func host(): 
@@ -36,14 +36,17 @@ func host():
 	add_player(1)
 	main_menu.hide()
 	if use_steam == false:
+		print("use_steam == false. Hosting with Enet")
 		enet_peer.create_server(PORT)
 		multiplayer.multiplayer_peer = enet_peer
 	else: 
 		host_steam()
 		
-func join():
+func join(text_input):
 	multiplayer.connected_to_server.connect(func(): main_menu.hide())
 	if use_steam == false:
+		if text_input:
+			"manual IP entry doesn't work right now"
 		enet_peer.create_client(IP_ADDRESS, PORT)
 		multiplayer.multiplayer_peer = enet_peer
 	else:
@@ -73,18 +76,39 @@ func _ready_steam():
 		
 func get_friends_in_lobbies():
 	main_menu.lobby_list.get_children().all(func(node: Node): node.queue_free())
-	#https://youtu.be/0OeXhuojkyQ?si=CTFIHSupGqUOHO4k&t=561
+	for i in range(0, Steam.getFriendCount()):
+		var steam_id: int = Steam.getFriendByIndex(i, Steam.FRIEND_FLAG_IMMEDIATE)
+		var game_info: Dictionary = Steam.getFriendGamePlayed(steam_id)
+		
+		if game_info and game_info.id == Steam.getAppID() and game_info.lobby != 0:
+			var new_button = Button.new()
+			new_button.text = Steam.getFriendPersonaName(steam_id)
+			new_button.add_theme_font_size_override('font-size', 24)
+			new_button.pressed.connect(join_steam.bind(game_info.lobby))
+			main_menu.lobby_list.add_child(new_button)
 	
-func remove_player():
-	pass
+func remove_player(peer_id: int):
+	for spawn_child in player_spawner.get_children():
+		if spawn_child.name == str(peer_id):
+			spawn_child.queue_free()
 	
+func join_steam(lobby_id: int):
+	Steam.joinLobby(lobby_id)
+	Steam.lobby_joined.connect(on_steam_joined)
+
 func host_steam():
-	pass
+	Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PUBLIC)
+	Steam.lobby_created.connect(on_steam_created)
+	
+func on_steam_joined(lobby_id: int, _permissions: int, _locked: bool, _response: int):
+	steam_peer.create_client(Steam.getLobbyOwner(lobby_id))
+	multiplayer.multiplayer_peer = steam_peer
+
+func on_steam_created(result: int, _lobby_id: int):
+	if result == Steam.Result.RESULT_OK:
+		steam_peer.create_host()
+		multiplayer.multiplayer_peer = steam_peer
 
 func on_host_button_pressed():
 	print("world script is connected to mm script")
 	host()
-	
-func on_join_button_pressed(id_prompt : String):
-	print("world script is connected to mm script")
-	print("id input is: ", id_prompt)

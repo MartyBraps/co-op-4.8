@@ -66,9 +66,9 @@ light_energy = 2.0
 shadow_enabled = true
 sky_mode = 1
 
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
+_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
+spawn_path = NodePath("../PlayerSpawner")
+
 [node name="Sniper" parent="." unique_id=1062576974 instance=ExtResource("4_foq1k")]
 transform = Transform3D(1, 0, 0, 0, 0.9954427, 0.09536126, 0, -0.09536126, 0.9954427, -0.44637644, 1.2125622, -1.0576403)
-
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=483804452]
-_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw", "uid://dgpbmhwobf5ik")
-spawn_path = NodePath("..")

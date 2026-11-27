@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var camera: Camera3D = $head/Camera3D
 @onready var bullet_spawnpoint: Marker3D = $head/Camera3D/BulletSpawnpoint
+@onready var nameplate: Label3D = $Nameplate
 
 const BULLET = preload("uid://dgpbmhwobf5ik")
 
@@ -25,6 +26,9 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	if is_multiplayer_authority():
 		camera.make_current()
+		nameplate.text = str(multiplayer.get_unique_id())
+		nameplate.text = Steam.getPersonaName()
+		
 	else: 
 		camera.clear_current()
 		# disable if not mp authority
