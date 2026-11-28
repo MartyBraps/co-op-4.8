@@ -3,10 +3,9 @@ res://addons/godotsteam/editor/updater.tres
 res://Resources/Mats/particle_bullet.tres
 res://Resources/Mats/bullet.tres
 res://Scenes/Weapons/bullet.tscn
+res://Resources/Mats/tracer.tres
+res://Scripts/bullet_mesh.gd
 res://Scripts/bullet.gd
-res://Scripts/main.gd
-res://Scenes/main_menu.tscn
-res://Scripts/main_menu.gd
 res://Scripts/player.gd
 res://Scenes/Player.tscn
-res://Globals/debug_draw.tscn
+res://Scripts/main.gd

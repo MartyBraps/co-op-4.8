@@ -1,8 +1,11 @@
 extends CharacterBody3D
 
+signal health_changed(health)
+
 @onready var camera: Camera3D = $head/Camera3D
 @onready var bullet_spawnpoint: Marker3D = $head/Camera3D/BulletSpawnpoint
 @onready var nameplate: Label3D = $Nameplate
+@onready var body_mesh: MeshInstance3D = $BodyMesh
 
 const BULLET = preload("uid://dgpbmhwobf5ik")
 
@@ -19,6 +22,10 @@ var pitch : float
 
 var gun_equipped : bool
 var equipped_item : PackedScene
+
+var health : int = 100
+
+
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -60,14 +67,7 @@ func _process(_delta: float) -> void:
 	pitch = 0.0
 	
 	if Input.is_action_just_pressed("shoot"):
-		var bullet := BULLET.instantiate()
-		bullet.top_level = true
-		bullet.barrel_basis = bullet_spawnpoint.global_basis #need to assign basis before adding bullet to tree
-		add_child(bullet)
-		bullet.global_position = bullet_spawnpoint.global_position # move bullet to barrel end
-		#DEBUG
-		bullet.last_debug_pos = bullet_spawnpoint.global_position
-		# needs to happen out here because we move the bullet to it's spawn after _ready()
+		shoot.rpc()
 
 func _physics_process(delta: float) -> void:
 
@@ -91,3 +91,26 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+@rpc("call_local")
+func shoot():
+	var bullet := BULLET.instantiate()
+	bullet.owner_ID = int(name)
+	bullet.top_level = true
+	bullet.barrel_basis = bullet_spawnpoint.global_basis #need to assign basis before adding bullet to tree
+	get_tree().root.get_child(0).add_child(bullet)
+	bullet.global_position = bullet_spawnpoint.global_position # move bullet to barrel end
+	#DEBUG
+	bullet.last_debug_pos = bullet_spawnpoint.global_position
+	# needs to happen out here because we move the bullet to it's spawn after _ready()
+
+@rpc("call_local")
+func receive_damage():
+	health -= 50
+	health_changed.emit(health)
+	print("health: ", health)
+	if health <= 0:
+		print(multiplayer.get_unique_id(), " aka ", nameplate.text, " is dead")
+		global_position = Vector3(0.0, 1.0, 0.0)
+		health = 100
+		health_changed.emit(health)

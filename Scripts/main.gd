@@ -4,6 +4,8 @@ const MAIN_MENU = preload("uid://s0b7qr02i5km")
 
 @export var player_scene: PackedScene
 @onready var player_spawner: Marker3D = %PlayerSpawner
+@onready var hud: Control = $HUD
+@onready var health_bar: ProgressBar = $HUD/MarginContainer/CenterContainer/HealthBar
 
 @export var use_steam:= false
 
@@ -35,6 +37,7 @@ func host():
 	multiplayer.peer_disconnected.connect(remove_player)
 	add_player(1)
 	main_menu.hide()
+	hud.show()
 	if use_steam == false:
 		print("use_steam == false. Hosting with Enet")
 		enet_peer.create_server(PORT)
@@ -44,6 +47,7 @@ func host():
 		
 func join(text_input):
 	multiplayer.connected_to_server.connect(func(): main_menu.hide())
+	multiplayer.connected_to_server.connect(func(): hud.show())
 	if use_steam == false:
 		if text_input:
 			"manual IP entry doesn't work right now"
@@ -62,6 +66,9 @@ func add_player(peer_id: int):
 	
 	new_player.position = Vector3(rand_x, 1.0, rand_z)
 	player_spawner.add_child(new_player, true)
+	
+	if new_player.is_multiplayer_authority():
+		new_player.health_changed.connect(update_health_bar)
 	
 func _ready_steam():
 	var is_steam_init = Steam.steamInit(480, true) # 480 SPACEWAR
@@ -112,3 +119,10 @@ func on_steam_created(result: int, _lobby_id: int):
 func on_host_button_pressed():
 	print("world script is connected to mm script")
 	host()
+	
+func update_health_bar(health_value):
+	health_bar.value = health_value
+
+func _on_multiplayer_spawner_spawned(node: Node) -> void:
+	if node.is_multiplayer_authority():
+		node.health_changed.connect(update_health_bar)

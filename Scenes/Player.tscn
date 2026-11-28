@@ -14,6 +14,10 @@ height = 0.56
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
 radius = 0.28
+height = 1.477
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_a3k6x"]
+radius = 0.28
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_a3k6x"]
 radius = 0.28
@@ -36,7 +40,7 @@ properties/4/path = NodePath("Nameplate:text")
 properties/4/spawn = true
 properties/4/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=1556551879]
+[node name="Player" type="CharacterBody3D" unique_id=1556551879 groups=["damageable"]]
 script = ExtResource("1_rpqav")
 
 [node name="head" type="Node3D" parent="." unique_id=2876213]
@@ -62,10 +66,15 @@ mesh = SubResource("SphereMesh_a3k6x")
 [node name="BulletSpawnpoint" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.148, -1.207)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=90899339]
+[node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2626953, 0)
 shape = SubResource("CapsuleShape3D_a3k6x")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=624043545]
+[node name="HeadCollider" type="CollisionShape3D" parent="." unique_id=1439799485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
+shape = SubResource("SphereShape3D_a3k6x")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=624043545]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 0.9999988, -0.0015314074, 0, 0.0015314074, 0.9999988, 0, -0.2614743, -0.00040042415)
 mesh = SubResource("CapsuleMesh_a3k6x")

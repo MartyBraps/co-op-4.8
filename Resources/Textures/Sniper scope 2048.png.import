@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://h2ck4mnxe5ou"
-path="res://.godot/imported/sniper-scope-alpha.png-ca3952e034905733d6c974340b3cc5a3.ctex"
+uid="uid://by2ehrxaf1l2k"
+path="res://.godot/imported/Sniper scope 2048.png-e7276f813c4db8bd408f9f4b8b90fcb0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Textures/sniper-scope-alpha.png"
-dest_files=["res://.godot/imported/sniper-scope-alpha.png-ca3952e034905733d6c974340b3cc5a3.ctex"]
+source_file="res://Resources/Textures/Sniper scope 2048.png"
+dest_files=["res://.godot/imported/Sniper scope 2048.png-e7276f813c4db8bd408f9f4b8b90fcb0.ctex"]
 
 [params]
 

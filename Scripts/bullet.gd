@@ -2,7 +2,7 @@ extends Node3D
 
 @onready var lifespan: Timer = $lifespan
 
-@export var muzzle_speed : float = 200.0
+@export var muzzle_speed : float = 20.0
 @export var life_time : float = 3.0
 var max_ricochets : int = 3
 
@@ -25,15 +25,12 @@ var penetrated : bool = false
 var last_debug_pos
 
 func _ready() -> void:
-	if not is_multiplayer_authority(): set_physics_process(false)
-	if is_multiplayer_authority():
-		
-		current_direction = barrel_basis.z 
-		current_speed = muzzle_speed
-		
-		raycast = RayCast3D.new()
-		raycast.top_level = true
-		add_child(raycast)
+	current_direction = barrel_basis.z 
+	current_speed = muzzle_speed
+	
+	raycast = RayCast3D.new()
+	raycast.top_level = true
+	add_child(raycast)
 
 	
 func _physics_process(delta: float) -> void:
@@ -61,29 +58,39 @@ func _physics_process(delta: float) -> void:
 	if raycast.is_inside_tree():
 		raycast.global_position = self.global_position #move raycast to current position before checking collision
 		raycast.force_raycast_update()
-
+		
 		if raycast.is_colliding():
-			print("collided with: ", raycast.get_collider()) 
+			if raycast.get_collider().is_in_group("damageable"):
+				var hit_object := raycast.get_collider()
+				
+				hit_object.receive_damage.rpc_id(int(hit_object.name))
+				print(hit_object.name, " was hit")
+				
 			if ricochet_count < max_ricochets:
 				ricochet_count += 1
-				var dist_traveled := (global_position - raycast.get_collision_point()).length()
-				var dist_remaining : float = raycast.target_position.length() - dist_traveled
-				var hit_normal := raycast.get_collision_normal()
-				var new_dir = current_direction.bounce(hit_normal)  #bounce calculated with unit vector then scaled with distance remaining
-				#recast after ricochet to complete distance
-				current_direction = new_dir
-				global_position = raycast.get_collision_point() #move bullet to hit position
-				raycast.position = raycast.get_collision_point() #move raycast to hit position
-				raycast.target_position = new_dir * dist_remaining
-				raycast.force_raycast_update()
-				DebugDraw.draw_line_relative(raycast.global_position, new_dir, Color.HOT_PINK)
-				global_position += new_dir * dist_remaining
+				_do_ricochet()
+				if raycast.is_colliding(): #allows for a double ricochet within one tick - fixes unwanted penetrations
+					_do_ricochet()
 			else:
-				print("ricocheted this many:", ricochet_count)
 				self.queue_free()
 		else:
 			#move bullet and raycast to next position
 			global_transform.origin += target
 
+func _do_ricochet():
+	var dist_traveled := (global_position - raycast.get_collision_point()).length()
+	var dist_remaining : float = raycast.target_position.length() - dist_traveled
+	var hit_normal := raycast.get_collision_normal()
+	var new_dir = current_direction.bounce(hit_normal)  #bounce calculated with unit vector then scaled with distance remaining
+	#recast after ricochet to complete distance
+	current_direction = new_dir
+	global_position = raycast.get_collision_point() #move bullet to hit position
+	raycast.position = raycast.get_collision_point() #move raycast to hit position
+	raycast.target_position = new_dir * dist_remaining
+	raycast.force_raycast_update()
+	DebugDraw.draw_line_relative(raycast.global_position, new_dir, Color.HOT_PINK)
+	global_position += new_dir * dist_remaining
+	
+	
 func _on_lifespan_timeout() -> void:
 	call_deferred("queue_free")

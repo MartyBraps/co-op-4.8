@@ -28,6 +28,22 @@ background_mode = 2
 sky = SubResource("Sky_ds6s2")
 tonemap_mode = 4
 tonemap_agx_contrast = 2.0
+glow_enabled = true
+glow_bloom = 0.3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2qxwb"]
+bg_color = Color(0.9999998, 0.1657182, 0.19024515, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foq1k"]
+bg_color = Color(1.046, 1.046, 1.046, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="World" type="Node3D" unique_id=1856120290]
 script = ExtResource("1_3pqqo")
@@ -72,3 +88,39 @@ spawn_path = NodePath("../PlayerSpawner")
 
 [node name="Sniper" parent="." unique_id=1062576974 instance=ExtResource("4_foq1k")]
 transform = Transform3D(1, 0, 0, 0, 0.9954427, 0.09536126, 0, -0.09536126, 0.9954427, -0.44637644, 1.2125622, -1.0576403)
+
+[node name="HUD" type="Control" parent="." unique_id=1005919334]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1773263445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/MarginContainer" unique_id=1920872467]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/MarginContainer/CenterContainer" unique_id=82923364]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_2qxwb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_foq1k")
+value = 100.0
+show_percentage = false
+
+[connection signal="spawned" from="MultiplayerSpawner" to="." method="_on_multiplayer_spawner_spawned"]

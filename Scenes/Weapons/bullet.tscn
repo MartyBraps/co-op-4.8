@@ -1,12 +1,22 @@
 [gd_scene format=3 uid="uid://dgpbmhwobf5ik"]
 
 [ext_resource type="Script" uid="uid://mwl6070bt3i8" path="res://Scripts/bullet.gd" id="1_14wxs"]
+[ext_resource type="Script" uid="uid://cq1406ewymlck" path="res://Scripts/bullet_mesh.gd" id="2_5e4cv"]
+[ext_resource type="Shader" uid="uid://ct1has4ygu1sl" path="res://Resources/Mats/tracer.tres" id="2_jxgah"]
 [ext_resource type="Script" uid="uid://bx845h51ebjmk" path="res://Scripts/bullet_lifespan.gd" id="3_8bitv"]
 [ext_resource type="Material" uid="uid://b4d4i81ypywj0" path="res://Resources/Mats/particle_bullet.tres" id="3_jxgah"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_a3k6x"]
-radius = 0.02
-height = 0.04
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5e4cv"]
+render_priority = 0
+shader = ExtResource("2_jxgah")
+shader_parameter/Emission = Color(1.8247963, 1.0823808, 0, 1)
+shader_parameter/Blur = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_uxqj6"]
+radius = 0.015136719
+height = 0.10527344
+radial_segments = 16
+rings = 5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lps4r"]
 transparency = 1
@@ -23,22 +33,25 @@ sections = 10
 section_length = 0.01
 section_segments = 1
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_14wxs"]
-properties/0/path = NodePath(".:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-
 [node name="Bullet" type="Node3D" unique_id=1932593494]
+physics_interpolation_mode = 1
 script = ExtResource("1_14wxs")
 resolution = 32
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=663193217]
-mesh = SubResource("SphereMesh_a3k6x")
+[node name="MeshPivot" type="Node3D" parent="." unique_id=685335804]
+visible = false
+script = ExtResource("2_5e4cv")
+
+[node name="BulletMesh" type="MeshInstance3D" parent="MeshPivot" unique_id=663193217]
+transform = Transform3D(1.9106855e-15, 8.742278e-08, -1, 1, -8.742278e-08, 0, -4.371139e-08, -2, -4.371139e-08, -1.9550603e-09, 1.9550603e-09, -0.09227343)
+visible = false
+material_override = SubResource("ShaderMaterial_5e4cv")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_uxqj6")
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=424580231]
 amount = 10
-transform_align = 4
-transform_align_axis = 1
+transform_align = 3
 trail_enabled = true
 trail_lifetime = 0.08
 process_material = ExtResource("3_jxgah")
@@ -49,8 +62,5 @@ process_callback = 0
 wait_time = 3.0
 autostart = true
 script = ExtResource("3_8bitv")
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1427980336]
-replication_config = SubResource("SceneReplicationConfig_14wxs")
 
 [connection signal="timeout" from="lifespan" to="." method="_on_lifespan_timeout"]
