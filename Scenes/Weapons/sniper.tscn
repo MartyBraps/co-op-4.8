@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://wt8cx8waxnmy"]
 
+[ext_resource type="Script" uid="uid://deeet1ycsobqc" path="res://Scripts/sniper.gd" id="1_4d81l"]
 [ext_resource type="PackedScene" uid="uid://bdbq2kcpftwxb" path="res://Resources/Models/QuaterniusSniper6 .blend" id="1_hfjfm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0j345"]
@@ -14,6 +15,7 @@ properties/1/spawn = true
 properties/1/replication_mode = 1
 
 [node name="Sniper" type="RigidBody3D" unique_id=1062576974]
+script = ExtResource("1_4d81l")
 
 [node name="QuaterniusSniper6 " parent="." unique_id=82014817 instance=ExtResource("1_hfjfm")]
 

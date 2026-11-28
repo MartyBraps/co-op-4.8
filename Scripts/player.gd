@@ -3,11 +3,9 @@ extends CharacterBody3D
 signal health_changed(health)
 
 @onready var camera: Camera3D = $head/Camera3D
-@onready var bullet_spawnpoint: Marker3D = $head/Camera3D/BulletSpawnpoint
 @onready var nameplate: Label3D = $Nameplate
 @onready var body_mesh: MeshInstance3D = $BodyMesh
-
-const BULLET = preload("uid://dgpbmhwobf5ik")
+@onready var hand_position: Marker3D = $head/Camera3D/HandPosition
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -20,7 +18,7 @@ var mouse_y : float
 var yrot : float
 var pitch : float
 
-var gun_equipped : bool
+var gun_equipped := false
 var equipped_item : PackedScene
 
 var health : int = 100
@@ -67,20 +65,16 @@ func _process(_delta: float) -> void:
 	pitch = 0.0
 	
 	if Input.is_action_just_pressed("shoot"):
-		shoot.rpc()
+		shoot()
 
 func _physics_process(delta: float) -> void:
 
-	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
@@ -92,19 +86,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-@rpc("call_local")
 func shoot():
-	var bullet := BULLET.instantiate()
-	bullet.owner_ID = int(name)
-	bullet.top_level = true
-	bullet.barrel_basis = bullet_spawnpoint.global_basis #need to assign basis before adding bullet to tree
-	get_tree().root.get_child(0).add_child(bullet)
-	bullet.global_position = bullet_spawnpoint.global_position # move bullet to barrel end
-	#DEBUG
-	bullet.last_debug_pos = bullet_spawnpoint.global_position
-	# needs to happen out here because we move the bullet to it's spawn after _ready()
-
-@rpc("call_local")
+	print("have to make sniper equippable and stuff before we can shoot again")
+	if gun_equipped: 
+		equipped_item.shoot.rpc()
+	 
 func receive_damage():
 	health -= 50
 	health_changed.emit(health)
