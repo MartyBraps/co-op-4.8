@@ -8,7 +8,7 @@ func _ready() -> void:
 	if not is_multiplayer_authority():
 		do_debug_draw = false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if show_debug_draw == false:
 		draw_debug.hide()
 	else:

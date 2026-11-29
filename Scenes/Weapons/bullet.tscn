@@ -50,17 +50,17 @@ script = ExtResource("3_8bitv")
 [node name="TracerOrigin" type="Node3D" parent="." unique_id=234571780]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TracerOrigin" unique_id=1391253298]
-transform = Transform3D(0.17842853, 0, 0, 0, -7.0201985e-08, 0.19772613, 0, -1.6060342, -8.642884e-09, 0, 0, -0.8)
+transform = Transform3D(0.13045017, 0, 0, 0, -1.4195302e-07, 0.14455877, 0, -3.2475064, -6.3188645e-09, 0, 0, -1.5094204)
 material_override = SubResource("ShaderMaterial_jxgah")
 mesh = SubResource("QuadMesh_0j345")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="TracerOrigin" unique_id=1489166284]
-transform = Transform3D(-8.642883e-09, 7.0201985e-08, -0.17842853, 0.19772612, 3.0686259e-15, -7.7993585e-09, 0, -1.6060342, -7.7993585e-09, 0, 0, -0.8)
+transform = Transform3D(-6.318863e-09, -1.4195301e-07, 0.22640687, -0.14455876, 6.204965e-15, -9.896559e-09, 0, -3.2475064, -9.896559e-09, 0, 0, -1.5094204)
 material_override = SubResource("ShaderMaterial_jxgah")
 mesh = SubResource("QuadMesh_0j345")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="TracerOrigin" unique_id=1155820768]
-transform = Transform3D(2.9288464e-16, 0.1383272, 1.0884855e-07, 0.15328772, 2.6429977e-16, -5.4424277e-08, -6.7004193e-09, 1.2092947e-08, -1.2450823, 0, 0, -0.8)
+transform = Transform3D(4.8956763e-09, 0.112, 3.802074e-07, 0.112, -4.8956754e-09, -1.1006527e-07, -4.895675e-09, 1.691153e-08, -2.518, 0, 0, -1.5094204)
 material_override = SubResource("ShaderMaterial_jxgah")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_0j345")

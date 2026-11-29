@@ -109,16 +109,16 @@ func remove_player(peer_id: int):
 		if spawn_child.name == str(peer_id):
 			spawn_child.queue_free()
 	
-func join_steam(lobby_id: int):
-	Steam.joinLobby(lobby_id)
+func join_steam(steam_lobby_id: int):
+	Steam.joinLobby(steam_lobby_id)
 	Steam.lobby_joined.connect(on_steam_joined)
 
 func host_steam():
 	Steam.createLobby(Steam.LobbyType.LOBBY_TYPE_PUBLIC)
 	Steam.lobby_created.connect(on_steam_created)
 	
-func on_steam_joined(lobby_id: int, _permissions: int, _locked: bool, _response: int):
-	steam_peer.create_client(Steam.getLobbyOwner(lobby_id))
+func on_steam_joined(steam_lobby_id: int, _permissions: int, _locked: bool, _response: int):
+	steam_peer.create_client(Steam.getLobbyOwner(steam_lobby_id))
 	multiplayer.multiplayer_peer = steam_peer
 
 func on_steam_created(result: int, _lobby_id: int):

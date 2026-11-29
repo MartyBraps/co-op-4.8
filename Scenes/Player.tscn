@@ -2,8 +2,31 @@
 
 [ext_resource type="Script" uid="uid://bc8uru3sw5qcw" path="res://Scripts/player.gd" id="1_rpqav"]
 [ext_resource type="Script" uid="uid://dk7foyildx2pc" path="res://Scripts/camera_3d.gd" id="2_gntrk"]
+[ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="2_ksbbd"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_kyqiw"]
+[ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="3_glx4g"]
 [ext_resource type="Script" uid="uid://bvaf3cjti0yhi" path="res://Scripts/interpolation-fix.gd" id="4_dewec"]
+[ext_resource type="RDShaderFile" uid="uid://i6rnwhmss334" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_overlay.glsl" id="4_miouo"]
+[ext_resource type="RDShaderFile" uid="uid://bxoh2vy6m4s83" path="res://addons/godot-motion-blur/pre_blur_processing/shader_stages/pre_blur_processor.glsl" id="5_o3h8g"]
+[ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="6_1e7my"]
+[ext_resource type="RDShaderFile" uid="uid://d0s5upcgm7r6l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_x.glsl" id="7_arntx"]
+[ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="8_lslt6"]
+
+[sub_resource type="CompositorEffect" id="CompositorEffect_ja3f1"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = true
+needs_normal_roughness = false
+script = ExtResource("6_1e7my")
+intensity = 2.0
+multiplier_camera_rotation = 0.5
+multiplier_camera_movement = 0.1
+metadata/_custom_type_script = "uid://c5jewnyvlca7j"
+
+[sub_resource type="Compositor" id="Compositor_xqcea"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ja3f1")])
 
 [sub_resource type="BoxMesh" id="BoxMesh_a3k6x"]
 size = Vector3(0.38867188, 0.1262207, 0.27207947)
@@ -49,6 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1252289651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
 top_level = true
+compositor = SubResource("Compositor_xqcea")
 size = 0.1
 script = ExtResource("2_gntrk")
 

@@ -86,7 +86,7 @@ func _physics_process(delta: float) -> void:
 			#move bullet and raycast to next position
 			global_transform.origin += target
 			
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	tracer.global_basis = Basis.looking_at(current_direction)
 	
 func _do_ricochet():

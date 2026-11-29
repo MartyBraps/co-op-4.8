@@ -9,7 +9,7 @@ func _ready() -> void:
 	y_offset = self.position.y
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var parent_pos = parent.get_global_transform_interpolated().origin
 	self.global_position = parent_pos + Vector3(0.0, y_offset, 0.0)
 	
