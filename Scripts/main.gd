@@ -1,12 +1,17 @@
-extends Node3D
+extends Node
+
+@onready var gui: Control = $GUI
+@onready var world_2d: Node2D = $World2D
+@onready var world_3d: Node3D = $World3D
+
+@onready var player_spawner: Marker3D = %PlayerSpawner
+@onready var hud: Control = $GUI/HUD
+@onready var health_bar: ProgressBar = $GUI/HUD/MarginContainer/HealthBarContainer/HealthBar
+@onready var multiplayer_id: Label = $GUI/HUD/MarginContainer/MultiplayerID
 
 const MAIN_MENU = preload("uid://s0b7qr02i5km")
 
 @export var player_scene: PackedScene
-@onready var player_spawner: Marker3D = %PlayerSpawner
-@onready var hud: Control = $HUD
-@onready var health_bar: ProgressBar = $HUD/MarginContainer/CenterContainer/HealthBar
-
 @export var use_steam:= false
 
 var lobby_id : int = 0
@@ -25,7 +30,7 @@ var main_menu : Control
 func _ready() -> void:
 	#add main menu to tree
 	main_menu =  MAIN_MENU.instantiate()
-	add_child(main_menu)
+	gui.add_child(main_menu)
 	#connect main menu signals to main functions
 	main_menu.host_button.connect(on_host_button_pressed)
 	main_menu.join_button.connect(join)
@@ -38,6 +43,8 @@ func host():
 	add_player(1)
 	main_menu.hide()
 	hud.show()
+	#DEBUG
+	multiplayer_id.refresh()
 	if use_steam == false:
 		print("use_steam == false. Hosting with Enet")
 		enet_peer.create_server(PORT)
@@ -48,6 +55,9 @@ func host():
 func join(text_input):
 	multiplayer.connected_to_server.connect(func(): main_menu.hide())
 	multiplayer.connected_to_server.connect(func(): hud.show())
+	#DEBUG
+	multiplayer.connected_to_server.connect(func(): multiplayer_id.refresh())
+	
 	if use_steam == false:
 		if text_input:
 			"manual IP entry doesn't work right now"

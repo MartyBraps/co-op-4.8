@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://wt8cx8waxnmy"]
 
+[ext_resource type="Script" uid="uid://deeet1ycsobqc" path="res://Scripts/sniper.gd" id="1_4d81l"]
 [ext_resource type="PackedScene" uid="uid://bdbq2kcpftwxb" path="res://Resources/Models/QuaterniusSniper6 .blend" id="1_hfjfm"]
+[ext_resource type="PackedScene" uid="uid://dgpbmhwobf5ik" path="res://Scenes/Weapons/bullet.tscn" id="2_1xopm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0j345"]
 size = Vector3(1.1634521, 0.24353027, 0.060791016)
@@ -13,19 +15,22 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Sniper" type="RigidBody3D" unique_id=1062576974]
+[node name="Sniper" type="RigidBody3D" unique_id=1062576974 groups=["weapon"]]
+script = ExtResource("1_4d81l")
+BULLET = ExtResource("2_1xopm")
 
 [node name="QuaterniusSniper6 " parent="." unique_id=82014817 instance=ExtResource("1_hfjfm")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1922947278]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26295137, 0.0024096966, 0)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.1493969e-08, 0.0024096966, 0.26295137)
 shape = SubResource("BoxShape3D_0j345")
 
 [node name="BarrelMarker" type="Marker3D" parent="." unique_id=26122770]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8611092, 0.048429012, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.764028e-08, 0.048429012, 0.8611092)
 
 [node name="ScopeMarker" type="Marker3D" parent="." unique_id=1469509036]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023233771, 0.09299998, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0155804e-09, 0.09299998, 0.023233771)
 
 [node name="HandleMarker" type="Marker3D" parent="." unique_id=998076188]
 

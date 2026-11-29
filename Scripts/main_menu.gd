@@ -10,7 +10,6 @@ signal join_button
 
 var lobby_id_input
 
-
 func mm_host_button_pressed() -> void:
 	host_button.emit()
 	capture_mouse()

@@ -1,8 +1,9 @@
 extends Node3D
 
 @onready var lifespan: Timer = $lifespan
+@onready var tracer: Node3D = $TracerOrigin
 
-@export var muzzle_speed : float = 20.0
+@export var muzzle_speed : float = 200.0
 @export var life_time : float = 3.0
 var max_ricochets : int = 3
 
@@ -27,6 +28,7 @@ var last_debug_pos
 func _ready() -> void:
 	current_direction = barrel_basis.z 
 	current_speed = muzzle_speed
+	tracer.global_basis.z = -barrel_basis.z
 	
 	raycast = RayCast3D.new()
 	raycast.top_level = true
@@ -36,7 +38,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 
 	current_lifetime += delta
-	
 	
 	var current_vel := (current_direction * current_speed)
 	var new_vel = current_vel - Vector3(0.0, gravity * delta, 0.0)
@@ -62,9 +63,17 @@ func _physics_process(delta: float) -> void:
 		if raycast.is_colliding():
 			if raycast.get_collider().is_in_group("damageable"):
 				var hit_object := raycast.get_collider()
+				print(hit_object.name, " was hit. ->", multiplayer.get_unique_id())
+				if owner_ID == get_multiplayer_authority():
+					print("shot fired by: ", owner_ID)
+					print("applying damage")
+					hit_object.receive_damage.rpc_id(int(hit_object.name))
+				else:
+					print("bullet owner_ID is: ", owner_ID, " but multiplayer authority is: ", multiplayer.get_unique_id())
+					print("shot not fired by multiplayer authority. not registering")
 				
-				hit_object.receive_damage.rpc_id(int(hit_object.name))
-				print(hit_object.name, " was hit")
+				
+				self.queue_free() #for now we won't do ricochets or penetration after a successful hit
 				
 			if ricochet_count < max_ricochets:
 				ricochet_count += 1
@@ -76,7 +85,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			#move bullet and raycast to next position
 			global_transform.origin += target
-
+			
+func _process(delta: float) -> void:
+	tracer.global_basis = Basis.looking_at(current_direction)
+	
 func _do_ricochet():
 	var dist_traveled := (global_position - raycast.get_collision_point()).length()
 	var dist_remaining : float = raycast.target_position.length() - dist_traveled
