@@ -52,7 +52,7 @@ top_level = true
 size = 0.1
 script = ExtResource("2_gntrk")
 
-[node name="RayCast3D" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
+[node name="HandRay" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
 target_position = Vector3(0, 0, -2)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="head/Camera3D" unique_id=1510359171]

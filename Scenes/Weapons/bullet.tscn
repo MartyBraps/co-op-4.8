@@ -1,60 +1,44 @@
 [gd_scene format=3 uid="uid://dgpbmhwobf5ik"]
 
 [ext_resource type="Script" uid="uid://mwl6070bt3i8" path="res://Scripts/bullet.gd" id="1_14wxs"]
-[ext_resource type="Script" uid="uid://cq1406ewymlck" path="res://Scripts/bullet_mesh.gd" id="2_5e4cv"]
 [ext_resource type="Shader" uid="uid://ct1has4ygu1sl" path="res://Resources/Mats/tracer.tres" id="2_jxgah"]
 [ext_resource type="Script" uid="uid://bx845h51ebjmk" path="res://Scripts/bullet_lifespan.gd" id="3_8bitv"]
-[ext_resource type="Material" uid="uid://b4d4i81ypywj0" path="res://Resources/Mats/particle_bullet.tres" id="3_jxgah"]
+[ext_resource type="Material" uid="uid://dbgdk8se21xpb" path="res://Resources/Mats/trail_process_mat.tres" id="4_5e4cv"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5e4cv"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxqj6"]
 render_priority = 0
 shader = ExtResource("2_jxgah")
-shader_parameter/Emission = Color(1.8247963, 1.0823808, 0, 1)
-shader_parameter/Blur = 1.0
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_uxqj6"]
-radius = 0.015136719
-height = 0.10527344
-radial_segments = 16
-rings = 5
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lps4r"]
-transparency = 1
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(1.353256, 1.1752774, 0, 1)
-use_particle_trails = true
+shader_parameter/Emission = Color(1.353256, 0.797073, 0, 1)
 
 [sub_resource type="RibbonTrailMesh" id="RibbonTrailMesh_ds6s2"]
-material = SubResource("StandardMaterial3D_lps4r")
 shape = 0
 size = 0.06
 sections = 10
 section_length = 0.01
 section_segments = 1
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jxgah"]
+render_priority = 0
+shader = ExtResource("2_jxgah")
+shader_parameter/Emission = Color(1.353256, 0.797073, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0j345"]
+
 [node name="Bullet" type="Node3D" unique_id=1932593494]
 physics_interpolation_mode = 1
 script = ExtResource("1_14wxs")
 resolution = 32
 
-[node name="MeshPivot" type="Node3D" parent="." unique_id=685335804]
-visible = false
-script = ExtResource("2_5e4cv")
-
-[node name="BulletMesh" type="MeshInstance3D" parent="MeshPivot" unique_id=663193217]
-transform = Transform3D(1.9106855e-15, 8.742278e-08, -1, 1, -8.742278e-08, 0, -4.371139e-08, -2, -4.371139e-08, -1.9550603e-09, 1.9550603e-09, -0.09227343)
-visible = false
-material_override = SubResource("ShaderMaterial_5e4cv")
-cast_shadow = 0
-mesh = SubResource("CapsuleMesh_uxqj6")
-
 [node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=424580231]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.48979378, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_uxqj6")
 amount = 10
-transform_align = 3
+transform_align = 4
+transform_align_axis = 1
 trail_enabled = true
 trail_lifetime = 0.08
-process_material = ExtResource("3_jxgah")
+process_material = ExtResource("4_5e4cv")
 draw_pass_1 = SubResource("RibbonTrailMesh_ds6s2")
 
 [node name="lifespan" type="Timer" parent="." unique_id=1028489841]
@@ -62,5 +46,23 @@ process_callback = 0
 wait_time = 3.0
 autostart = true
 script = ExtResource("3_8bitv")
+
+[node name="TracerOrigin" type="Node3D" parent="." unique_id=234571780]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TracerOrigin" unique_id=1391253298]
+transform = Transform3D(0.17842853, 0, 0, 0, -7.0201985e-08, 0.19772613, 0, -1.6060342, -8.642884e-09, 0, 0, -0.8)
+material_override = SubResource("ShaderMaterial_jxgah")
+mesh = SubResource("QuadMesh_0j345")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="TracerOrigin" unique_id=1489166284]
+transform = Transform3D(-8.642883e-09, 7.0201985e-08, -0.17842853, 0.19772612, 3.0686259e-15, -7.7993585e-09, 0, -1.6060342, -7.7993585e-09, 0, 0, -0.8)
+material_override = SubResource("ShaderMaterial_jxgah")
+mesh = SubResource("QuadMesh_0j345")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="TracerOrigin" unique_id=1155820768]
+transform = Transform3D(2.9288464e-16, 0.1383272, 1.0884855e-07, 0.15328772, 2.6429977e-16, -5.4424277e-08, -6.7004193e-09, 1.2092947e-08, -1.2450823, 0, 0, -0.8)
+material_override = SubResource("ShaderMaterial_jxgah")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_0j345")
 
 [connection signal="timeout" from="lifespan" to="." method="_on_lifespan_timeout"]

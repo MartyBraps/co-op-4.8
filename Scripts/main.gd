@@ -6,7 +6,8 @@ extends Node
 
 @onready var player_spawner: Marker3D = %PlayerSpawner
 @onready var hud: Control = $GUI/HUD
-@onready var health_bar: ProgressBar = $GUI/HUD/MarginContainer/CenterContainer/HealthBar
+@onready var health_bar: ProgressBar = $GUI/HUD/MarginContainer/HealthBarContainer/HealthBar
+@onready var multiplayer_id: Label = $GUI/HUD/MarginContainer/MultiplayerID
 
 const MAIN_MENU = preload("uid://s0b7qr02i5km")
 
@@ -42,6 +43,8 @@ func host():
 	add_player(1)
 	main_menu.hide()
 	hud.show()
+	#DEBUG
+	multiplayer_id.refresh()
 	if use_steam == false:
 		print("use_steam == false. Hosting with Enet")
 		enet_peer.create_server(PORT)
@@ -52,6 +55,9 @@ func host():
 func join(text_input):
 	multiplayer.connected_to_server.connect(func(): main_menu.hide())
 	multiplayer.connected_to_server.connect(func(): hud.show())
+	#DEBUG
+	multiplayer.connected_to_server.connect(func(): multiplayer_id.refresh())
+	
 	if use_steam == false:
 		if text_input:
 			"manual IP entry doesn't work right now"

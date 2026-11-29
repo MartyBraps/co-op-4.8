@@ -8,15 +8,16 @@ class_name SniperRifle
 @export var BULLET : PackedScene
 
 var equipped := false
+var owner_ID : int
 
 var rate_of_fire := 1.0 # seconds between shots
 var mag_size := 5 # bullets before reload required
 var reload_time 
 
-@rpc("call_local")
+@rpc("any_peer", "call_local")
 func shoot():
 	var bullet := BULLET.instantiate()
-	bullet.owner_ID = int(name)
+	bullet.owner_ID = owner_ID
 	bullet.top_level = true
 	bullet.barrel_basis = barrel_marker.global_basis #need to assign basis before adding bullet to tree
 	get_tree().root.get_child(0).add_child(bullet)
@@ -27,11 +28,17 @@ func shoot():
 	
 func reload():
 	pass
+
+@rpc("any_peer", "call_local")
+func on_equipped(owner_name:int):
+	if not equipped:
+		equipped = true
+		freeze = true
+		owner_ID = owner_name
+		print("picked up by: ", owner_ID) ## both players can pick it up at the same time right now
 	
-func on_equipped():
-	equipped = true
-	freeze = true
-	
+@rpc("any_peer", "call_local")	
 func on_dropped():
-	equipped = false
-	freeze = false
+	if equipped:
+		equipped = false
+		freeze = false
