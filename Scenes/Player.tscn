@@ -20,7 +20,6 @@ effect_callback_type = 4
 needs_motion_vectors = true
 needs_normal_roughness = false
 script = ExtResource("6_1e7my")
-intensity = 2.0
 multiplier_camera_rotation = 0.5
 multiplier_camera_movement = 0.1
 metadata/_custom_type_script = "uid://c5jewnyvlca7j"
@@ -64,6 +63,7 @@ properties/4/spawn = true
 properties/4/replication_mode = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=1556551879 groups=["damageable"]]
+physics_interpolation_mode = 1
 script = ExtResource("1_rpqav")
 
 [node name="head" type="Node3D" parent="." unique_id=2876213]

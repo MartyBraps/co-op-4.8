@@ -65,7 +65,7 @@ func _process(_delta: float) -> void:
 	yrot = 0.0
 	pitch = 0.0
 	
-	if Input.is_action_just_pressed("shoot"):
+	if Input.is_action_just_pressed("shoot") and gun_equipped:
 		shoot()
 		
 	if Input.is_action_just_pressed("interact"):
@@ -99,13 +99,13 @@ func interact():
 			equip_weapon(looking_at)
 	
 func equip_weapon(weapon):
-	equipped_item = weapon
-	gun_equipped = true
-	weapon.on_equipped.rpc(int(name))
+	if not weapon.equipped:
+		equipped_item = weapon
+		gun_equipped = true
+		weapon.on_equipped.rpc(int(name))
 
 func shoot():
-	if gun_equipped: 
-		equipped_item.shoot.rpc()
+	equipped_item.shoot.rpc()
 		
 @rpc("any_peer", "call_local")
 func receive_damage():

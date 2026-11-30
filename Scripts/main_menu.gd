@@ -1,4 +1,5 @@
 extends Control
+class_name Main_Menu
 
 @onready var host: Button = $MarginContainer/CenterContainer/LobbyList/HostButton
 @onready var join: Button = $MarginContainer/CenterContainer/LobbyList/JoinButton

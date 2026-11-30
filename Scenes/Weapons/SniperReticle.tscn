@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://durqiqppwpaw5"]
+
+[node name="Reticle" type="Node2D" unique_id=1156124993]
+
+[node name="VerticalLine" type="Line2D" parent="." unique_id=1809085706]
+points = PackedVector2Array(256, 512, 256, 0)
+width = 4.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="HorizontalLine" type="Line2D" parent="." unique_id=388659873]
+points = PackedVector2Array(512, 256, 0, 256)
+closed = true
+width = 4.0
+default_color = Color(0, 0, 0, 1)

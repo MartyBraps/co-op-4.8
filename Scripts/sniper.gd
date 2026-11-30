@@ -4,6 +4,7 @@ class_name SniperRifle
 @onready var barrel_marker: Marker3D = $BarrelMarker
 @onready var scope_marker: Marker3D = $ScopeMarker
 @onready var handle_marker: Marker3D = $HandleMarker
+@onready var label: Label3D = $Label3D
 
 @export var BULLET : PackedScene
 
@@ -13,6 +14,11 @@ var owner_ID : int
 var rate_of_fire := 1.0 # seconds between shots
 var mag_size := 5 # bullets before reload required
 var reload_time 
+
+func _process(delta: float) -> void:
+	label.text = "owner_ID = " + str(owner_ID) + " Equipped = " + str(equipped)
+	label.global_position = global_position
+	label.global_position.y = global_position.y + 1.0
 
 @rpc("any_peer", "call_local")
 func shoot():
@@ -36,6 +42,7 @@ func on_equipped(owner_name:int):
 		freeze = true
 		owner_ID = owner_name
 		print("picked up by: ", owner_ID) ## both players can pick it up at the same time right now
+	else: print("already equipped by: ", owner_ID)
 	
 @rpc("any_peer", "call_local")	
 func on_dropped():

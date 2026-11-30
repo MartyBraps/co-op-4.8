@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://jjbx7kad3nwu"]
+
+[ext_resource type="Shader" uid="uid://c7rujcoqa5cia" path="res://Resources/Mats/Scope.tres" id="1_ij1v0"]
+[ext_resource type="PackedScene" uid="uid://durqiqppwpaw5" path="res://Scenes/Weapons/SniperReticle.tscn" id="2_t5sdr"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a3k6x"]
+top_radius = 0.056640625
+bottom_radius = 0.056640625
+height = 0.2338562
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pjqbj"]
+viewport_path = NodePath("Display/ReticleView")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t5sdr"]
+viewport_path = NodePath("Display/ScopeView")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0j345"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_ij1v0")
+shader_parameter/reticle_texture = SubResource("ViewportTexture_pjqbj")
+shader_parameter/scope_texture = SubResource("ViewportTexture_t5sdr")
+shader_parameter/scope_radius = 0.05
+shader_parameter/reticle_depth = 2.0
+shader_parameter/parallax_factor = 0.1
+shader_parameter/view_edge_fade_factor = 0.05
+shader_parameter/eyebox_position = 0.15
+shader_parameter/eyebox_tolerance = 0.4
+shader_parameter/eyebox_fade_distance = 0.05
+shader_parameter/shadow_inner_radius = 0.999999977648
+shader_parameter/shadow_fade_factor = 0.67
+shader_parameter/shadow_movement_factor = 0.999999988824
+
+[sub_resource type="QuadMesh" id="QuadMesh_a3k6x"]
+size = Vector2(0.1, 0.1)
+
+[node name="PhysicalScope" type="Node3D" unique_id=14922580]
+
+[node name="ScopeMesh" type="MeshInstance3D" parent="." unique_id=356849675]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -5.1164255e-09, -0.11705017)
+mesh = SubResource("CylinderMesh_a3k6x")
+
+[node name="Display" type="Node3D" parent="." unique_id=1396145586]
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Display" unique_id=1418396902]
+remote_path = NodePath("../ScopeView/Camera3D")
+
+[node name="SightPicture" type="MeshInstance3D" parent="Display" unique_id=1119261129]
+material_override = SubResource("ShaderMaterial_0j345")
+mesh = SubResource("QuadMesh_a3k6x")
+
+[node name="ReticleView" type="SubViewport" parent="Display" unique_id=199093336]
+transparent_bg = true
+
+[node name="Reticle" parent="Display/ReticleView" unique_id=1156124993 instance=ExtResource("2_t5sdr")]
+
+[node name="ScopeView" type="SubViewport" parent="Display" unique_id=847006053]
+use_hdr_2d = true
+
+[node name="Camera3D" type="Camera3D" parent="Display/ScopeView" unique_id=325558112]
+fov = 37.5

@@ -20,7 +20,7 @@ section_segments = 1
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jxgah"]
 render_priority = 0
 shader = ExtResource("2_jxgah")
-shader_parameter/Emission = Color(1.353256, 0.797073, 0, 1)
+shader_parameter/Emission = Color(1.8247963, 1.0841275, 0, 1)
 
 [sub_resource type="QuadMesh" id="QuadMesh_0j345"]
 
@@ -50,17 +50,17 @@ script = ExtResource("3_8bitv")
 [node name="TracerOrigin" type="Node3D" parent="." unique_id=234571780]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TracerOrigin" unique_id=1391253298]
-transform = Transform3D(0.13045017, 0, 0, 0, -1.4195302e-07, 0.14455877, 0, -3.2475064, -6.3188645e-09, 0, 0, -1.5094204)
+transform = Transform3D(0.095439225, 0, 0, 0, -4.257531e-08, 0.105761275, 0, -0.97400945, -4.6229722e-09, 0, 0, -0.47155666)
 material_override = SubResource("ShaderMaterial_jxgah")
 mesh = SubResource("QuadMesh_0j345")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="TracerOrigin" unique_id=1489166284]
-transform = Transform3D(-6.318863e-09, -1.4195301e-07, 0.22640687, -0.14455876, 6.204965e-15, -9.896559e-09, 0, -3.2475064, -9.896559e-09, 0, 0, -1.5094204)
+transform = Transform3D(-4.6229713e-09, -4.257531e-08, 0.07600223, -0.105761275, 1.8610263e-15, -3.3221632e-09, 0, -0.9740095, -3.3221632e-09, 0, 0, -0.47155666)
 material_override = SubResource("ShaderMaterial_jxgah")
 mesh = SubResource("QuadMesh_0j345")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="TracerOrigin" unique_id=1155820768]
-transform = Transform3D(4.8956763e-09, 0.112, 3.802074e-07, 0.112, -4.8956754e-09, -1.1006527e-07, -4.895675e-09, 1.691153e-08, -2.518, 0, 0, -1.5094204)
+transform = Transform3D(3.40041e-09, 0.0777923, 3.816558e-07, 0.0777923, -3.4004093e-09, -1.1048457e-07, -3.4004093e-09, 1.1746311e-08, -2.5275922, 0, 0, -0.5518452)
 material_override = SubResource("ShaderMaterial_jxgah")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_0j345")

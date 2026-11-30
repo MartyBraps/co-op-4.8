@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://dmqlf1uak8tgy"]
 
 [ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_pbw6q"]
-[ext_resource type="PackedScene" uid="uid://d1cja727da4vw" path="res://Scenes/Player.tscn" id="2_v1gob"]
+[ext_resource type="Script" uid="uid://b5fjt1xab1w5y" path="res://Scripts/world_3d.gd" id="3_50glp"]
 [ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/sniper.tscn" id="3_jw32o"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="4_50glp"]
+[ext_resource type="PackedScene" uid="uid://b2ap3qrl0no2d" path="res://Scenes/player_spawner.tscn" id="5_bmxlf"]
+[ext_resource type="Script" uid="uid://dyte1268f2i44" path="res://Scripts/gui.gd" id="5_jw32o"]
 [ext_resource type="Script" uid="uid://itq0s03p5vhn" path="res://Scripts/multiplayer_id_debug.gd" id="5_vy5pj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a3k6x"]
@@ -63,15 +65,15 @@ size = Vector2(2, 2)
 
 [node name="Main" type="Node" unique_id=2116696008]
 script = ExtResource("1_pbw6q")
-player_scene = ExtResource("2_v1gob")
 
 [node name="World3D" type="Node3D" parent="." unique_id=1856120290]
+script = ExtResource("3_50glp")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="World3D" unique_id=483804452]
 _spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
 spawn_path = NodePath("../PlayerSpawner")
 
-[node name="PlayerSpawner" type="Marker3D" parent="World3D" unique_id=1192983679]
+[node name="PlayerSpawner" parent="World3D" unique_id=1382987879 instance=ExtResource("5_bmxlf")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
 
@@ -128,6 +130,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_behavior_recursive = 1
+script = ExtResource("5_jw32o")
 
 [node name="HUD" type="Control" parent="GUI" unique_id=1005919334]
 visible = false

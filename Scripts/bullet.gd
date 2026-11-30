@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 			if raycast.get_collider().is_in_group("damageable"):
 				var hit_object := raycast.get_collider()
 				print(hit_object.name, " was hit. ->", multiplayer.get_unique_id())
-				if owner_ID == get_multiplayer_authority():
+				if owner_ID == multiplayer.get_unique_id():
 					print("shot fired by: ", owner_ID)
 					print("applying damage")
 					hit_object.receive_damage.rpc_id(int(hit_object.name))

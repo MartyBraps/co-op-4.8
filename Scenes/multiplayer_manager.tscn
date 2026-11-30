@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cnm7r0wqrbcfj"]
+
+[ext_resource type="Script" uid="uid://b6h148eil53pp" path="res://Scripts/multiplayer_manager.gd" id="1_2g16a"]
+
+[node name="MultiplayerManager" type="Node" unique_id=634074895]
+script = ExtResource("1_2g16a")
