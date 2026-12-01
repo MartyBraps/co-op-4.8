@@ -63,7 +63,6 @@ properties/4/spawn = true
 properties/4/replication_mode = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=1556551879 groups=["damageable"]]
-physics_interpolation_mode = 1
 script = ExtResource("1_rpqav")
 
 [node name="head" type="Node3D" parent="." unique_id=2876213]
@@ -77,7 +76,7 @@ size = 0.1
 script = ExtResource("2_gntrk")
 
 [node name="HandRay" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
-target_position = Vector3(0, 0, -2)
+target_position = Vector3(0, 0, -2.5)
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="head/Camera3D" unique_id=1510359171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04810524, -0.13850555)
@@ -87,8 +86,11 @@ mesh = SubResource("BoxMesh_a3k6x")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="head/Camera3D" unique_id=126514508]
 mesh = SubResource("SphereMesh_a3k6x")
 
+[node name="Aim" type="Marker3D" parent="head/Camera3D" unique_id=1721263310]
+transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0, -0.109, -0.1)
+
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.148, -1.207)
+transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0.5721372, -0.16753578, -0.28483498)
 
 [node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2626953, 0)
@@ -101,6 +103,7 @@ shape = SubResource("SphereShape3D_a3k6x")
 [node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=624043545]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 0.9999988, -0.0015314074, 0, 0.0015314074, 0.9999988, 0, -0.2614743, -0.00040042415)
+top_level = true
 mesh = SubResource("CapsuleMesh_a3k6x")
 script = ExtResource("4_dewec")
 

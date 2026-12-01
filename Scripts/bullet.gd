@@ -7,7 +7,6 @@ extends Node3D
 @export var life_time : float = 3.0
 var max_ricochets : int = 3
 
-var owner_ID : int
 var raycast : RayCast3D
 var barrel_basis : Basis
 var gravity := 9.8
@@ -63,15 +62,8 @@ func _physics_process(delta: float) -> void:
 		if raycast.is_colliding():
 			if raycast.get_collider().is_in_group("damageable"):
 				var hit_object := raycast.get_collider()
-				print(hit_object.name, " was hit. ->", multiplayer.get_unique_id())
-				if owner_ID == multiplayer.get_unique_id():
-					print("shot fired by: ", owner_ID)
-					print("applying damage")
+				if is_multiplayer_authority():
 					hit_object.receive_damage.rpc_id(int(hit_object.name))
-				else:
-					print("bullet owner_ID is: ", owner_ID, " but multiplayer authority is: ", multiplayer.get_unique_id())
-					print("shot not fired by multiplayer authority. not registering")
-				
 				
 				self.queue_free() #for now we won't do ricochets or penetration after a successful hit
 				

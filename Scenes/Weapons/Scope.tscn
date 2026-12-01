@@ -20,16 +20,16 @@ render_priority = 0
 shader = ExtResource("1_ij1v0")
 shader_parameter/reticle_texture = SubResource("ViewportTexture_pjqbj")
 shader_parameter/scope_texture = SubResource("ViewportTexture_t5sdr")
-shader_parameter/scope_radius = 0.05
-shader_parameter/reticle_depth = 2.0
+shader_parameter/scope_radius = 0.02
+shader_parameter/reticle_depth = 2.311
 shader_parameter/parallax_factor = 0.1
-shader_parameter/view_edge_fade_factor = 0.05
+shader_parameter/view_edge_fade_factor = 0.066000003135
 shader_parameter/eyebox_position = 0.15
 shader_parameter/eyebox_tolerance = 0.4
 shader_parameter/eyebox_fade_distance = 0.05
 shader_parameter/shadow_inner_radius = 0.999999977648
 shader_parameter/shadow_fade_factor = 0.67
-shader_parameter/shadow_movement_factor = 0.999999988824
+shader_parameter/shadow_movement_factor = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_a3k6x"]
 size = Vector2(0.1, 0.1)
@@ -38,11 +38,13 @@ size = Vector2(0.1, 0.1)
 
 [node name="ScopeMesh" type="MeshInstance3D" parent="." unique_id=356849675]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -5.1164255e-09, -0.11705017)
+visible = false
 mesh = SubResource("CylinderMesh_a3k6x")
 
 [node name="Display" type="Node3D" parent="." unique_id=1396145586]
 
 [node name="RemoteTransform3D" type="RemoteTransform3D" parent="Display" unique_id=1418396902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3642378)
 remote_path = NodePath("../ScopeView/Camera3D")
 
 [node name="SightPicture" type="MeshInstance3D" parent="Display" unique_id=1119261129]
@@ -58,4 +60,5 @@ transparent_bg = true
 use_hdr_2d = true
 
 [node name="Camera3D" type="Camera3D" parent="Display/ScopeView" unique_id=325558112]
-fov = 37.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3642378)
+fov = 10.0

@@ -6,6 +6,7 @@ class_name MultiplayerManager
 @onready var world_2d: Node2D = main.world_2d
 @onready var world_3d: World_3D = main.world_3d
 
+@onready var multiplayer_spawner: MultiplayerSpawner = world_3d.multiplayer_spawner
 @onready var player_spawner: PlayerSpawner = world_3d.player_spawner
 @onready var spawn_radius := player_spawner.spawn_radius
 
@@ -34,6 +35,7 @@ func _ready() -> void:
 	#connect main menu signals to main functions
 	main_menu.host_button.connect(on_host_button_pressed)
 	main_menu.join_button.connect(join)
+	multiplayer_spawner.spawned.connect(_on_multiplayer_spawner_spawned)
 	_ready_steam()
 	
 func host(): 
@@ -127,9 +129,9 @@ func on_steam_created(result: int, _lobby_id: int):
 		multiplayer.multiplayer_peer = steam_peer
 
 func on_host_button_pressed():
-	print("world script is connected to mm script")
 	host()
 	
 func _on_multiplayer_spawner_spawned(node: Node) -> void: #connects health changed and health bar for everyone except multiplayer authority
 	if node.is_multiplayer_authority():
 		node.health_changed.connect(gui.update_health_bar)
+		print("connected ", node, " to gui.update_health_bar")
