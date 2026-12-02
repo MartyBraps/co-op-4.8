@@ -34,18 +34,16 @@ func reload():
 	pass
 
 @rpc("any_peer", "call_local")
-func on_equipped(equipper:player_character): ##equipping is all fucked with the sync
-	set_multiplayer_authority(int(equipper.name))
-	self.reparent(equipper.camera)
+func on_equipped(equipper_name : int): ##equipping is all fucked with the sync
+	set_multiplayer_authority(equipper_name)
 	equipped = true
 	freeze = true
 	set_collision_layer_value(1, 0)
 	print("picked up by: ", str(get_multiplayer_authority()))
 	
 @rpc("any_peer", "call_local")	
-func on_dropped(dropper:player_character):
+func on_dropped():
 	if equipped:
-		self.reparent(dropper.world_3d)
 		set_collision_layer_value(1, 1)
 		equipped = false
 		freeze = false

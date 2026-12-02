@@ -3,7 +3,9 @@ res://addons/godotsteam/editor/updater.tres
 res://Resources/Mats/tracer.tres
 res://Resources/Mats/trail_process_mat.tres
 res://Resources/Mats/Scope.tres
-res://Scenes/Weapons/sniper.tscn
-res://Scenes/Weapons/Scope.tscn
 res://Scripts/player.gd
 res://Scripts/sniper.gd
+res://Scenes/Weapons/sniper.tscn
+res://Scripts/camera_3d.gd
+res://Scripts/interpolation-fix.gd
+res://Scenes/Main.tscn

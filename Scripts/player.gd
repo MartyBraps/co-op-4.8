@@ -1,5 +1,5 @@
 extends CharacterBody3D
-class_name player_character
+class_name multiplayer_player
 
 signal health_changed(health)
 
@@ -61,7 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		pitch = - mouse_y * sensitivity * 0.001
 		
 		
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -78,24 +78,6 @@ func _process(delta: float) -> void:
 		
 	if Input.is_action_just_pressed("interact"):
 		interact()
-	
-	if Input.is_action_pressed("aim"): ##bad way to do it but for now it works
-		if gun_equipped:
-			equipped_item.position = lerp(equipped_item.position, aim.position, delta * 20.0)
-			camera.fov = lerp(camera.fov, FOV_scoped, delta * 20.0)
-	else:
-		if gun_equipped:
-			equipped_item.position = lerp(equipped_item.position, hand_position.position, delta * 10.0 )
-			camera.fov = lerp(camera.fov, FOV, delta * 20.0)
-			
-	if Input.is_action_just_pressed("aim"):
-		sensitivity = sensitivity * (FOV_scoped/FOV)
-		aimed = true
-		
-	if Input.is_action_just_released("aim"):
-		sensitivity = sensitivity / (FOV_scoped/FOV)
-		aimed = false
-	
 	
 func _physics_process(delta: float) -> void:
 
@@ -115,6 +97,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+	if equipped_item and gun_equipped:
+		hold_weapon(equipped_item)
+	
 
 func interact():
 	hand_ray.force_raycast_update()
@@ -132,16 +118,18 @@ func equip_weapon(weapon):
 	if not weapon.equipped:
 		equipped_item = weapon
 		gun_equipped = true
-		weapon.global_transform = hand_position.global_transform
-		weapon.on_equipped.rpc(int(name))
+		weapon.on_equipped.rpc(int(self.name))
 	else:
 		print("weapon already equipped by ", weapon.get_multiplayer_authority())
 		
 func drop_weapon(weapon):
-	weapon.on_dropped.rpc(self)
-	weapon.linear_velocity += -throw_speed * basis.z
+	weapon.on_dropped.rpc()
+	weapon.linear_velocity += hand_position.global_basis.z * 5.0
 	equipped_item = null
 	gun_equipped = false
+	
+func hold_weapon(weapon):
+	weapon.global_transform = hand_position.global_transform
 		
 func shoot():
 	if equipped_item and gun_equipped:

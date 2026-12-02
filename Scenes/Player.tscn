@@ -5,7 +5,6 @@
 [ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="2_ksbbd"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_kyqiw"]
 [ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="3_glx4g"]
-[ext_resource type="Script" uid="uid://bvaf3cjti0yhi" path="res://Scripts/interpolation-fix.gd" id="4_dewec"]
 [ext_resource type="RDShaderFile" uid="uid://i6rnwhmss334" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_overlay.glsl" id="4_miouo"]
 [ext_resource type="RDShaderFile" uid="uid://bxoh2vy6m4s83" path="res://addons/godot-motion-blur/pre_blur_processing/shader_stages/pre_blur_processor.glsl" id="5_o3h8g"]
 [ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="6_1e7my"]
@@ -69,6 +68,7 @@ script = ExtResource("1_rpqav")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1252289651]
+physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
 top_level = true
 compositor = SubResource("Compositor_xqcea")
@@ -103,9 +103,7 @@ shape = SubResource("SphereShape3D_a3k6x")
 [node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=624043545]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 0.9999988, -0.0015314074, 0, 0.0015314074, 0.9999988, 0, -0.2614743, -0.00040042415)
-top_level = true
 mesh = SubResource("CapsuleMesh_a3k6x")
-script = ExtResource("4_dewec")
 
 [node name="Nameplate" type="Label3D" parent="." unique_id=92667696]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000001, 0)
