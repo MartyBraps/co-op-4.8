@@ -46,4 +46,10 @@ replication_config = SubResource("SceneReplicationConfig_hfjfm")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=948152632]
 top_level = true
+visible = false
 billboard = 2
+
+[node name="Flash" type="OmniLight3D" parent="." unique_id=1746314667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05093661, 1.0526905)
+light_color = Color(1, 0.70980394, 0, 1)
+omni_range = 10.0

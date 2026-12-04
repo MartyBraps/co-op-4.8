@@ -92,6 +92,15 @@ transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0.5721372, -0.16753578, -0.28483498)
 
+[node name="Flashlight" type="SpotLight3D" parent="head/Camera3D" unique_id=262388037]
+transform = Transform3D(0.99998194, -0.0021601121, -0.005611615, 0.0021331601, 0.99998623, -0.0048044063, 0.005621915, 0.004792349, 0.99997276, 0.43273765, -0.28356355, -0.28483498)
+light_energy = 5.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+spot_range = 20.0
+spot_attenuation = 2.0
+spot_angle = 26.132566
+
 [node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2626953, 0)
 shape = SubResource("CapsuleShape3D_a3k6x")

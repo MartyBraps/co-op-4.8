@@ -5,21 +5,25 @@ class_name SniperRifle
 @onready var scope_marker: Marker3D = $ScopeMarker
 @onready var handle_marker: Marker3D = $HandleMarker
 @onready var label: Label3D = $Label3D
+@onready var flash: OmniLight3D = $Flash
 
 @export var BULLET : PackedScene
 @export var equipped := false
+@export var flash_strength := 5.0
 
 var rate_of_fire := 1.0 # seconds between shots
 var mag_size := 5 # bullets before reload required
 var reload_time 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	flash.light_energy = move_toward(flash.light_energy, 0.0, 100.0 * delta)
 	label.text = "owner_ID = " + str(get_multiplayer_authority()) + " Equipped = " + str(equipped)
 	label.global_position = global_position
 	label.global_position.y = global_position.y + 1.0
 
 @rpc("any_peer", "call_local")
 func shoot():
+	flash.light_energy = flash_strength + randf_range(-3.0, 1.0)
 	var bullet := BULLET.instantiate()
 	bullet.set_multiplayer_authority(get_multiplayer_authority())
 	bullet.top_level = true

@@ -12,6 +12,9 @@ signal health_changed(health)
 @onready var aim: Marker3D = $head/Camera3D/Aim
 @onready var hand_ray: RayCast3D = $head/Camera3D/HandRay
 
+@onready var flashlight: SpotLight3D = $head/Camera3D/Flashlight
+var light := false
+
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
@@ -49,6 +52,8 @@ func _ready() -> void:
 		set_process(false)
 		set_physics_process(false)
 		set_process_unhandled_input(false)
+		
+	flashlight.light_energy = 0.0
 
 func _unhandled_input(event: InputEvent) -> void:
 
@@ -62,6 +67,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		
 func _process(_delta: float) -> void:
+	
+	if Input.is_action_just_pressed("flashlight"):
+		if light:
+			flashlight.light_energy = 0.0
+			light = false
+		else:
+			flashlight.light_energy = 10.0
+			light = true
 
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:

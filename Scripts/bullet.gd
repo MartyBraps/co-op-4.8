@@ -21,7 +21,7 @@ var current_interval := 0.0
 var ricochet_count : int = 0
 var penetrated : bool = false
 #DEBUG
-@export var resolution : int = 16 # number of debug-lines per arc
+@export var resolution : int = 128 # number of debug-lines per arc
 var last_debug_pos
 
 func _ready() -> void:
@@ -46,13 +46,15 @@ func _physics_process(delta: float) -> void:
 	raycast.target_position = target
 	
 	#DEBUG
-	if current_lifetime - current_interval > life_time/resolution:
-		if ricochet_count:
-			DebugDraw.draw_line(last_debug_pos, self.global_position, Color.ORANGE)
-		else: 
-			DebugDraw.draw_line(last_debug_pos, self.global_position, Color.RED)
-		current_interval += life_time/resolution
-		last_debug_pos = self.global_position
+	DebugDraw.draw_line(last_debug_pos, self.global_position, Color.ORANGE)
+	last_debug_pos = self.global_position
+	#if current_lifetime - current_interval > life_time/resolution:
+		#if ricochet_count:
+			#DebugDraw.draw_line(last_debug_pos, self.global_position, Color.ORANGE)
+		#else: 
+			#DebugDraw.draw_line(last_debug_pos, self.global_position, Color.RED)
+		#current_interval += life_time/resolution
+		#last_debug_pos = self.global_position
 	#END DEBUG
 	
 	if raycast.is_inside_tree():
