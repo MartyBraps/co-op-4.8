@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_pbw6q"]
 [ext_resource type="Script" uid="uid://b5fjt1xab1w5y" path="res://Scripts/world_3d.gd" id="3_50glp"]
-[ext_resource type="PackedScene" uid="uid://uy5jfsjy7qdo" path="res://Scenes/creepy_level.tscn" id="4_v1gob"]
+[ext_resource type="PackedScene" uid="uid://bh7m87r5opcjx" path="res://Scenes/test_level.tscn" id="4_v1gob"]
 [ext_resource type="PackedScene" uid="uid://b2ap3qrl0no2d" path="res://Scenes/player_spawner.tscn" id="5_bmxlf"]
 [ext_resource type="Script" uid="uid://dyte1268f2i44" path="res://Scripts/gui.gd" id="5_jw32o"]
 [ext_resource type="Script" uid="uid://itq0s03p5vhn" path="res://Scripts/multiplayer_id_debug.gd" id="5_vy5pj"]
@@ -38,8 +38,8 @@ spawn_path = NodePath("../PlayerSpawner")
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
 
-[node name="CreepyLevel" parent="World3D" unique_id=1405798092 instance=ExtResource("4_v1gob")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09436035, 0, 0.07947159)
+[node name="TestLevel" parent="World3D" unique_id=1308056629 instance=ExtResource("4_v1gob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
 
 [node name="World2D" type="Node2D" parent="." unique_id=4312475]
 

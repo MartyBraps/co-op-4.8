@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://uy5jfsjy7qdo"]
 
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="1_8xnmi"]
-[ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/sniper.tscn" id="2_gesyh"]
+[ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/Sniper.tscn" id="2_gesyh"]
+
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ejki1"]
 size = Vector2(1000, 1000)
