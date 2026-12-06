@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bh7m87r5opcjx"]
 
+[ext_resource type="PackedScene" uid="uid://dx8wwkr8s5kin" path="res://Scenes/Weapons/Rigidbodies/rb_sniper.tscn" id="2_dtjkg"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_eglq2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a3k6x"]
@@ -85,3 +86,6 @@ size = Vector3(1, 3, 2.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=504445361]
 shape = SubResource("BoxShape3D_0j345")
+
+[node name="RB_Sniper" parent="." unique_id=1649434764 instance=ExtResource("2_dtjkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32381082, 0.6444516, -0.01967454)

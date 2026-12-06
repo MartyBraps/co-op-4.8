@@ -1,5 +1,4 @@
-res://Scenes/Weapons/Rigidbodies/rb_firearm.tscn
+res://Scenes/Player.tscn
 res://addons/godotsteam/editor/updater.tres
 res://Resources/Mats/tracer.tres
 res://Resources/Mats/Scope.tres
-res://Scenes/Main.tscn

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dx8wwkr8s5kin"]
+
+[ext_resource type="Script" uid="uid://cdxs3kdcnnsea" path="res://Scripts/Weapon Scripts/rb_sniper.gd" id="1_32da2"]
+[ext_resource type="PackedScene" uid="uid://dybdj850yo4ua" path="res://Resources/Models/BasicSniper.glb" id="2_el4x7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a3k6x"]
+size = Vector3(1.3652954, 0.28710938, 0.055664063)
+
+[node name="RB_Sniper" type="RigidBody3D" unique_id=1649434764]
+script = ExtResource("1_32da2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=379422752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31747437, 0, 0)
+shape = SubResource("BoxShape3D_a3k6x")
+
+[node name="BasicSniper" parent="." unique_id=1438347447 instance=ExtResource("2_el4x7")]

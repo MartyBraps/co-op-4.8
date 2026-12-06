@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://wt8cx8waxnmy"]
+
+[ext_resource type="Script" uid="uid://ctd7xbnpe77e3" path="res://Scripts/Weapon Scripts/sniper.gd" id="1_hfjfm"]
+[ext_resource type="PackedScene" uid="uid://dybdj850yo4ua" path="res://Resources/Models/BasicSniper.glb" id="2_4d81l"]
+
+[node name="Sniper" type="Node3D" unique_id=706477164]
+script = ExtResource("1_hfjfm")
+
+[node name="BasicSniper" parent="." unique_id=1438347447 instance=ExtResource("2_4d81l")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)

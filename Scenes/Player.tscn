@@ -90,7 +90,7 @@ mesh = SubResource("SphereMesh_a3k6x")
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0, -0.109, -0.1)
 
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
-transform = Transform3D(0.99999994, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000002, 0.31734896, -0.20991391, -0.26717633)
+transform = Transform3D(-0.99999994, 0, -8.74228e-08, 0, 1.0000004, 0, 8.742277e-08, 0, -1.0000002, 0.31734896, -0.20991391, -0.26717633)
 
 [node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2626953, 0)

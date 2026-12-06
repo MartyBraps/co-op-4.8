@@ -73,9 +73,13 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact"):
 		interact()
 		
+	if Input.is_action_just_pressed("drop object"):
+		if gun_equipped:
+			drop_weapon()
+		
 	if equipped_weapon and hand_container.get_child(0): 
 		if gun_equipped:
-			pass #weapon sway and ads logic etc
+			hand_container.global_transform = hand_position.global_transform
 	
 func _physics_process(delta: float) -> void:
 
@@ -101,33 +105,30 @@ func interact():
 	hand_ray.force_raycast_update()
 	if hand_ray.is_colliding() and not equipped_weapon:
 		var looking_at := hand_ray.get_collider()
-		print("interacting with: ", looking_at, " ->", multiplayer.get_unique_id())
-		if looking_at.is_in_group("weapon"):
-			equip_weapon(looking_at.proxy_for)
+		print("trying to interact with: ", looking_at, " ->", multiplayer.get_unique_id())
+		if looking_at is RB_Firearm:
+			var gun : PackedScene = looking_at.type
+			equip_weapon.rpc(gun)
+			print("equipping ", looking_at.type.resource_path.get_file())
 			looking_at.remove.rpc()
-	else:
-		if gun_equipped and not aimed:
-			drop_weapon()
 			
-@rpc
+@rpc("authority","call_local")
 func equip_weapon(weapon : PackedScene):
 	var new_weapon = weapon.instantiate()
 	hand_container.add_child(new_weapon)
 	equipped_weapon = new_weapon
 	gun_equipped = true
 	print("adding ", new_weapon, " to hands")
-		
-func drop_weapon():
-	#add the rigidbody proxy back into the world 
-	## this shit is fucked
-	var weapon = hand_container.get_child(0)
-	var rb = weapon.rigidbody_proxy
-	print(rb)
-	var new_rb = rb.instantiate()
-	#rb.global_transform = hand_container.global_transform
-	#rb.linear_velocity = 3.0 * hand_container.global_basis.z
-	world_3d.weapons.add_child(new_rb)
 	
+@rpc("authority","call_local")		
+func drop_weapon():
+	if hand_container.get_child(0) is Firearm:
+		var weapon : Firearm = hand_container.get_child(0)
+		print("attempting to drop ", weapon)
+		print("rb proxy is ", weapon.rb_proxy) ## This returns the correct scene
+		var proxy = weapon.rb_proxy.instantiate() ## This returns null
+		print("proxy_scene is ", proxy)
+		
 	#for child in hand_container.get_children():
 		#child.queue_free()
 	#print("removed ", equipped_weapon.name, "  from hands")
