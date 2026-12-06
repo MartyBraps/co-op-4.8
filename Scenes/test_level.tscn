@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bh7m87r5opcjx"]
 
-[ext_resource type="PackedScene" uid="uid://wt8cx8waxnmy" path="res://Scenes/Weapons/Sniper.tscn" id="1_dtjkg"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_eglq2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a3k6x"]
@@ -45,9 +44,6 @@ volumetric_fog_temporal_reprojection_enabled = false
 size = Vector3(1, 3, 2.5)
 
 [node name="TestLevel" type="Node3D" unique_id=1308056629]
-
-[node name="Sniper" parent="." unique_id=1062576974 instance=ExtResource("1_dtjkg")]
-transform = Transform3D(-0.16887711, -0.048593234, 0.98443854, -0.3654799, 0.93066835, -0.016757764, -0.91537154, -0.36262247, -0.17492843, -0.41716424, 0.7757826, 0.10069987)
 
 [node name="Box" type="StaticBody3D" parent="." unique_id=2062470592]
 

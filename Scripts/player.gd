@@ -10,6 +10,7 @@ signal health_changed(health)
 @onready var hand_position: Marker3D = $head/Camera3D/HandPosition
 @onready var aim: Marker3D = $head/Camera3D/Aim
 @onready var hand_ray: RayCast3D = $head/Camera3D/HandRay
+@onready var hand_container: Node3D = $HandContainer
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -23,7 +24,8 @@ var yrot : float
 var pitch : float
 
 var gun_equipped := false
-var equipped_item
+#var equipped_item
+var equipped_weapon : Firearm
 var aimed := false
 
 var health : int = 100
@@ -70,6 +72,10 @@ func _process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("interact"):
 		interact()
+		
+	if equipped_weapon and hand_container.get_child(0): 
+		if gun_equipped:
+			pass #weapon sway and ads logic etc
 	
 func _physics_process(delta: float) -> void:
 
@@ -93,23 +99,41 @@ func _physics_process(delta: float) -> void:
 
 func interact():
 	hand_ray.force_raycast_update()
-	if hand_ray.is_colliding() and not equipped_item:
+	if hand_ray.is_colliding() and not equipped_weapon:
 		var looking_at := hand_ray.get_collider()
 		print("interacting with: ", looking_at, " ->", multiplayer.get_unique_id())
 		if looking_at.is_in_group("weapon"):
-			equip_weapon(looking_at)
+			equip_weapon(looking_at.proxy_for)
 			looking_at.remove.rpc()
-			#hand_position.add_child()
 	else:
 		if gun_equipped and not aimed:
-			drop_weapon(equipped_item)
+			drop_weapon()
 			
-	
-func equip_weapon(weapon):
-	pass
+@rpc
+func equip_weapon(weapon : PackedScene):
+	var new_weapon = weapon.instantiate()
+	hand_container.add_child(new_weapon)
+	equipped_weapon = new_weapon
+	gun_equipped = true
+	print("adding ", new_weapon, " to hands")
 		
-func drop_weapon(weapon):
-	pass
+func drop_weapon():
+	#add the rigidbody proxy back into the world 
+	## this shit is fucked
+	var weapon = hand_container.get_child(0)
+	var rb = weapon.rigidbody_proxy
+	print(rb)
+	var new_rb = rb.instantiate()
+	#rb.global_transform = hand_container.global_transform
+	#rb.linear_velocity = 3.0 * hand_container.global_basis.z
+	world_3d.weapons.add_child(new_rb)
+	
+	#for child in hand_container.get_children():
+		#child.queue_free()
+	#print("removed ", equipped_weapon.name, "  from hands")
+	#equipped_weapon = null
+	#gun_equipped = false	
+	
 
 @rpc("any_peer", "call_local")
 func receive_damage():

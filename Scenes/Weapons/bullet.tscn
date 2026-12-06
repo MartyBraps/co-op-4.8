@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://dgpbmhwobf5ik"]
 
-[ext_resource type="Script" uid="uid://mwl6070bt3i8" path="res://Scripts/bullet.gd" id="1_14wxs"]
+[ext_resource type="Script" uid="uid://mwl6070bt3i8" path="res://Scripts/Weapon Scripts/bullet.gd" id="1_14wxs"]
 [ext_resource type="Shader" uid="uid://ct1has4ygu1sl" path="res://Resources/Mats/tracer.tres" id="2_jxgah"]
-[ext_resource type="Script" uid="uid://bx845h51ebjmk" path="res://Scripts/bullet_lifespan.gd" id="3_8bitv"]
+[ext_resource type="Script" uid="uid://bx845h51ebjmk" path="res://Scripts/Weapon Scripts/bullet_lifespan.gd" id="3_8bitv"]
 [ext_resource type="Material" uid="uid://dbgdk8se21xpb" path="res://Resources/Mats/trail_process_mat.tres" id="4_5e4cv"]
+
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uxqj6"]
 render_priority = 0

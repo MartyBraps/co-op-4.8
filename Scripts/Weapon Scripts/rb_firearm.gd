@@ -1,7 +1,7 @@
 extends RigidBody3D
-class_name RBSniperRifle
+class_name RB_Firearm
 
-#just the rigidbody representation of the sniper rifle
+#the rigidbody representation of the sniper rifle
 
 @rpc("any_peer","call_local")
 func remove():

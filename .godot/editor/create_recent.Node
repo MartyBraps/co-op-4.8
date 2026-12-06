@@ -1,13 +1,13 @@
+Node3D
+Marker3D
 CollisionShape3D
 StaticBody3D
 OmniLight3D
 SpotLight3D
-Node3D
 CSGCylinder3D
 DirectionalLight3D
 WorldEnvironment
 MeshInstance3D
-Marker3D
 Label3D
 Node
 Line2D

@@ -39,7 +39,9 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
 
 [node name="TestLevel" parent="World3D" unique_id=1308056629 instance=ExtResource("4_v1gob")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0011506081, 0.4, 0.9955983)
+
+[node name="Weapons" type="Node3D" parent="World3D" unique_id=1380334598]
 
 [node name="World2D" type="Node2D" parent="." unique_id=4312475]
 
