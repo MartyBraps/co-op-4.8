@@ -7,22 +7,16 @@ signal health_changed(health)
 @onready var world_3d : World_3D = main.world_3d
 @onready var camera: Camera3D = $head/Camera3D
 @onready var nameplate: Label3D = $Nameplate
-@onready var body_mesh: MeshInstance3D = $BodyMesh
 @onready var hand_position: Marker3D = $head/Camera3D/HandPosition
 @onready var aim: Marker3D = $head/Camera3D/Aim
 @onready var hand_ray: RayCast3D = $head/Camera3D/HandRay
-
-@onready var flashlight: SpotLight3D = $head/Camera3D/Flashlight
-var light := false
+@onready var hand_container: Node3D = $HandContainer
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 @export var sensitivity := 0.5
 @export var max_cam_pitch := 90.0
-@export var throw_speed := 3.0
-@export var FOV := 75.0
-@export var FOV_scoped := 35.0
 
 var mouse_x : float 
 var mouse_y : float
@@ -30,11 +24,11 @@ var yrot : float
 var pitch : float
 
 var gun_equipped := false
-var equipped_item
+#var equipped_item
+var equipped_weapon : Firearm
 var aimed := false
 
 var health : int = 100
-
 
 
 func _enter_tree() -> void:
@@ -53,8 +47,6 @@ func _ready() -> void:
 		set_physics_process(false)
 		set_process_unhandled_input(false)
 		
-	flashlight.light_energy = 0.0
-
 func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
@@ -68,14 +60,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func _process(_delta: float) -> void:
 	
-	if Input.is_action_just_pressed("flashlight"):
-		if light:
-			flashlight.light_energy = 0.0
-			light = false
-		else:
-			flashlight.light_energy = 10.0
-			light = true
-
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -85,12 +69,17 @@ func _process(_delta: float) -> void:
 	camera.rotation.x = clamp(camera.rotation.x + pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
 	yrot = 0.0
 	pitch = 0.0
-	
-	if Input.is_action_just_pressed("shoot") and gun_equipped:
-		shoot()
-		
+
 	if Input.is_action_just_pressed("interact"):
 		interact()
+		
+	if Input.is_action_just_pressed("drop object"):
+		if gun_equipped:
+			drop_weapon()
+		
+	if equipped_weapon and hand_container.get_child(0): 
+		if gun_equipped:
+			hand_container.global_transform = hand_position.global_transform
 	
 func _physics_process(delta: float) -> void:
 
@@ -110,44 +99,43 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
-	
-	if equipped_item and gun_equipped:
-		hold_weapon(equipped_item)
-	
+
 
 func interact():
 	hand_ray.force_raycast_update()
-	if hand_ray.is_colliding() and not equipped_item:
+	if hand_ray.is_colliding() and not equipped_weapon:
 		var looking_at := hand_ray.get_collider()
-		print("interacting with: ", looking_at, " ->", multiplayer.get_unique_id())
-		if looking_at.is_in_group("weapon"):
-			equip_weapon(looking_at)
-	else:
-		if gun_equipped and not aimed:
-			drop_weapon(equipped_item)
+		print("trying to interact with: ", looking_at, " ->", multiplayer.get_unique_id())
+		if looking_at is RB_Firearm:
+			var gun : PackedScene = looking_at.type
+			equip_weapon.rpc(gun)
+			print("equipping ", looking_at.type.resource_path.get_file())
+			looking_at.remove.rpc()
 			
+@rpc("authority","call_local")
+func equip_weapon(weapon : PackedScene):
+	var new_weapon = weapon.instantiate()
+	hand_container.add_child(new_weapon)
+	equipped_weapon = new_weapon
+	gun_equipped = true
+	print("adding ", new_weapon, " to hands")
 	
-func equip_weapon(weapon):
-	if not weapon.equipped:
-		equipped_item = weapon
-		gun_equipped = true
-		weapon.on_equipped.rpc(int(self.name))
-	else:
-		print("weapon already equipped by ", weapon.get_multiplayer_authority())
+@rpc("authority","call_local")		
+func drop_weapon():
+	if hand_container.get_child(0) is Firearm:
+		var weapon : Firearm = hand_container.get_child(0)
+		print("attempting to drop ", weapon)
+		print("rb proxy is ", weapon.rb_proxy) ## This returns the correct scene
+		var proxy = weapon.rb_proxy.instantiate() ## This returns null
+		print("proxy_scene is ", proxy)
 		
-func drop_weapon(weapon):
-	weapon.on_dropped.rpc()
-	weapon.linear_velocity += hand_position.global_basis.z * 5.0
-	equipped_item = null
-	gun_equipped = false
+	#for child in hand_container.get_children():
+		#child.queue_free()
+	#print("removed ", equipped_weapon.name, "  from hands")
+	#equipped_weapon = null
+	#gun_equipped = false	
 	
-func hold_weapon(weapon):
-	weapon.global_transform = hand_position.global_transform
-		
-func shoot():
-	if equipped_item and gun_equipped:
-		equipped_item.shoot.rpc()
-		
+
 @rpc("any_peer", "call_local")
 func receive_damage():
 	health -= 45

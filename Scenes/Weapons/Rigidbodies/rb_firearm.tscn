@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bls6rda65ej2b"]
+
+[ext_resource type="Script" uid="uid://deeet1ycsobqc" path="res://Scripts/Weapon Scripts/rb_firearm.gd" id="1_ejnju"]
+
+[node name="RB_Firearm" type="Node3D" unique_id=1327370902]
+script = ExtResource("1_ejnju")
