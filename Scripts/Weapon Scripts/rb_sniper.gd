@@ -5,3 +5,4 @@ class_name RB_Sniper
 
 func _ready() -> void: #assigns type 
 	type = SNIPER
+	print("rb_sniper readied. type set to: ", type)

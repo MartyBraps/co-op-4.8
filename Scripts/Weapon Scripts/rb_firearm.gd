@@ -7,6 +7,10 @@ class_name RB_Firearm
 
 const SNIPER = preload("uid://wt8cx8waxnmy")
 
+func _ready() -> void:
+	if SNIPER == null:
+		push_error("SNIPER is NULL")
+
 var type
 
 @rpc("any_peer","call_local")

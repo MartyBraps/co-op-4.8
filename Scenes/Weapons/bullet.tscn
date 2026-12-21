@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://bx845h51ebjmk" path="res://Scripts/Weapon Scripts/bullet_lifespan.gd" id="3_8bitv"]
 [ext_resource type="Material" uid="uid://dbgdk8se21xpb" path="res://Resources/Mats/trail_process_mat.tres" id="4_5e4cv"]
 
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_uxqj6"]
 render_priority = 0
 shader = ExtResource("2_jxgah")

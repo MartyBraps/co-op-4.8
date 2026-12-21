@@ -7,3 +7,7 @@ class_name Firearm
 const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
 
 var rb_proxy
+
+func _ready() -> void:
+	if RB_SNIPER == null:
+		push_error("RB_SNIPER is NULL")
