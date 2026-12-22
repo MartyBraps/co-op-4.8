@@ -47,10 +47,10 @@ func _physics_process(delta: float) -> void:
 	raycast.target_position = target
 	
 	#DEBUG
-	#if current_lifetime - current_interval > life_time/resolution:
-	#	DebugDraw.draw_line(last_debug_pos, self.global_position, Color.WHITE)
-	#	current_interval += life_time/resolution
-	#	last_debug_pos = self.global_position
+	if current_lifetime - current_interval > life_time/resolution:
+		DebugDraw.draw_line(last_debug_pos, self.global_position, Color.WHITE)
+		current_interval += life_time/resolution
+		last_debug_pos = self.global_position
 	#END DEBUG
 	
 	if raycast.is_inside_tree():
@@ -58,10 +58,16 @@ func _physics_process(delta: float) -> void:
 		raycast.force_raycast_update()
 		
 		if raycast.is_colliding():
+			print("bullet hit")
+			DebugDraw.draw_line(global_position,raycast.get_collision_point(), Color.RED)
 			if raycast.get_collider().is_in_group("damageable"):
+				print(raycast.get_collider(), " is damageable. dealing damage.")
 				var hit_object := raycast.get_collider()
 				if is_multiplayer_authority():
+					print("dealing client auth damage to ", hit_object.name)
 					hit_object.receive_damage.rpc_id(int(hit_object.name))
+				else:
+					print("is not multiplayer auth. Client is ", multiplayer.get_unique_id(), " and auth is ", get_multiplayer_authority())
 				
 			self.queue_free() #for now we won't do ricochets or penetration after a hit
 		else:

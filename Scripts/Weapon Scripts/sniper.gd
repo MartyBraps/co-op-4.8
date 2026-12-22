@@ -6,7 +6,7 @@ class_name SniperRifle
 #can add variables for ballistics here and assign them to each bullet when they're instantiated
 
 func _ready() -> void:
-	rb_proxy = RB_SNIPER
+	rb_proxy = proxy_dict["Sniper Proxy"]
 	print("sniper readied. rb_proxy set to: ", rb_proxy)
 
 func shoot():

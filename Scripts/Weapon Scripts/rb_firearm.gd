@@ -5,7 +5,10 @@ class_name RB_Firearm
 #contains all references to the player-side weapons
 #this scene is not ever meant to be instanced
 
-const SNIPER = preload("uid://wt8cx8waxnmy")
+const SNIPER = preload("uid://wt8cx8waxnmy") #probably can use an enum for this to organize all the weapons
+const AR = null
+
+@export var firearm_dict = {"Sniper": SNIPER, "Assault Rifle": AR}
 
 func _ready() -> void:
 	if SNIPER == null:

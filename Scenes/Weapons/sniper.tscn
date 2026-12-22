@@ -4,6 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://dgpbmhwobf5ik" path="res://Scenes/Weapons/bullet.tscn" id="2_1xopm"]
 [ext_resource type="PackedScene" uid="uid://dybdj850yo4ua" path="res://Resources/Models/BasicSniper.glb" id="2_4d81l"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1xopm"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="Sniper" type="Node3D" unique_id=706477164]
 script = ExtResource("1_hfjfm")
 bullet = ExtResource("2_1xopm")
@@ -13,3 +21,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 
 [node name="barrel" type="Marker3D" parent="." unique_id=1985682706]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.057370737, 1.005091)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=749087134]
+replication_config = SubResource("SceneReplicationConfig_1xopm")

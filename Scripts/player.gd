@@ -35,6 +35,7 @@ func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
 func _ready() -> void:
+
 	if is_multiplayer_authority():
 		camera.make_current()
 		nameplate.text = str(multiplayer.get_unique_id())
@@ -111,14 +112,18 @@ func interact():
 		var looking_at := hand_ray.get_collider()
 		print("trying to interact with: ", looking_at, " ->", multiplayer.get_unique_id())
 		if looking_at is RB_Firearm:
-			var gun : PackedScene = looking_at.type
-			equip_weapon.rpc(gun)
-			print("equipping ", looking_at.type.resource_path.get_file())
+			var gun_type : String = looking_at.firearm_dict.find_key(looking_at.type)
+			print("gun type: ", gun_type)
+			equip_weapon.rpc(gun_type)
 			looking_at.remove.rpc()
 			
 @rpc("authority","call_local")
-func equip_weapon(weapon : PackedScene):
-	var new_weapon = weapon.instantiate()
+func equip_weapon(weapon : String):
+	var firearm = RB_Firearm.new() #idk why we can't reference this dictionary despite the class_name setup... this works for now
+	var weapon_scene = firearm.firearm_dict[weapon]
+	firearm.queue_free()
+	var new_weapon = weapon_scene.instantiate()
+	print("new weapon is ", new_weapon)
 	hand_container.add_child(new_weapon)
 	equipped_weapon = new_weapon
 	gun_equipped = true
@@ -129,15 +134,17 @@ func drop_weapon():
 	if hand_container.get_child(0) is Firearm:
 		var weapon : Firearm = hand_container.get_child(0)
 		print("attempting to drop ", weapon)
-		print("rb proxy is ", weapon.rb_proxy) ## This returns the correct scene
-		var proxy = weapon.rb_proxy.instantiate() ## This returns null
+		print("rb proxy is ", weapon.rb_proxy)
+		var proxy = weapon.rb_proxy.instantiate()
 		print("proxy_scene is ", proxy)
-		
-	#for child in hand_container.get_children():
-		#child.queue_free()
-	#print("removed ", equipped_weapon.name, "  from hands")
-	#equipped_weapon = null
-	#gun_equipped = false	
+		world_3d.weapons.add_child(proxy)
+		proxy.global_position = weapon.global_position
+		proxy.global_rotation = weapon.global_rotation
+	for child in hand_container.get_children():
+		child.queue_free()
+	print("removed ", equipped_weapon.name, "  from hands")
+	equipped_weapon = null
+	gun_equipped = false	
 	
 func shoot():
 	equipped_weapon.shoot()

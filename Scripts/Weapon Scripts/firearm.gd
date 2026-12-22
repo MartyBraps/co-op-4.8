@@ -6,6 +6,7 @@ class_name Firearm
 
 const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
 
+var proxy_dict = {"Sniper Proxy": RB_SNIPER}
 var rb_proxy
 
 func _ready() -> void:
