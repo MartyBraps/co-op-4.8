@@ -26,6 +26,7 @@ shader_parameter/Emission = Color(1.8247963, 1.0841275, 0, 1)
 
 [node name="Bullet" type="Node3D" unique_id=1932593494]
 physics_interpolation_mode = 1
+top_level = true
 script = ExtResource("1_14wxs")
 resolution = 32
 

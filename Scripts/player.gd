@@ -81,6 +81,10 @@ func _process(_delta: float) -> void:
 		if gun_equipped:
 			hand_container.global_transform = hand_position.global_transform
 	
+	if Input.is_action_just_pressed("shoot"):
+		if equipped_weapon:
+			shoot()
+	
 func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
@@ -135,6 +139,8 @@ func drop_weapon():
 	#equipped_weapon = null
 	#gun_equipped = false	
 	
+func shoot():
+	equipped_weapon.shoot()
 
 @rpc("any_peer", "call_local")
 func receive_damage():

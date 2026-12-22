@@ -11,7 +11,6 @@ disable_receive_shadows = true
 
 [node name="DebugDraw" type="Node" unique_id=75305651]
 script = ExtResource("1_1cpu5")
-do_debug_draw = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=200634821]
 material_override = SubResource("StandardMaterial3D_4g5cr")
