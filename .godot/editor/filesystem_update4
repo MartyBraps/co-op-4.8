@@ -1,21 +1,6 @@
-res://Scenes/test_level.tscn
-res://addons/godotsteam/editor/updater.tres
-res://Resources/Mats/tracer.tres
-res://Resources/Mats/Scope.tres
-res://Scripts/Weapon Scripts/bullet.gd
-res://Scenes/Weapons/bullet.tscn
-res://Scenes/Weapons/Rigidbodies/rb_sniper.tscn
-res://Scripts/player.gd
 res://Scenes/Player.tscn
-res://Scripts/Weapon Scripts/rb_firearm.gd
-res://Scripts/Weapon Scripts/rb_sniper.gd
-res://Scenes/Weapons/Rigidbodies/rb_firearm.tscn
-res://Scripts/Weapon Scripts/firearm.gd
-res://Scripts/Weapon Scripts/sniper.gd
-res://Scenes/Main.tscn
-res://Scenes/Weapons/sniper.tscn
-res://Scripts/main.gd
-res://Scripts/world_3d.gd
-res://Scenes/Weapons/firearm.tscn
-res://Scripts/multiplayer_manager.gd
-res://Globals/debug_draw.tscn
+res://Resources/Mats/tracer.tres
+res://addons/godotsteam/editor/updater.tres
+res://Resources/Mats/Scope.tres
+res://Scripts/player.gd
+res://Scenes/test_level.tscn

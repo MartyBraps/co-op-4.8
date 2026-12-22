@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 DebugDraw="*uid://bic03a3rcwk4r"
-RbFirearm="*uid://deeet1ycsobqc"
+RBFirearmScript="*uid://deeet1ycsobqc"
 FirearmScript="*uid://dxg65hfw7c05k"
 
 [display]

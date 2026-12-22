@@ -111,6 +111,3 @@ billboard = 2
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1348284445]
 replication_config = SubResource("SceneReplicationConfig_rpqav")
-
-[node name="HandContainer" type="Node3D" parent="." unique_id=1140371020]
-top_level = true

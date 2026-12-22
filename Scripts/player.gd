@@ -10,7 +10,6 @@ signal health_changed(health)
 @onready var hand_position: Marker3D = $head/Camera3D/HandPosition
 @onready var aim: Marker3D = $head/Camera3D/Aim
 @onready var hand_ray: RayCast3D = $head/Camera3D/HandRay
-@onready var hand_container: Node3D = $HandContainer
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
@@ -61,10 +60,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 		
 func _process(_delta: float) -> void:
-	
-	if equipped_weapon and hand_container.get_child(0): #holding weapon logic needs to happen locally and on peers
-		if gun_equipped:
-			hand_container.global_transform = hand_position.global_transform
 	
 	if not is_multiplayer_authority(): #skip everything else if not multiplayer authority
 		return
@@ -133,22 +128,22 @@ func interact():
 			
 @rpc("authority","call_local")
 func equip_weapon(weapon : String):
-	var weapon_scene = RbFirearm.firearm_dict[weapon]
+	var weapon_scene = RBFirearmScript.firearm_dict[weapon]
 	var new_weapon : Firearm = weapon_scene.instantiate()
 	new_weapon.set_multiplayer_authority(int(name))
 	print("new weapon is ", new_weapon)
-	hand_container.add_child(new_weapon, true)
+	hand_position.add_child(new_weapon, true)
 	equipped_weapon = new_weapon
 	gun_equipped = true
 	print("adding ", new_weapon, " to hands")
 	
 func drop_weapon():
-	if hand_container.get_child(0) is Firearm:
-		var weapon : Firearm = hand_container.get_child(0)
+	if hand_position.get_child(0) is Firearm:
+		var weapon : Firearm = hand_position.get_child(0)
 		print("trying to drop ", weapon.name)
 		spawn_dropped_weapon.rpc_id(1, str(weapon.name),weapon.global_position, weapon.global_rotation) #server side for world spawns
 		
-	for child in hand_container.get_children():
+	for child in hand_position.get_children():
 		child.remove.rpc()
 	print("removed ", equipped_weapon.name, "  from hands")
 	equipped_weapon = null
