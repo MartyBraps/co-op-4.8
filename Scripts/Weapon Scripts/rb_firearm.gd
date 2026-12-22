@@ -16,7 +16,7 @@ func _ready() -> void:
 
 var type
 
-@rpc("any_peer","call_local")
+@rpc("any_peer","call_local") #need because weapons not spawned in by the spawner won't auto-despawn even if they're under the right node
 func remove():
 	print("removing ", self.name, " from world.")
 	self.queue_free()

@@ -26,7 +26,10 @@ var last_debug_pos
 
 func _ready() -> void:
 	global_position = get_parent().global_position
-	var barrel_dir = get_parent().global_basis.z
+	var barrel_dir : Vector3
+	if get_parent().global_basis:
+		barrel_dir = get_parent().global_basis.z
+	else: barrel_dir = Vector3.FORWARD
 	current_direction =  barrel_dir
 	current_speed = muzzle_speed
 	tracer.global_basis.z = barrel_dir

@@ -13,7 +13,7 @@ config_version=5
 config/name="Co-op 4.8"
 run/main_scene="uid://dmqlf1uak8tgy"
 config/features=PackedStringArray("4.8", "Forward Plus")
-run/max_fps=165
+run/max_fps=160
 config/icon="res://icon.svg"
 
 [autoload]
@@ -332,7 +332,7 @@ flashlight={
 "script": null
 )]
 }
-rpc_test={
+debug_test={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,

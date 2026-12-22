@@ -23,6 +23,8 @@ var mouse_y : float
 var yrot : float
 var pitch : float
 
+const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
+
 var gun_equipped := false
 #var equipped_item
 var equipped_weapon : Firearm
@@ -33,7 +35,7 @@ var health : int = 100
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
-
+	
 func _ready() -> void:
 
 	if is_multiplayer_authority():
@@ -44,7 +46,6 @@ func _ready() -> void:
 	else: 
 		camera.clear_current()
 		# disable if not mp authority
-		set_process(false)
 		set_physics_process(false)
 		set_process_unhandled_input(false)
 		
@@ -61,6 +62,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		
 func _process(_delta: float) -> void:
 	
+	if equipped_weapon and hand_container.get_child(0): #holding weapon logic needs to happen locally and on peers
+		if gun_equipped:
+			hand_container.global_transform = hand_position.global_transform
+	
+	if not is_multiplayer_authority(): #skip everything else if not multiplayer authority
+		return
+		
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -78,14 +86,19 @@ func _process(_delta: float) -> void:
 		if gun_equipped:
 			drop_weapon()
 		
-	if equipped_weapon and hand_container.get_child(0): 
-		if gun_equipped:
-			hand_container.global_transform = hand_position.global_transform
-	
 	if Input.is_action_just_pressed("shoot"):
 		if equipped_weapon:
 			shoot()
-	
+###
+	if Input.is_action_just_pressed("debug_test"):
+		test_spawn.rpc_id(1) #only the server can/should spawn stuff so we use rpc_id(1) to do that
+		
+@rpc("any_peer", "call_local")
+func test_spawn():
+	var test_gun = RB_SNIPER.instantiate()
+	world_3d.weapons.add_child(test_gun, true)
+###
+
 func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
@@ -115,6 +128,7 @@ func interact():
 			var gun_type : String = looking_at.firearm_dict.find_key(looking_at.type)
 			print("gun type: ", gun_type)
 			equip_weapon.rpc(gun_type)
+			looking_at.set_multiplayer_authority(int(name))
 			looking_at.remove.rpc()
 			
 @rpc("authority","call_local")
@@ -122,14 +136,15 @@ func equip_weapon(weapon : String):
 	var firearm = RB_Firearm.new() #idk why we can't reference this dictionary despite the class_name setup... this works for now
 	var weapon_scene = firearm.firearm_dict[weapon]
 	firearm.queue_free()
-	var new_weapon = weapon_scene.instantiate()
+	
+	var new_weapon : Firearm = weapon_scene.instantiate()
+	new_weapon.set_multiplayer_authority(int(name))
 	print("new weapon is ", new_weapon)
-	hand_container.add_child(new_weapon)
+	hand_container.add_child(new_weapon, true)
 	equipped_weapon = new_weapon
 	gun_equipped = true
 	print("adding ", new_weapon, " to hands")
 	
-@rpc("authority","call_local")		
 func drop_weapon():
 	if hand_container.get_child(0) is Firearm:
 		var weapon : Firearm = hand_container.get_child(0)
@@ -137,7 +152,7 @@ func drop_weapon():
 		print("rb proxy is ", weapon.rb_proxy)
 		var proxy = weapon.rb_proxy.instantiate()
 		print("proxy_scene is ", proxy)
-		world_3d.weapons.add_child(proxy)
+		world_3d.weapons.add_child(proxy, true)
 		proxy.global_position = weapon.global_position
 		proxy.global_rotation = weapon.global_rotation
 	for child in hand_container.get_children():

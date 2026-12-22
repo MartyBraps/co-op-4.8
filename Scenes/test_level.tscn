@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bh7m87r5opcjx"]
 
-[ext_resource type="PackedScene" uid="uid://dx8wwkr8s5kin" path="res://Scenes/Weapons/Rigidbodies/rb_sniper.tscn" id="2_dtjkg"]
 [ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_eglq2"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a3k6x"]
@@ -52,6 +51,7 @@ size = Vector3(1, 3, 2.5)
 shape = SubResource("BoxShape3D_a3k6x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=1880164089]
+visible = false
 material_override = ExtResource("2_eglq2")
 mesh = SubResource("BoxMesh_a3k6x")
 
@@ -63,6 +63,7 @@ shape = SubResource("WorldBoundaryShape3D_a3k6x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=429945574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010095596, 0.007019639, 0.0055959225)
+visible = false
 material_override = ExtResource("2_eglq2")
 mesh = SubResource("PlaneMesh_a3k6x")
 
@@ -81,11 +82,9 @@ sky_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1, 3)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=1609928527]
+visible = false
 material_override = ExtResource("2_eglq2")
 size = Vector3(1, 3, 2.5)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=504445361]
 shape = SubResource("BoxShape3D_0j345")
-
-[node name="RB_Sniper" parent="." unique_id=1649434764 instance=ExtResource("2_dtjkg")]
-transform = Transform3D(-0.10469342, 0, -0.9945046, 0, 1, 0, 0.9945046, 0, -0.10469342, 0.28860044, 0.6444516, -0.01967454)

@@ -14,3 +14,5 @@ res://Scripts/Weapon Scripts/firearm.gd
 res://Scripts/Weapon Scripts/sniper.gd
 res://Scenes/Main.tscn
 res://Scenes/Weapons/sniper.tscn
+res://Scripts/main.gd
+res://Scripts/world_3d.gd

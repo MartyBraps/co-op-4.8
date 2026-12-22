@@ -7,4 +7,4 @@ class_name Main
 
 func _ready() -> void:
 	var multiplayer_node = MultiplayerManager.new()
-	add_child(multiplayer_node)
+	add_child(multiplayer_node, true)

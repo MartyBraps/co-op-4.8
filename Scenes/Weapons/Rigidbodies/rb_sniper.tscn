@@ -6,14 +6,6 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_32da2"]
 size = Vector3(0.06640625, 0.29370117, 1.3711548)
 
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_32da2"]
-properties/0/path = NodePath(".:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath(".:rotation")
-properties/1/spawn = true
-properties/1/replication_mode = 1
-
 [node name="RB_Sniper" type="RigidBody3D" unique_id=1649434764]
 script = ExtResource("1_32da2")
 
@@ -23,6 +15,3 @@ shape = SubResource("BoxShape3D_32da2")
 
 [node name="BasicSniper" parent="." unique_id=1438347447 instance=ExtResource("2_el4x7")]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 0, 0, 0)
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=209225012]
-replication_config = SubResource("SceneReplicationConfig_32da2")

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_pbw6q"]
 [ext_resource type="Script" uid="uid://b5fjt1xab1w5y" path="res://Scripts/world_3d.gd" id="3_50glp"]
 [ext_resource type="PackedScene" uid="uid://bh7m87r5opcjx" path="res://Scenes/test_level.tscn" id="4_v1gob"]
+[ext_resource type="PackedScene" uid="uid://dx8wwkr8s5kin" path="res://Scenes/Weapons/Rigidbodies/rb_sniper.tscn" id="5_50glp"]
 [ext_resource type="PackedScene" uid="uid://b2ap3qrl0no2d" path="res://Scenes/player_spawner.tscn" id="5_bmxlf"]
 [ext_resource type="Script" uid="uid://dyte1268f2i44" path="res://Scripts/gui.gd" id="5_jw32o"]
 [ext_resource type="Script" uid="uid://itq0s03p5vhn" path="res://Scripts/multiplayer_id_debug.gd" id="5_vy5pj"]
@@ -34,6 +35,10 @@ script = ExtResource("3_50glp")
 _spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
 spawn_path = NodePath("../PlayerSpawner")
 
+[node name="RBWeaponSpawner" type="MultiplayerSpawner" parent="World3D" unique_id=959684170]
+_spawnable_scenes = PackedStringArray("uid://dx8wwkr8s5kin")
+spawn_path = NodePath("../Weapons")
+
 [node name="PlayerSpawner" parent="World3D" unique_id=1382987879 instance=ExtResource("5_bmxlf")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
@@ -42,6 +47,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0011506081, 0.4, 0.9955983)
 
 [node name="Weapons" type="Node3D" parent="World3D" unique_id=1380334598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="RB_Sniper" parent="World3D/Weapons" unique_id=1649434764 instance=ExtResource("5_50glp")]
+transform = Transform3D(-0.035687897, 0, 0.999363, 0, 1, 0, -0.999363, 0, -0.035687897, -0.35938066, -0.9555483, 0.6441208)
 
 [node name="World2D" type="Node2D" parent="." unique_id=4312475]
 
