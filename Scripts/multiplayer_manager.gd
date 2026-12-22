@@ -62,7 +62,7 @@ func join(text_input):
 	
 	if use_steam == false:
 		if text_input:
-			"manual IP entry doesn't work right now"
+			print("manual IP entry doesn't work right now")
 		enet_peer.create_client(IP_ADDRESS, PORT)
 		multiplayer.multiplayer_peer = enet_peer
 	else:

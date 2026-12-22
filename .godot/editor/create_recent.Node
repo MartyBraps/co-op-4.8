@@ -1,5 +1,5 @@
-MultiplayerSpawner
 MultiplayerSynchronizer
+MultiplayerSpawner
 CollisionShape3D
 Marker3D
 MeshInstance3D

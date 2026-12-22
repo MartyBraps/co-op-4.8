@@ -16,3 +16,5 @@ res://Scenes/Main.tscn
 res://Scenes/Weapons/sniper.tscn
 res://Scripts/main.gd
 res://Scripts/world_3d.gd
+res://Scenes/Weapons/firearm.tscn
+res://Scripts/multiplayer_manager.gd

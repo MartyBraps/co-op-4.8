@@ -133,10 +133,7 @@ func interact():
 			
 @rpc("authority","call_local")
 func equip_weapon(weapon : String):
-	var firearm = RB_Firearm.new() #idk why we can't reference this dictionary despite the class_name setup... this works for now
-	var weapon_scene = firearm.firearm_dict[weapon]
-	firearm.queue_free()
-	
+	var weapon_scene = RbFirearm.firearm_dict[weapon]
 	var new_weapon : Firearm = weapon_scene.instantiate()
 	new_weapon.set_multiplayer_authority(int(name))
 	print("new weapon is ", new_weapon)
@@ -148,18 +145,24 @@ func equip_weapon(weapon : String):
 func drop_weapon():
 	if hand_container.get_child(0) is Firearm:
 		var weapon : Firearm = hand_container.get_child(0)
-		print("attempting to drop ", weapon)
-		print("rb proxy is ", weapon.rb_proxy)
-		var proxy = weapon.rb_proxy.instantiate()
-		print("proxy_scene is ", proxy)
-		world_3d.weapons.add_child(proxy, true)
-		proxy.global_position = weapon.global_position
-		proxy.global_rotation = weapon.global_rotation
+		print("trying to drop ", weapon.name)
+		spawn_dropped_weapon.rpc_id(1, str(weapon.name),weapon.global_position, weapon.global_rotation) #server side for world spawns
+		
 	for child in hand_container.get_children():
-		child.queue_free()
+		child.remove.rpc()
 	print("removed ", equipped_weapon.name, "  from hands")
 	equipped_weapon = null
 	gun_equipped = false	
+
+@rpc("any_peer","call_local")
+func spawn_dropped_weapon(weapon: String, held_global_position : Vector3, held_global_rotation : Vector3):
+	var weapon_scene = FirearmScript.proxy_dict[weapon] #uses global script to access dict
+	var new_weapon : RB_Firearm = weapon_scene.instantiate() #uses class_name
+	new_weapon.set_multiplayer_authority(1)
+	world_3d.weapons.add_child(new_weapon, true)
+	print("held global position is: ", held_global_position)
+	new_weapon.global_position = held_global_position
+	new_weapon.global_rotation = held_global_rotation
 	
 func shoot():
 	equipped_weapon.shoot()

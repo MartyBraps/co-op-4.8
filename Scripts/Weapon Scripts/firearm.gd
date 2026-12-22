@@ -6,7 +6,7 @@ class_name Firearm
 
 const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
 
-var proxy_dict = {"Sniper Proxy": RB_SNIPER}
+var proxy_dict = {"Sniper": RB_SNIPER} #strings need to be the same as the the RBFirearm Dict I think...
 var rb_proxy
 
 func _ready() -> void:
