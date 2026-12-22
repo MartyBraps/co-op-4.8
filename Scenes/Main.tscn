@@ -35,7 +35,7 @@ script = ExtResource("3_50glp")
 _spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
 spawn_path = NodePath("../PlayerSpawner")
 
-[node name="RBWeaponSpawner" type="MultiplayerSpawner" parent="World3D" unique_id=959684170]
+[node name="WeaponSpawner" type="MultiplayerSpawner" parent="World3D" unique_id=959684170]
 _spawnable_scenes = PackedStringArray("uid://dx8wwkr8s5kin")
 spawn_path = NodePath("../Weapons")
 

@@ -165,7 +165,7 @@ func spawn_dropped_weapon(weapon: String, held_global_position : Vector3, held_g
 	new_weapon.global_rotation = held_global_rotation
 	
 func shoot():
-	equipped_weapon.shoot()
+	equipped_weapon.shoot.rpc()
 
 @rpc("any_peer", "call_local")
 func receive_damage():

@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://dmqlf1uak8tgy"]
+
+[ext_resource type="Script" uid="uid://c47icl3ukgv05" path="res://Scripts/main.gd" id="1_pbw6q"]
+[ext_resource type="Script" uid="uid://b5fjt1xab1w5y" path="res://Scripts/world_3d.gd" id="3_50glp"]
+[ext_resource type="PackedScene" uid="uid://bh7m87r5opcjx" path="res://Scenes/test_level.tscn" id="4_v1gob"]
+[ext_resource type="PackedScene" uid="uid://dx8wwkr8s5kin" path="res://Scenes/Weapons/Rigidbodies/rb_sniper.tscn" id="5_50glp"]
+[ext_resource type="PackedScene" uid="uid://b2ap3qrl0no2d" path="res://Scenes/player_spawner.tscn" id="5_bmxlf"]
+[ext_resource type="Script" uid="uid://dyte1268f2i44" path="res://Scripts/gui.gd" id="5_jw32o"]
+[ext_resource type="Script" uid="uid://itq0s03p5vhn" path="res://Scripts/multiplayer_id_debug.gd" id="5_vy5pj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2qxwb"]
+bg_color = Color(0.9999998, 0.1657182, 0.19024515, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foq1k"]
+bg_color = Color(1.046, 1.046, 1.046, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_no8ot"]
+size = Vector2(2, 2)
+
+[node name="Main" type="Node" unique_id=2116696008]
+script = ExtResource("1_pbw6q")
+
+[node name="World3D" type="Node3D" parent="." unique_id=1856120290]
+script = ExtResource("3_50glp")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="World3D" unique_id=483804452]
+_spawnable_scenes = PackedStringArray("uid://d1cja727da4vw")
+spawn_path = NodePath("../PlayerSpawner")
+
+[node name="WeaponSpawner" type="MultiplayerSpawner" parent="World3D" unique_id=959684170]
+_spawnable_scenes = PackedStringArray("uid://dx8wwkr8s5kin", "uid://dgpbmhwobf5ik")
+spawn_path = NodePath("../Weapons")
+
+[node name="PlayerSpawner" parent="World3D" unique_id=1382987879 instance=ExtResource("5_bmxlf")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1)
+
+[node name="TestLevel" parent="World3D" unique_id=1308056629 instance=ExtResource("4_v1gob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0011506081, 0.4, 0.9955983)
+
+[node name="Weapons" type="Node3D" parent="World3D" unique_id=1380334598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="RB_Sniper" parent="World3D/Weapons" unique_id=1649434764 instance=ExtResource("5_50glp")]
+transform = Transform3D(-0.035687897, 0, 0.999363, 0, 1, 0, -0.999363, 0, -0.035687897, -0.35938066, -0.9555483, 0.6441208)
+
+[node name="World2D" type="Node2D" parent="." unique_id=4312475]
+
+[node name="GUI" type="Control" parent="." unique_id=1529534841]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+script = ExtResource("5_jw32o")
+
+[node name="HUD" type="Control" parent="GUI" unique_id=1005919334]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="GUI/HUD" unique_id=1773263445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="HealthBarContainer" type="CenterContainer" parent="GUI/HUD/MarginContainer" unique_id=1920872467]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HealthBar" type="ProgressBar" parent="GUI/HUD/MarginContainer/HealthBarContainer" unique_id=82923364]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_2qxwb")
+theme_override_styles/fill = SubResource("StyleBoxFlat_foq1k")
+value = 100.0
+show_percentage = false
+
+[node name="Crosshair Container" type="CenterContainer" parent="GUI/HUD/MarginContainer" unique_id=1584921177]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="GUI/HUD/MarginContainer/Crosshair Container" unique_id=1415408827]
+texture = SubResource("PlaceholderTexture2D_no8ot")
+
+[node name="MultiplayerID" type="Label" parent="GUI/HUD/MarginContainer" unique_id=1252179052]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "multiplayer ID"
+script = ExtResource("5_vy5pj")
+
+[connection signal="spawned" from="World3D/MultiplayerSpawner" to="World3D" method="_on_multiplayer_spawner_spawned"]

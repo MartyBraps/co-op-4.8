@@ -14,26 +14,28 @@ var air_resistance : float
 var mass : float
 
 var current_speed : float
-var current_direction : Vector3
+@export var current_direction : Vector3
 
 var current_lifetime := 0.0
 var current_interval := 0.0
 var ricochet_count : int = 0
 var penetrated : bool = false
+
+var barrel_dir : Vector3
+
 #DEBUG
 @export var resolution : int = 64 # number of debug-lines per arc
-var last_debug_pos
+@export var last_debug_pos : Vector3
 
 func _ready() -> void:
-	global_position = get_parent().global_position
-	var barrel_dir : Vector3
-	if get_parent().global_basis:
-		barrel_dir = get_parent().global_basis.z
-	else: barrel_dir = Vector3.FORWARD
+	#DEBUG
+	last_debug_pos = self.global_position
+	#DEBUG
+
 	current_direction =  barrel_dir
 	current_speed = muzzle_speed
 	tracer.global_basis.z = barrel_dir
-	last_debug_pos = self.global_position
+	
 	
 	raycast = RayCast3D.new()
 	raycast.top_level = true
@@ -41,20 +43,21 @@ func _ready() -> void:
 
 	
 func _physics_process(delta: float) -> void:
-	current_lifetime += delta
-	var current_vel := (current_direction * current_speed)
-	var new_vel = current_vel - Vector3(0.0, gravity * delta, 0.0)
-	current_direction = new_vel.normalized()
-	
-	var target = current_vel * delta
-	raycast.target_position = target
 	
 	#DEBUG
+	current_lifetime += delta
 	if current_lifetime - current_interval > life_time/resolution:
 		DebugDraw.draw_line(last_debug_pos, self.global_position, Color.WHITE)
 		current_interval += life_time/resolution
 		last_debug_pos = self.global_position
 	#END DEBUG
+	
+	var current_vel := (current_direction * current_speed)
+	var new_vel = current_vel - Vector3(0.0, gravity * delta, 0.0)
+	current_direction = new_vel.normalized()
+		
+	var target = current_vel * delta
+	raycast.target_position = target
 	
 	if raycast.is_inside_tree():
 		raycast.global_position = self.global_position #move raycast to current position before checking collision
@@ -67,7 +70,7 @@ func _physics_process(delta: float) -> void:
 				print(raycast.get_collider(), " is damageable. dealing damage.")
 				var hit_object := raycast.get_collider()
 				if is_multiplayer_authority():
-					print("dealing client auth damage to ", hit_object.name)
+					print("dealing damage to ", hit_object.name)
 					hit_object.receive_damage.rpc_id(int(hit_object.name))
 				else:
 					print("is not multiplayer auth. Client is ", multiplayer.get_unique_id(), " and auth is ", get_multiplayer_authority())
