@@ -14,7 +14,7 @@ signal health_changed(health)
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
-@export var sensitivity := 0.5
+@export var sensitivity := 1.0
 @export var max_cam_pitch := 90.0
 
 var mouse_x : float 

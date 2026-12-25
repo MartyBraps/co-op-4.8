@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://bc8uru3sw5qcw" path="res://Scripts/player.gd" id="1_rpqav"]
 [ext_resource type="Script" uid="uid://dk7foyildx2pc" path="res://Scripts/camera_3d.gd" id="2_gntrk"]
 [ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="2_ksbbd"]
-[ext_resource type="Material" uid="uid://bb0ltvp0bx37m" path="res://Resources/Mats/WorldGrid.tres" id="2_kyqiw"]
 [ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="3_glx4g"]
 [ext_resource type="RDShaderFile" uid="uid://i6rnwhmss334" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_overlay.glsl" id="4_miouo"]
 [ext_resource type="RDShaderFile" uid="uid://bxoh2vy6m4s83" path="res://addons/godot-motion-blur/pre_blur_processing/shader_stages/pre_blur_processor.glsl" id="5_o3h8g"]
 [ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="6_1e7my"]
 [ext_resource type="RDShaderFile" uid="uid://d0s5upcgm7r6l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_x.glsl" id="7_arntx"]
 [ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="8_lslt6"]
+[ext_resource type="PackedScene" uid="uid://hhmpncgl627i" path="res://Resources/Models/GameRig.glb" id="10_yoq75"]
 
 [sub_resource type="CompositorEffect" id="CompositorEffect_ja3f1"]
 resource_local_to_scene = false
@@ -26,23 +26,9 @@ metadata/_custom_type_script = "uid://c5jewnyvlca7j"
 [sub_resource type="Compositor" id="Compositor_xqcea"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ja3f1")])
 
-[sub_resource type="BoxMesh" id="BoxMesh_a3k6x"]
-size = Vector3(0.38867188, 0.1262207, 0.27207947)
-
-[sub_resource type="SphereMesh" id="SphereMesh_a3k6x"]
-radius = 0.28
-height = 0.56
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
-radius = 0.28
-height = 1.477
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_a3k6x"]
-radius = 0.28
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_a3k6x"]
-radius = 0.28
-height = 1.4770508
+radius = 0.20703125
+height = 1.820043
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rpqav"]
 properties/0/path = NodePath("head/Camera3D:position")
@@ -65,49 +51,121 @@ properties/4/replication_mode = 1
 script = ExtResource("1_rpqav")
 
 [node name="head" type="Node3D" parent="." unique_id=2876213]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1252289651]
 physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 top_level = true
 compositor = SubResource("Compositor_xqcea")
 size = 0.1
+near = 0.24
 script = ExtResource("2_gntrk")
 
 [node name="HandRay" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
 target_position = Vector3(0, 0, -2.5)
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="head/Camera3D" unique_id=1510359171]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04810524, -0.13850555)
-material_override = ExtResource("2_kyqiw")
-mesh = SubResource("BoxMesh_a3k6x")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="head/Camera3D" unique_id=126514508]
-mesh = SubResource("SphereMesh_a3k6x")
-
 [node name="Aim" type="Marker3D" parent="head/Camera3D" unique_id=1721263310]
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0, -0.109, -0.1)
 
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
-transform = Transform3D(-0.99999994, 0, -8.74228e-08, 0, 1.0000004, 0, 8.742277e-08, 0, -1.0000002, 0.31734896, -0.20991391, -0.26717633)
+transform = Transform3D(-0.99999994, 0, -8.74228e-08, 0, 1.0000004, 0, 8.742277e-08, 0, -1.0000002, 0, -0.3, -0.5)
 
 [node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2626953, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9088262, 0)
 shape = SubResource("CapsuleShape3D_a3k6x")
 
-[node name="HeadCollider" type="CollisionShape3D" parent="." unique_id=1439799485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70000005, 0)
-shape = SubResource("SphereShape3D_a3k6x")
-
-[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=624043545]
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 0.9999988, -0.0015314074, 0, 0.0015314074, 0.9999988, 0, -0.2614743, -0.00040042415)
-mesh = SubResource("CapsuleMesh_a3k6x")
-
 [node name="Nameplate" type="Label3D" parent="." unique_id=92667696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000001, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3000002, 0)
 billboard = 2
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1348284445]
 replication_config = SubResource("SceneReplicationConfig_rpqav")
+
+[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637]
+
+[node name="GameRig" parent="." unique_id=1043088487 instance=ExtResource("10_yoq75")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="TwoBoneIK3D" type="TwoBoneIK3D" parent="GameRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1043088487, 1193762081) index="1" unique_id=785167070]
+setting_count = 2
+settings/0/target_node = NodePath("../../r_hand_target")
+settings/0/pole_node = NodePath("../../r_arm_pole")
+settings/0/root_bone_name = "upperarm_r"
+settings/0/root_bone = 11
+settings/0/middle_bone_name = "lowerarm_r"
+settings/0/middle_bone = 12
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "hand_r"
+settings/0/end_bone = 13
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+settings/1/target_node = NodePath("../../l_hand_target")
+settings/1/pole_node = NodePath("../../l_arm_pole")
+settings/1/root_bone_name = "upperarm_l"
+settings/1/root_bone = 7
+settings/1/middle_bone_name = "lowerarm_l"
+settings/1/middle_bone = 8
+settings/1/pole_direction = 0
+settings/1/end_bone_name = "hand_l"
+settings/1/end_bone = 9
+settings/1/use_virtual_end = false
+settings/1/extend_end_bone = false
+
+[node name="CopyTransformModifier3D" type="CopyTransformModifier3D" parent="GameRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1043088487, 1193762081) index="2" unique_id=204957446]
+setting_count = 2
+settings/0/amount = 1.0
+settings/0/apply_bone_name = "hand_r"
+settings/0/apply_bone = 13
+settings/0/reference_type = 1
+settings/0/reference_node = NodePath("../../r_hand_target")
+settings/1/amount = 1.0
+settings/1/apply_bone_name = "hand_l"
+settings/1/apply_bone = 9
+settings/1/reference_type = 1
+settings/1/reference_node = NodePath("../../l_hand_target")
+settings/0/copy = 6
+settings/0/axes = 7
+settings/0/invert = 0
+settings/0/additive = false
+settings/1/copy = 6
+settings/1/axes = 7
+settings/1/invert = 0
+settings/1/additive = false
+
+[node name="BoneTwistDisperser3D" type="BoneTwistDisperser3D" parent="GameRig/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1043088487, 1193762081) index="3" unique_id=823949036]
+setting_count = 2
+settings/0/root_bone_name = "upperarm_r"
+settings/0/root_bone = 11
+settings/0/end_bone_name = "hand_r"
+settings/0/end_bone = 13
+settings/0/extend_end_bone = true
+settings/0/end_bone_direction = 6
+settings/0/twist_from_rest = true
+settings/0/disperse_mode = 1
+settings/0/weight_position = 0.15
+settings/0/joint_count = 3
+settings/1/root_bone_name = "upperarm_l"
+settings/1/root_bone = 7
+settings/1/end_bone_name = "hand_l"
+settings/1/end_bone = 9
+settings/1/extend_end_bone = true
+settings/1/end_bone_direction = 6
+settings/1/twist_from_rest = true
+settings/1/disperse_mode = 1
+settings/1/weight_position = 0.15
+settings/1/joint_count = 3
+
+[node name="r_hand_target" type="Marker3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="1" unique_id=1558757182]
+transform = Transform3D(-8.528165e-09, -0.64278764, -0.7660443, -5.6194267e-08, -0.7660444, 0.64278764, -0.99999976, 4.852911e-08, -2.958803e-08, -0.5, 1, 0)
+
+[node name="r_arm_pole" type="Marker3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="2" unique_id=1340575386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, -0.5)
+
+[node name="l_hand_target" type="Marker3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="3" unique_id=951781467]
+transform = Transform3D(-4.3711374e-08, 0.7660444, -0.6427876, 0, -0.6427876, -0.7660443, -0.99999976, -3.348486e-08, 2.8097134e-08, 0.5, 1, 0)
+
+[node name="l_arm_pole" type="Marker3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="4" unique_id=953201769]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, -0.5)
+
+[editable path="GameRig"]
