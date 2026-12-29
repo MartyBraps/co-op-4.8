@@ -40,7 +40,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 
 	if is_multiplayer_authority():
-		#camera.make_current()
+		camera.make_current()
 		nameplate.text = str(multiplayer.get_unique_id())
 		nameplate.text = Steam.getPersonaName()
 		

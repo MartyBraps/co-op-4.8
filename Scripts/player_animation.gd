@@ -1,9 +1,10 @@
 extends Node
 
 @onready var player: multiplayer_player = $".."
-@onready var upper_two_bone_ik: TwoBoneIK3D = $"../GameRig/Armature/Skeleton3D/UpperTwoBoneIK"
-@onready var camera_target: Marker3D = $"../head/camera_target"
 @onready var game_rig: Node3D = $"../GameRig"
+@onready var upper_two_bone_ik: TwoBoneIK3D = $"../GameRig/Armature/Skeleton3D/UpperTwoBoneIK"
+@onready var hands_copy_transform: CopyTransformModifier3D = $"../GameRig/Armature/Skeleton3D/HandsCopyTransform"
+@onready var camera_target: Marker3D = $"../head/camera_target"
 @onready var upper_body_targets: Node3D = $"../GameRig/Armature/upper_body_targets"
 @onready var head: Node3D = $"../head"
 @onready var skeleton_3d: Skeleton3D = $"../GameRig/Armature/Skeleton3D"
@@ -14,7 +15,7 @@ extends Node
 @export var look_damping : float = 0.11
 @export var look_stiffness : float = 2.0
 @export var hip_slack_degs : float = 90
-@export var hip_rot_speed : float = 15.0
+@export var hip_rot_speed : float = 5.0
 
 var hips_moving
 
@@ -25,11 +26,14 @@ func _process(delta: float) -> void:
 	game_rig.global_position = player.get_global_transform_interpolated().origin
 	ik_follow_look(delta)
 	ik_hips_rotation(delta)
+	
 	if player.equipped_weapon:
 		upper_two_bone_ik.influence = 1.0
+		hands_copy_transform.influence = 1.0
 		ik_hold()
 	else:
 		upper_two_bone_ik.influence = 0.0
+		hands_copy_transform.influence = 0.0
 		
 
 	

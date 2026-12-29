@@ -95,7 +95,7 @@ visible = false
 material_override = SubResource("StandardMaterial3D_ksbbd")
 radius = 0.048456516
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="head" unique_id=212349657]
+[node name="head_pos_debug" type="CSGSphere3D" parent="head" unique_id=212349657]
 visible = false
 radius = 0.2
 
@@ -160,7 +160,7 @@ settings/1/end_bone = 9
 settings/1/use_virtual_end = false
 settings/1/extend_end_bone = false
 
-[node name="CopyTransformModifier3D" type="CopyTransformModifier3D" parent="GameRig/Armature/Skeleton3D" index="5" unique_id=204957446]
+[node name="HandsCopyTransform" type="CopyTransformModifier3D" parent="GameRig/Armature/Skeleton3D" index="5" unique_id=204957446]
 setting_count = 2
 settings/0/amount = 1.0
 settings/0/apply_bone_name = "hand_r"
