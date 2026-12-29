@@ -24,3 +24,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.057370737, 1.005091)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=749087134]
 replication_config = SubResource("SceneReplicationConfig_1xopm")
+
+[node name="r_hand" type="Marker3D" parent="." unique_id=1646510454]
+
+[node name="l_hand" type="Marker3D" parent="." unique_id=1650905016]

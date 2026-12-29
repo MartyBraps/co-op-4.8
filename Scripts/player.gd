@@ -10,12 +10,14 @@ signal health_changed(health)
 @onready var hand_position: Marker3D = $head/Camera3D/HandPosition
 @onready var aim: Marker3D = $head/Camera3D/Aim
 @onready var hand_ray: RayCast3D = $head/Camera3D/HandRay
+@onready var head: Node3D = $head
+@onready var camera_target: Marker3D = $head/camera_target
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 @export var sensitivity := 1.0
-@export var max_cam_pitch := 90.0
+@export var max_cam_pitch := 80.0
 
 var mouse_x : float 
 var mouse_y : float
@@ -38,7 +40,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 
 	if is_multiplayer_authority():
-		camera.make_current()
+		#camera.make_current()
 		nameplate.text = str(multiplayer.get_unique_id())
 		nameplate.text = Steam.getPersonaName()
 		
@@ -64,16 +66,13 @@ func _process(_delta: float) -> void:
 	if not is_multiplayer_authority(): #skip everything else if not multiplayer authority
 		return
 		
+	mouse_look()
+		
+		
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-	# basic mouse-look to rotate character body for Y and camera x rot for pitch
-	rotation.y += yrot
-	camera.rotation.x = clamp(camera.rotation.x + pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
-	yrot = 0.0
-	pitch = 0.0
-
+		
 	if Input.is_action_just_pressed("interact"):
 		interact()
 		
@@ -101,9 +100,10 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-
+		
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction := Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, head.global_rotation.y)
+	
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
@@ -172,3 +172,11 @@ func receive_damage():
 		global_position = Vector3(0.0, 1.0, 0.0)
 		health = 100
 		health_changed.emit(health)
+		
+func mouse_look():
+	# basic mouse-look to rotate character body for Y and camera x rot for pitch
+	head.global_rotation.y += yrot
+	head.global_rotation.x = clamp(head.rotation.x + pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
+	#prevents last input from persisting when there is no mouse motion
+	yrot = 0.0
+	pitch = 0.0
