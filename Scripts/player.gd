@@ -8,7 +8,7 @@ signal health_changed(health)
 @onready var player_animation: PlayerAnimation = $PlayerAnimation
 @onready var player_input: PlayerInput = $PlayerInput
 
-@onready var camera: Camera3D = $head/Camera3D
+@onready var camera: player_camera = $head/Camera3D
 @onready var nameplate: Label3D = $Nameplate
 @onready var hand_position: Marker3D = $head/Camera3D/HandPosition
 @onready var aim: Marker3D = $head/Camera3D/Aim
@@ -16,9 +16,10 @@ signal health_changed(health)
 @onready var head: Node3D = $head
 @onready var camera_target: Marker3D = $head/camera_target
 
-const SPEED = 5.0
+const SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 
+@export var head_offset := Vector3(0.0,1.7,0.0)
 @export var sensitivity := 1.0
 @export var max_cam_pitch := 75.0
 
@@ -48,14 +49,21 @@ func _ready() -> void:
 		
 	else: 
 		camera.clear_current()
-		# disable if not mp authority
-		set_physics_process(false)
 		
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	
-	if not is_multiplayer_authority(): #skip everything else if not multiplayer authority
-		return
-		
+	if not is_multiplayer_authority(): return
+	
+	head.global_position = self.global_position + head_offset #moves head node to player
+	mouse_look() #rotates head based on mouse movement
+	camera.face_target() #matches camera rotation to head rotation
+	
+	player_animation.ik_follow_look(delta) 
+	player_animation.ik_hips_rotation()
+	camera.cam_to_head() # moves camera to head bone of skeleton
+	
+
+	## convert all this to use the player input system
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -70,32 +78,27 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("shoot"):
 		if equipped_weapon:
 			shoot()
-###
+##DEBUG
 	if Input.is_action_just_pressed("debug_test"):
 		print("no debug test function rn")
 
+
 func _physics_process(delta: float) -> void:
 	
-	mouse_look()
-	
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	if is_multiplayer_authority():
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		default_movement(delta) #moves player which in turn moves skeleton which is parented to it
+	
 		
-	var input_dir := Input.get_vector("left", "right", "forward", "back")
-	var direction := Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, head.global_rotation.y)
 	
-	if direction:
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+	
+	
 
-	move_and_slide()
-
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_multiplayer_authority(): return
+		
+	player_input.capture_mouse(event)
+	player_input.get_mouse_motion(event)
 
 func interact():
 	hand_ray.force_raycast_update()
@@ -115,7 +118,6 @@ func equip_weapon(weapon : String):
 	var new_weapon : Firearm = weapon_scene.instantiate()
 	new_weapon.set_multiplayer_authority(int(name))
 	print("new weapon is ", new_weapon)
-	new_weapon.top_level = true # the weapon will be animated in the playeranimation script
 	hand_position.add_child(new_weapon, true)
 	equipped_weapon = new_weapon
 	player_animation.ik_hold(equipped_weapon)
@@ -158,6 +160,7 @@ func receive_damage():
 		dead = true
 		health = 100
 		health_changed.emit(health)
+		respawn()
 		
 func mouse_look():
 	# basic mouse-look to rotate character body for Y and camera x rot for pitch
@@ -170,3 +173,22 @@ func mouse_look():
 func respawn():
 	global_position = Vector3(0.0, 1.0, 0.0)
 	reset_physics_interpolation()
+	
+func default_movement(delta):
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+		
+	var input_dir := Input.get_vector("left", "right", "forward", "back")
+	var direction := Vector3(input_dir.x, 0, input_dir.y).rotated(Vector3.UP, head.global_rotation.y)
+	
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()

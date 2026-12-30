@@ -3,6 +3,7 @@ class_name PlayerInput
 
 # the only purpose of this script is to read the inputs and switch to an appropriate state
 # the player controller will read those states and control the actual movement, stance, and aiming
+# I think so we don't get mixed up about what order everything executes in we shouldn't do anything in _process or _physics_process here
 ## how to handle when a state is not allowed because of something besides player input?
 
 @onready var movement_state_debug: Label = $MovementStateDebug
@@ -29,16 +30,7 @@ var pitch : float
 func _ready() -> void:
 	if not is_multiplayer_authority(): # for multiplayer
 		queue_free()
-	
-func _unhandled_input(event: InputEvent) -> void:
-	capture_mouse(event)
-	# mouse movement
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		mouse_x = event.get_relative().x
-		mouse_y = event.get_relative().y
-		yrot += - mouse_x * sensitivity * 0.001 # there can be more than one input event within a tick, especially a physics tick
-		pitch += - mouse_y * sensitivity * 0.001 # so we add all the inputs to yrot and pitch, then reset them to 0 when we use them
-	
+
 func _process(delta: float) -> void:
 	
 	match current_state:
@@ -75,3 +67,11 @@ func _process(delta: float) -> void:
 func capture_mouse(event):
 	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func get_mouse_motion(event):
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		mouse_x = event.get_relative().x
+		mouse_y = event.get_relative().y
+		yrot += - mouse_x * sensitivity * 0.001 # there can be more than one input event within a tick, especially a physics tick
+		pitch += - mouse_y * sensitivity * 0.001 # so we add all the inputs to yrot and pitch, then reset them to 0 when we use them
+	

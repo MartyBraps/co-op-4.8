@@ -6,6 +6,8 @@ class_name SniperRifle
 @onready var barrel: Marker3D = $barrel
 @onready var r_hand: Marker3D = $r_hand
 @onready var l_hand: Marker3D = $l_hand
+@onready var r_pole: Marker3D = $r_pole
+@onready var l_pole: Marker3D = $l_pole
 
 @export var bullet : PackedScene 
 

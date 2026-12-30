@@ -28,6 +28,11 @@ metadata/_custom_type_script = "uid://c5jewnyvlca7j"
 [sub_resource type="Compositor" id="Compositor_xqcea"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ja3f1")])
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_glx4g"]
+top_radius = 0.25
+bottom_radius = 0.0
+height = 0.5
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
 radius = 0.20703125
 height = 1.820043
@@ -82,12 +87,15 @@ offset_top = 21.0
 offset_right = 116.0
 offset_bottom = 44.0
 
-[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("ik_target")]
+[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("spring_look_target")]
 script = ExtResource("10_ksbbd")
-ik_target = NodePath("../head/spring_look_target")
+spring_look_target = NodePath("../head/spring_look_target")
+look_damping = 0.5
+look_stiffness = 10.0
 
 [node name="head" type="Node3D" parent="." unique_id=2876213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+top_level = true
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1252289651]
 physics_interpolation_mode = 1
@@ -97,6 +105,7 @@ compositor = SubResource("Compositor_xqcea")
 size = 0.1
 near = 0.15
 script = ExtResource("2_gntrk")
+vertical_offset = 0.13
 
 [node name="HandRay" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
 target_position = Vector3(0, 0, -2.5)
@@ -106,6 +115,11 @@ transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0
 
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
 transform = Transform3D(0.9947173, -1.0515672e-08, 0.10265051, 1.0328341e-08, 1.0000004, 2.3563897e-09, -0.10265046, -1.2837323e-09, 0.9947176, 0.1692349, -0.111900516, -0.20365746)
+
+[node name="CamDebugMesh" type="MeshInstance3D" parent="head/Camera3D" unique_id=1758285260]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.19999999)
+visible = false
+mesh = SubResource("CylinderMesh_glx4g")
 
 [node name="spring_look_target" type="Marker3D" parent="head" unique_id=220963535]
 transform = Transform3D(-0.99999994, 0, -8.742278e-08, 0, 1, 0, 8.742277e-08, 0, -1, -9.388094e-08, 1.3310966, -1.0738729)
@@ -170,8 +184,8 @@ origin_offset = Vector3(0, 0.1, 0)
 
 [node name="UpperTwoBoneIK" type="TwoBoneIK3D" parent="GameRig/Armature/Skeleton3D" index="4" unique_id=785167070]
 setting_count = 2
-settings/0/target_node = NodePath("../../upper_body_targets/r_hand_target")
-settings/0/pole_node = NodePath("../../upper_body_targets/r_arm_pole")
+settings/0/target_node = NodePath("")
+settings/0/pole_node = NodePath("")
 settings/0/root_bone_name = "upperarm_r"
 settings/0/root_bone = 11
 settings/0/middle_bone_name = "lowerarm_r"
@@ -181,8 +195,8 @@ settings/0/end_bone_name = "hand_r"
 settings/0/end_bone = 13
 settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
-settings/1/target_node = NodePath("../../upper_body_targets/l_hand_target")
-settings/1/pole_node = NodePath("../../upper_body_targets/l_arm_pole")
+settings/1/target_node = NodePath("")
+settings/1/pole_node = NodePath("")
 settings/1/root_bone_name = "upperarm_l"
 settings/1/root_bone = 7
 settings/1/middle_bone_name = "lowerarm_l"
@@ -199,12 +213,12 @@ settings/0/amount = 1.0
 settings/0/apply_bone_name = "hand_r"
 settings/0/apply_bone = 13
 settings/0/reference_type = 1
-settings/0/reference_node = NodePath("../../upper_body_targets/r_hand_target")
+settings/0/reference_node = NodePath("")
 settings/1/amount = 1.0
 settings/1/apply_bone_name = "hand_l"
 settings/1/apply_bone = 9
 settings/1/reference_type = 1
-settings/1/reference_node = NodePath("../../upper_body_targets/l_hand_target")
+settings/1/reference_node = NodePath("")
 settings/0/copy = 6
 settings/0/axes = 7
 settings/0/invert = 0
@@ -237,44 +251,8 @@ settings/1/disperse_mode = 1
 settings/1/weight_position = 0.15
 settings/1/joint_count = 3
 
-[node name="upper_body_targets" type="Node3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="1" unique_id=696714472]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7, 0)
-
-[node name="r_hand_target" type="Marker3D" parent="GameRig/Armature/upper_body_targets" unique_id=1558757182]
-transform = Transform3D(0.033950616, -0.46730372, 0.8834447, -0.9928025, 0.08580949, 0.08354274, -0.11484779, -0.8799227, -0.4610269, 0.057662237, -0.18459547, -0.3818075)
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="GameRig/Armature/upper_body_targets/r_hand_target" unique_id=240448491]
-visible = false
-radius = 0.05
-
-[node name="r_arm_pole" type="Marker3D" parent="GameRig/Armature/upper_body_targets" unique_id=1340575386]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.4999999, -0.70000005, 0.5000002)
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="GameRig/Armature/upper_body_targets/r_arm_pole" unique_id=1923738782]
-visible = false
-radius = 0.05
-
-[node name="l_hand_target" type="Marker3D" parent="GameRig/Armature/upper_body_targets" unique_id=951781467]
-transform = Transform3D(0.71851575, 0.039410785, 0.694393, -0.69549, 0.033069506, 0.7177743, 0.005324844, -0.99867576, 0.051170774, -0.10222768, -0.23409271, -0.4309698)
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="GameRig/Armature/upper_body_targets/l_hand_target" unique_id=1570848903]
-visible = false
-radius = 0.05
-
-[node name="l_arm_pole" type="Marker3D" parent="GameRig/Armature/upper_body_targets" unique_id=953201769]
-transform = Transform3D(-0.99999994, 0, 8.742278e-08, 0, 1, 0, -8.742277e-08, 0, -1, -0.5, -0.70000005, 0.4999999)
-
-[node name="CSGSphere3D" type="CSGSphere3D" parent="GameRig/Armature/upper_body_targets/l_arm_pole" unique_id=1652946326]
-visible = false
-radius = 0.05
-
-[node name="lower_body_targets" type="Node3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="2" unique_id=1655675091]
+[node name="lower_body_targets" type="Node3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="1" unique_id=1655675091]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1966578882]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3344367, -0.62390137)
-visible = false
-size = Vector3(0.14160156, 0.12695313, 1.2351074)
 
 [connection signal="skeleton_updated" from="GameRig/Armature/Skeleton3D" to="head/Camera3D" method="_on_skeleton_3d_skeleton_updated"]
 
