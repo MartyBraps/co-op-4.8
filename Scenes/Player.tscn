@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dk7foyildx2pc" path="res://Scripts/camera_3d.gd" id="2_gntrk"]
 [ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="2_ksbbd"]
 [ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="3_glx4g"]
+[ext_resource type="Script" uid="uid://cvvj3e20y4f7v" path="res://Scripts/player_input.gd" id="3_miouo"]
 [ext_resource type="RDShaderFile" uid="uid://i6rnwhmss334" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_overlay.glsl" id="4_miouo"]
 [ext_resource type="RDShaderFile" uid="uid://bxoh2vy6m4s83" path="res://addons/godot-motion-blur/pre_blur_processing/shader_stages/pre_blur_processor.glsl" id="5_o3h8g"]
 [ext_resource type="Script" uid="uid://c5jewnyvlca7j" path="res://addons/godot-motion-blur/guertin/guertin_motion_blur.gd" id="6_1e7my"]
@@ -27,9 +28,6 @@ metadata/_custom_type_script = "uid://c5jewnyvlca7j"
 [sub_resource type="Compositor" id="Compositor_xqcea"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ja3f1")])
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ksbbd"]
-albedo_color = Color(1, 0, 0, 1)
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
 radius = 0.20703125
 height = 1.820043
@@ -50,24 +48,54 @@ properties/3/replication_mode = 1
 properties/4/path = NodePath("Nameplate:text")
 properties/4/spawn = true
 properties/4/replication_mode = 1
+properties/5/path = NodePath("head:rotation")
+properties/5/spawn = true
+properties/5/replication_mode = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=1556551879 groups=["damageable"]]
+physics_interpolation_mode = 1
 script = ExtResource("1_rpqav")
 
 [node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("ik_target")]
 script = ExtResource("10_ksbbd")
 ik_target = NodePath("../head/spring_look_target")
 
+[node name="PlayerInput" type="Node" parent="." unique_id=1275576855]
+script = ExtResource("3_miouo")
+
+[node name="MovementStateDebug" type="Label" parent="PlayerInput" unique_id=314681727]
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -874.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+
+[node name="StanceDebug" type="Label" parent="PlayerInput" unique_id=165993252]
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -951.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+horizontal_alignment = 1
+
+[node name="AimStateDebug" type="Label" parent="PlayerInput" unique_id=686136060]
+offset_left = 2.0
+offset_top = 21.0
+offset_right = 116.0
+offset_bottom = 44.0
+
 [node name="head" type="Node3D" parent="." unique_id=2876213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
 [node name="Camera3D" type="Camera3D" parent="head" unique_id=1252289651]
-physics_interpolation_mode = 2
+physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.05992055)
 top_level = true
 compositor = SubResource("Compositor_xqcea")
 size = 0.1
-near = 0.156
+near = 0.15
 script = ExtResource("2_gntrk")
 
 [node name="HandRay" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
@@ -77,23 +105,24 @@ target_position = Vector3(0, 0, -2.5)
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0, -0.109, -0.1)
 
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
-transform = Transform3D(-0.99999994, 0, -8.74228e-08, 0, 1.0000004, 0, 8.742277e-08, 0, -1.0000002, 0, -0.3, -0.5)
+transform = Transform3D(-0.9947173, -1.0515672e-08, -0.1026506, -1.0328342e-08, 1.0000004, -2.3563902e-09, 0.10265055, -1.2837323e-09, -0.9947176, 0.1692349, -0.111900516, -0.20365746)
 
 [node name="spring_look_target" type="Marker3D" parent="head" unique_id=220963535]
 transform = Transform3D(-0.99999994, 0, -8.742278e-08, 0, 1, 0, 8.742277e-08, 0, -1, -9.388094e-08, 1.3310966, -1.0738729)
 top_level = true
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="head/spring_look_target" unique_id=1288167605]
-visible = false
 radius = 0.10229304
 
 [node name="camera_target" type="Marker3D" parent="head" unique_id=172899045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="head/camera_target" unique_id=392854296]
-visible = false
-material_override = SubResource("StandardMaterial3D_ksbbd")
-radius = 0.048456516
+[node name="CSGBox3D" type="CSGBox3D" parent="head/camera_target" unique_id=961975167]
+size = Vector3(0.0087890625, 1, 0.01953125)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="head/camera_target" unique_id=1465181300]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+size = Vector3(0.0087890625, 1, 0.01953125)
 
 [node name="head_pos_debug" type="CSGSphere3D" parent="head" unique_id=212349657]
 visible = false
@@ -111,25 +140,26 @@ billboard = 2
 replication_config = SubResource("SceneReplicationConfig_rpqav")
 
 [node name="GameRig" parent="." unique_id=1043088487 instance=ExtResource("10_yoq75")]
+physics_interpolation_mode = 1
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
-top_level = true
 
 [node name="Skeleton3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="0" unique_id=1193762081]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="SpineLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="1" unique_id=1119893921]
-influence = 0.129
+influence = 0.209
 target_node = NodePath("../../../../head/spring_look_target")
 bone_name = "spine_01"
 bone = 1
 
 [node name="BodyLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="2" unique_id=417047300]
-influence = 0.405
+influence = 0.348
 target_node = NodePath("../../../../head/spring_look_target")
 bone_name = "spine_03"
 bone = 3
 
 [node name="HeadLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="3" unique_id=880809480]
+influence = 0.442
 target_node = NodePath("../../../../head/spring_look_target")
 bone_name = "Head"
 bone = 15

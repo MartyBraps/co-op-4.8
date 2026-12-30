@@ -5,6 +5,9 @@ signal health_changed(health)
 
 @onready var main : Main = $/root/Main
 @onready var world_3d : World_3D = main.world_3d
+@onready var player_animation: PlayerAnimation = $PlayerAnimation
+@onready var player_input: PlayerInput = $PlayerInput
+
 @onready var camera: Camera3D = $head/Camera3D
 @onready var nameplate: Label3D = $Nameplate
 @onready var hand_position: Marker3D = $head/Camera3D/HandPosition
@@ -23,8 +26,7 @@ var mouse_x : float
 var mouse_y : float
 var yrot : float
 var pitch : float
-
-const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
+var dead := false
 
 var gun_equipped := false
 #var equipped_item
@@ -48,18 +50,6 @@ func _ready() -> void:
 		camera.clear_current()
 		# disable if not mp authority
 		set_physics_process(false)
-		set_process_unhandled_input(false)
-		
-func _unhandled_input(event: InputEvent) -> void:
-
-	if event is InputEventMouseButton and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		mouse_x = event.get_relative().x
-		mouse_y = event.get_relative().y
-		yrot = - mouse_x * sensitivity * 0.001
-		pitch = - mouse_y * sensitivity * 0.001
-		
 		
 func _process(_delta: float) -> void:
 	
@@ -85,13 +75,7 @@ func _process(_delta: float) -> void:
 			shoot()
 ###
 	if Input.is_action_just_pressed("debug_test"):
-		test_spawn.rpc_id(1) #only the server can/should spawn stuff so we use rpc_id(1) to do that
-		
-@rpc("any_peer", "call_local")
-func test_spawn():
-	var test_gun = RB_SNIPER.instantiate()
-	world_3d.weapons.add_child(test_gun, true)
-###
+		print("no debug test function rn")
 
 func _physics_process(delta: float) -> void:
 
@@ -132,8 +116,10 @@ func equip_weapon(weapon : String):
 	var new_weapon : Firearm = weapon_scene.instantiate()
 	new_weapon.set_multiplayer_authority(int(name))
 	print("new weapon is ", new_weapon)
+	new_weapon.top_level = true # the weapon will be animated in the playeranimation script
 	hand_position.add_child(new_weapon, true)
 	equipped_weapon = new_weapon
+	player_animation.ik_hold(equipped_weapon)
 	gun_equipped = true
 	print("adding ", new_weapon, " to hands")
 	
@@ -146,6 +132,7 @@ func drop_weapon():
 	for child in hand_position.get_children():
 		child.remove.rpc()
 	print("removed ", equipped_weapon.name, "  from hands")
+	player_animation.ik_drop()
 	equipped_weapon = null
 	gun_equipped = false	
 
@@ -169,14 +156,18 @@ func receive_damage():
 	print("health: ", health, " ->", multiplayer.get_unique_id())
 	if health <= 0:
 		print(multiplayer.get_unique_id(), " aka ", nameplate.text, " is dead. ->", multiplayer.get_unique_id())
-		global_position = Vector3(0.0, 1.0, 0.0)
+		dead = true
 		health = 100
 		health_changed.emit(health)
 		
 func mouse_look():
 	# basic mouse-look to rotate character body for Y and camera x rot for pitch
-	head.global_rotation.y += yrot
-	head.global_rotation.x = clamp(head.rotation.x + pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
+	head.global_rotation.y += player_input.yrot
+	head.global_rotation.x = clamp(head.rotation.x + player_input.pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
 	#prevents last input from persisting when there is no mouse motion
-	yrot = 0.0
-	pitch = 0.0
+	player_input.yrot = 0.0
+	player_input.pitch = 0.0
+	
+func respawn():
+	global_position = Vector3(0.0, 1.0, 0.0)
+	reset_physics_interpolation()

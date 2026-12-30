@@ -21,9 +21,8 @@ func shoot():
 	var barrel_dir = barrel.global_basis.z
 	var barrel_pos = barrel.global_position
 	new_bullet.barrel_dir = barrel_dir
-	new_bullet.global_transform.origin = barrel_pos
 	world_3d.add_child(new_bullet)
-	
+	new_bullet.global_transform.origin = barrel_pos
 
 	
 @rpc("any_peer","call_local")	

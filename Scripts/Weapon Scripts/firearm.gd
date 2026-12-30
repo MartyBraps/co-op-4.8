@@ -6,6 +6,13 @@ class_name Firearm
 
 const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
 
+@export var offset := Vector3.ZERO # offset from hand position
+# can have all sorts of properties here to use in animation.
+# spring values to control how snappy turning is, time to ads, animation modifiers
+
+# will also need things like magazine capacity, rate of fire
+# enums will help with diffrentiating different types like bolt, single, auto, and burst
+
 var proxy_dict = {"Sniper": RB_SNIPER} #strings need to be the same as the the RBFirearm Dict I think...
 var rb_proxy
 

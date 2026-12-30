@@ -1,13 +1,10 @@
-res://Scenes/Player.tscn
+res://Scenes/test_level.tscn
 res://Resources/Mats/tracer.tres
 res://addons/godotsteam/editor/updater.tres
 res://Resources/Mats/Scope.tres
-res://Scripts/camera_3d.gd
-res://Globals/debug_draw.tscn
-res://Scenes/Weapons/sniper.tscn
-res://Scripts/Weapon Scripts/sniper.gd
 res://Scripts/player_animation.gd
+res://Scenes/Player.tscn
+res://Scripts/player_input.gd
+res://Scripts/camera_3d.gd
 res://Scripts/player.gd
-res://general_global_functions.gd
-res://Globals/global_functions.gd
-res://Scenes/test_level.tscn
+res://Scripts/Weapon Scripts/firearm.gd

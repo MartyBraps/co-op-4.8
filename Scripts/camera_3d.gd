@@ -3,6 +3,7 @@ extends Camera3D
 @onready var head: Node3D = $".."
 @onready var skeleton_3d: Skeleton3D = $"../../GameRig/Armature/Skeleton3D"
 @onready var camera_target: Marker3D = $"../camera_target"
+@onready var spring_look_target: Marker3D = $"../spring_look_target"
 
 func _ready() -> void:
 	if !is_multiplayer_authority(): set_process(false)
@@ -13,9 +14,5 @@ func _on_skeleton_3d_skeleton_updated() -> void:
 	var head_global_transform : Transform3D = skeleton_3d.global_transform * head_local_transform
 	var head_global_pos : Vector3 = head_global_transform.origin
 
-
 	self.global_position = head_global_pos
-	self.look_at(camera_target.global_position)
-	
-	#head.global_position = head_global_pos
-	
+	self.global_rotation = camera_target.global_rotation
