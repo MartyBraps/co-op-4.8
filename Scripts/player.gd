@@ -20,7 +20,7 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 @export var sensitivity := 1.0
-@export var max_cam_pitch := 80.0
+@export var max_cam_pitch := 75.0
 
 var mouse_x : float 
 var mouse_y : float
@@ -56,9 +56,6 @@ func _process(_delta: float) -> void:
 	if not is_multiplayer_authority(): #skip everything else if not multiplayer authority
 		return
 		
-	mouse_look()
-		
-		
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -78,7 +75,9 @@ func _process(_delta: float) -> void:
 		print("no debug test function rn")
 
 func _physics_process(delta: float) -> void:
-
+	
+	mouse_look()
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 

@@ -29,13 +29,14 @@ var weapon_last_vel : Vector3
 
 func _ready() -> void:
 	ik_drop()
-
+	
 func _physics_process(delta: float) -> void:
+	if player.equipped_weapon:
+		weapon_hold(player.equipped_weapon)
+
 	ik_follow_look(delta)
 	ik_hips_rotation(delta)
 	
-	if player.equipped_weapon:
-		weapon_hold(player.hand_position.get_child(0))
 
 	
 func ik_follow_look(delta):
@@ -62,8 +63,9 @@ func ik_hold(object): #executes once on item pick up
 	upper_two_bone_ik.influence = 1.0
 	hands_copy_transform.influence = 1.0
 	
-func weapon_hold(object): # for use in process function while an item is held
-	pass
+func weapon_hold(object : Firearm): # for use in process function while an item is held
+	object.global_position = player.hand_position.global_position # this lags behind by a frame compared to the character's position
+	object.look_at(camera_target.global_position)
 	
 func ik_drop(): #executes once on item drop
 	upper_two_bone_ik.influence = 0.0

@@ -56,10 +56,6 @@ properties/5/replication_mode = 1
 physics_interpolation_mode = 1
 script = ExtResource("1_rpqav")
 
-[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("ik_target")]
-script = ExtResource("10_ksbbd")
-ik_target = NodePath("../head/spring_look_target")
-
 [node name="PlayerInput" type="Node" parent="." unique_id=1275576855]
 script = ExtResource("3_miouo")
 
@@ -86,6 +82,10 @@ offset_top = 21.0
 offset_right = 116.0
 offset_bottom = 44.0
 
+[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("ik_target")]
+script = ExtResource("10_ksbbd")
+ik_target = NodePath("../head/spring_look_target")
+
 [node name="head" type="Node3D" parent="." unique_id=2876213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
 
@@ -105,23 +105,26 @@ target_position = Vector3(0, 0, -2.5)
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0, -0.109, -0.1)
 
 [node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
-transform = Transform3D(-0.9947173, -1.0515672e-08, -0.1026506, -1.0328342e-08, 1.0000004, -2.3563902e-09, 0.10265055, -1.2837323e-09, -0.9947176, 0.1692349, -0.111900516, -0.20365746)
+transform = Transform3D(0.9947173, -1.0515672e-08, 0.10265051, 1.0328341e-08, 1.0000004, 2.3563897e-09, -0.10265046, -1.2837323e-09, 0.9947176, 0.1692349, -0.111900516, -0.20365746)
 
 [node name="spring_look_target" type="Marker3D" parent="head" unique_id=220963535]
 transform = Transform3D(-0.99999994, 0, -8.742278e-08, 0, 1, 0, 8.742277e-08, 0, -1, -9.388094e-08, 1.3310966, -1.0738729)
 top_level = true
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="head/spring_look_target" unique_id=1288167605]
+visible = false
 radius = 0.10229304
 
 [node name="camera_target" type="Marker3D" parent="head" unique_id=172899045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="head/camera_target" unique_id=961975167]
+visible = false
 size = Vector3(0.0087890625, 1, 0.01953125)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="head/camera_target" unique_id=1465181300]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+visible = false
 size = Vector3(0.0087890625, 1, 0.01953125)
 
 [node name="head_pos_debug" type="CSGSphere3D" parent="head" unique_id=212349657]

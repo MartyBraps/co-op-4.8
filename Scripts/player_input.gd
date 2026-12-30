@@ -36,8 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		mouse_x = event.get_relative().x
 		mouse_y = event.get_relative().y
-		yrot = - mouse_x * sensitivity * 0.001
-		pitch = - mouse_y * sensitivity * 0.001
+		yrot += - mouse_x * sensitivity * 0.001 # there can be more than one input event within a tick, especially a physics tick
+		pitch += - mouse_y * sensitivity * 0.001 # so we add all the inputs to yrot and pitch, then reset them to 0 when we use them
 	
 func _process(delta: float) -> void:
 	

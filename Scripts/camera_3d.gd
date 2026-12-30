@@ -15,4 +15,7 @@ func _on_skeleton_3d_skeleton_updated() -> void:
 	var head_global_pos : Vector3 = head_global_transform.origin
 
 	self.global_position = head_global_pos
-	self.global_rotation = camera_target.global_rotation
+	
+func _process(delta: float) -> void: # we're rotating the head in process, so to keep up with it rotationally we need to rotate the camera in process
+	#self.look_at(camera_target.global_position)
+	self.global_rotation = head.global_rotation

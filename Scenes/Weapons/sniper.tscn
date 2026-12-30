@@ -17,16 +17,16 @@ script = ExtResource("1_hfjfm")
 bullet = ExtResource("2_1xopm")
 
 [node name="BasicSniper" parent="." unique_id=1438347447 instance=ExtResource("2_4d81l")]
-transform = Transform3D(-3.409488e-08, 0, -0.78, 0, 0.78, 0, 0.78, 0, -3.409488e-08, 0, 0, 0)
+transform = Transform3D(-3.409488e-08, 0, 0.78, 0, 0.78, 0, -0.78, 0, -3.409488e-08, 0, 0, 0)
 
 [node name="barrel" type="Marker3D" parent="." unique_id=1985682706]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044539884, 0.7955201)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.954658e-08, 0.044539884, -0.7955201)
+
+[node name="r_hand" type="Marker3D" parent="." unique_id=1646510454]
+transform = Transform3D(-1, -7.591556e-08, 4.3353996e-08, 0, -0.49591193, -0.8683728, 8.742278e-08, -0.8683728, 0.49591193, 0.02501574, 0, -0.011224585)
+
+[node name="l_hand" type="Marker3D" parent="." unique_id=1650905016]
+transform = Transform3D(0.08079437, 0.996639, 0.013565864, -0.96671146, 0.081668794, -0.24248359, -0.2427763, 0.0064770253, 0.97006077, -0.03722597, -0.026348524, -0.3524151)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=749087134]
 replication_config = SubResource("SceneReplicationConfig_1xopm")
-
-[node name="r_hand" type="Marker3D" parent="." unique_id=1646510454]
-transform = Transform3D(1, 0, 0, 0, -0.49591193, -0.8683728, 0, 0.8683728, -0.49591193, -0.025015742, 0, 0.011224583)
-
-[node name="l_hand" type="Marker3D" parent="." unique_id=1650905016]
-transform = Transform3D(-0.080794394, -0.996639, -0.01356578, -0.96671146, 0.081668794, -0.24248359, 0.2427763, -0.0064771124, -0.97006077, 0.03722594, -0.026348524, 0.3524151)

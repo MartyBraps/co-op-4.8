@@ -4,7 +4,7 @@ class_name Bullet
 @onready var lifespan: Timer = $lifespan
 @onready var tracer: Node3D = $TracerOrigin
 
-@export var muzzle_speed : float = 200.0
+@export var muzzle_speed : float = 10.0 ## modify this on spawn based on weapon
 @export var life_time : float = 3.0
 var max_ricochets : int = 3
 
@@ -31,10 +31,11 @@ func _ready() -> void:
 	#DEBUG
 	last_debug_pos = self.global_position
 	#DEBUG
-
+	hide()
+	set_physics_process(false)
 	current_direction =  barrel_dir
 	current_speed = muzzle_speed
-	tracer.global_basis.z = barrel_dir
+	tracer.global_basis.z = -barrel_dir
 	
 	
 	raycast = RayCast3D.new()
@@ -43,6 +44,8 @@ func _ready() -> void:
 
 	
 func _physics_process(delta: float) -> void:
+	if not visible:
+		show()
 	
 	#DEBUG
 	current_lifetime += delta
@@ -76,6 +79,7 @@ func _physics_process(delta: float) -> void:
 					print("is not multiplayer auth. Client is ", multiplayer.get_unique_id(), " and auth is ", get_multiplayer_authority())
 				
 			self.queue_free() #for now we won't do ricochets or penetration after a hit
+			print("bullet removed after hit")
 		else:
 			#move bullet and raycast to next position
 			global_transform.origin += target

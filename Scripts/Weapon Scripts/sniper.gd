@@ -15,7 +15,7 @@ func _ready() -> void:
 	rb_proxy = proxy_dict["Sniper"]
 	print("sniper readied. rb_proxy set to: ", rb_proxy)
 	
-@rpc("call_local","any_peer")
+@rpc("call_local","any_peer") ##this should be a Firearm function
 func shoot():
 	var new_bullet : Bullet = bullet.instantiate()
 	var barrel_dir = barrel.global_basis.z
@@ -23,6 +23,7 @@ func shoot():
 	new_bullet.barrel_dir = barrel_dir
 	world_3d.add_child(new_bullet)
 	new_bullet.global_transform.origin = barrel_pos
+	new_bullet.set_physics_process(true)
 
 	
 @rpc("any_peer","call_local")	
