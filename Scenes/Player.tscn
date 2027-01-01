@@ -13,8 +13,10 @@
 [ext_resource type="PackedScene" uid="uid://hhmpncgl627i" path="res://Resources/Models/GameRig.glb" id="10_yoq75"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
-radius = 0.20703125
+radius = 0.3
 height = 1.820043
+
+[sub_resource type="BoxMesh" id="BoxMesh_ksbbd"]
 
 [sub_resource type="CompositorEffect" id="CompositorEffect_ja3f1"]
 resource_local_to_scene = false
@@ -99,7 +101,7 @@ spring_look_target = NodePath("../spring_look_target")
 look_damping = 0.5
 
 [node name="head_anchor" type="Marker3D" parent="." unique_id=513206035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="spring_look_target" type="Marker3D" parent="." unique_id=220963535]
 physics_interpolation_mode = 2
@@ -117,6 +119,10 @@ top_level = true
 
 [node name="BodyLookAtTarget" type="Marker3D" parent="head" unique_id=1721263310]
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, -0.011223423, 0.009608793, -8.000054)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="head/BodyLookAtTarget" unique_id=725162998]
+visible = false
+mesh = SubResource("BoxMesh_ksbbd")
 
 [node name="GameRig" parent="." unique_id=1043088487 instance=ExtResource("10_yoq75")]
 physics_interpolation_mode = 2

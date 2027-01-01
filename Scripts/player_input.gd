@@ -3,8 +3,6 @@ class_name PlayerInput
 
 # the only purpose of this script is to read the inputs and switch to an appropriate state
 # the player controller will read those states and control the actual movement, stance, and aiming
-# I think so we don't get mixed up about what order everything executes in we shouldn't do anything in _process or _physics_process here
-## how to handle when a state is not allowed because of something besides player input?
 
 @onready var movement_state_debug: Label = $MovementStateDebug
 @onready var stance_debug: Label = $StanceDebug

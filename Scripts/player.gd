@@ -8,6 +8,7 @@ signal health_changed(health)
 @onready var player_animation: PlayerAnimation = $PlayerAnimation
 @onready var player_input: PlayerInput = $PlayerInput
 
+@export var use_player_cam := true
 @export var player_camera : Camera3D
 @export var nameplate: Label3D
 @export var hand_position: Marker3D 
@@ -46,7 +47,8 @@ func _enter_tree() -> void:
 func _ready() -> void:
 
 	if is_multiplayer_authority():
-		player_camera.make_current()
+		if use_player_cam:
+			player_camera.make_current()
 		nameplate.text = str(multiplayer.get_unique_id())
 		nameplate.text = Steam.getPersonaName()
 		
