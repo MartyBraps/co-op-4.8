@@ -9,6 +9,7 @@ func _ready() -> void:
 		do_debug_draw = false
 
 func _physics_process(_delta: float) -> void:
+	clear()
 	if show_debug_draw == false:
 		draw_debug.hide()
 	else:

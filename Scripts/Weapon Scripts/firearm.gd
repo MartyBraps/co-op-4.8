@@ -6,6 +6,8 @@ class_name Firearm
 
 const RB_SNIPER = preload("uid://dx8wwkr8s5kin")
 
+@export var barrel : Marker3D
+@export var ads_offset : Marker3D
 @export var offset := Vector3.ZERO # offset from hand position
 # can have all sorts of properties here to use in animation.
 # spring values to control how snappy turning is, time to ads, animation modifiers

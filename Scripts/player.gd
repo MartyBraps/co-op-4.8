@@ -11,7 +11,7 @@ signal health_changed(health)
 @export var player_camera : Camera3D
 @export var nameplate: Label3D
 @export var hand_position: Marker3D 
-@export var aim: Marker3D
+@export var aim_marker: Marker3D
 @export var hand_ray: RayCast3D
 @export var head: Node3D 
 @export var game_rig: Node3D
@@ -24,7 +24,7 @@ const JUMP_VELOCITY = 4.5
 
 @export var head_anchor : Marker3D 
 @export var sensitivity := 1.0
-@export var max_cam_pitch := 75.0
+@export var max_cam_pitch := 88.0
 
 var mouse_x : float 
 var mouse_y : float
@@ -66,15 +66,29 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	
+	if Input.is_action_pressed("aim"):
+		aimed = true
+		print("aiming")
+	else: aimed = false
+	if Input.is_action_just_released("aim"):
+		player_animation.un_ads()
+	
 	head.global_position = head_anchor.get_global_transform_interpolated().origin # head to smoothed player pos
 	game_rig.global_position = self.get_global_transform_interpolated().origin # rig to smoothed player pos
 	if is_multiplayer_authority():
 		mouse_look() #rotates head based on mouse movement, which in turn sets aim marker position
 	player_animation.ik_hips_rotation() # matches gamerig yrot to head yrot
 	player_animation.ik_look_target_do_spring(delta) # just moves spring look target based on spring function
-	#if equipped_weapon:
-	#	player_animation.ik_aim_from_hip(equipped_weapon) #only affects held weapon, is smooth
 
+	skeleton_3d.advance(delta)
+	
+	if equipped_weapon:
+		player_animation.hold_weapon(equipped_weapon)
+		if not aimed:
+			player_animation.aim_from_hip(equipped_weapon)
+		if aimed:
+			player_animation.aim_down_sights(equipped_weapon)
+	
 	
 	
 	
@@ -119,6 +133,7 @@ func equip_weapon(weapon : String):
 	var new_weapon : Firearm = weapon_scene.instantiate()
 	new_weapon.set_multiplayer_authority(int(name))
 	print("new weapon is ", new_weapon)
+	new_weapon.top_level = true
 	hand_position.add_child(new_weapon, true)
 	equipped_weapon = new_weapon
 	player_animation.ik_hold(equipped_weapon)

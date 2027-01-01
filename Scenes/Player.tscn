@@ -31,16 +31,13 @@ metadata/_custom_type_script = "uid://c5jewnyvlca7j"
 [sub_resource type="Compositor" id="Compositor_xqcea"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ja3f1")])
 
-[sub_resource type="BoxMesh" id="BoxMesh_ksbbd"]
-size = Vector3(0.099609375, 0.068359375, 0.90283203)
-
-[node name="Player" type="CharacterBody3D" unique_id=1556551879 node_paths=PackedStringArray("player_camera", "nameplate", "hand_position", "aim", "hand_ray", "head", "game_rig", "spring_look_target", "skeleton_3d", "head_anchor") groups=["damageable"]]
+[node name="Player" type="CharacterBody3D" unique_id=1556551879 node_paths=PackedStringArray("player_camera", "nameplate", "hand_position", "hand_ray", "head", "game_rig", "spring_look_target", "skeleton_3d", "head_anchor") groups=["damageable"]]
 physics_interpolation_mode = 1
+collision_layer = 2
 script = ExtResource("1_rpqav")
 player_camera = NodePath("GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D")
 nameplate = NodePath("Nameplate")
-hand_position = NodePath("head/HandPosition")
-aim = NodePath("head/BodyLookAtTarget")
+hand_position = NodePath("GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot/HandPosition")
 hand_ray = NodePath("GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D/HandRay")
 head = NodePath("head")
 game_rig = NodePath("GameRig")
@@ -82,9 +79,22 @@ offset_top = 21.0
 offset_right = 116.0
 offset_bottom = 44.0
 
-[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("camera_target", "spring_look_target")]
+[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("player", "game_rig", "skeleton_3d", "head", "camera", "hands_twist_disperser", "hands_copy_transform", "upper_two_bone_ik", "spine_look_at", "body_look_at", "head_look_at", "aim_ray", "default_aim_target", "body_look_target", "spring_look_target")]
 script = ExtResource("10_ksbbd")
-camera_target = NodePath("../head/BodyLookAtTarget")
+player = NodePath("..")
+game_rig = NodePath("../GameRig")
+skeleton_3d = NodePath("../GameRig/Armature/Skeleton3D")
+head = NodePath("../head")
+camera = NodePath("../GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D")
+hands_twist_disperser = NodePath("../GameRig/Armature/Skeleton3D/HandsTwistDisperser3D")
+hands_copy_transform = NodePath("../GameRig/Armature/Skeleton3D/HandsCopyTransform")
+upper_two_bone_ik = NodePath("../GameRig/Armature/Skeleton3D/UpperTwoBoneIK")
+spine_look_at = NodePath("../GameRig/Armature/Skeleton3D/SpineLookAt")
+body_look_at = NodePath("../GameRig/Armature/Skeleton3D/BodyLookAt")
+head_look_at = NodePath("../GameRig/Armature/Skeleton3D/HeadLookAt")
+aim_ray = NodePath("../GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D/AimRay")
+default_aim_target = NodePath("../GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D/DefaultAim")
+body_look_target = NodePath("../head/BodyLookAtTarget")
 spring_look_target = NodePath("../spring_look_target")
 look_damping = 0.5
 
@@ -108,9 +118,6 @@ top_level = true
 [node name="BodyLookAtTarget" type="Marker3D" parent="head" unique_id=1721263310]
 transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, -0.011223423, 0.009608793, -8.000054)
 
-[node name="HandPosition" type="Marker3D" parent="head" unique_id=1000605865]
-transform = Transform3D(0.98428077, 1.21071935e-08, 0.17661005, -0.0015412024, 0.99996233, 0.008589362, -0.17660332, -0.008726534, 0.98424363, 0.31697348, -0.11280465, -0.16068113)
-
 [node name="GameRig" parent="." unique_id=1043088487 instance=ExtResource("10_yoq75")]
 physics_interpolation_mode = 2
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -118,6 +125,7 @@ top_level = true
 
 [node name="Skeleton3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="0" unique_id=1193762081]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+modifier_callback_mode_process = 2
 
 [node name="SpineLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="1" unique_id=1119893921]
 influence = 0.209
@@ -140,8 +148,8 @@ origin_offset = Vector3(0, 0.1, 0)
 
 [node name="UpperTwoBoneIK" type="TwoBoneIK3D" parent="GameRig/Armature/Skeleton3D" index="4" unique_id=785167070]
 setting_count = 2
-settings/0/target_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test hand")
-settings/0/pole_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test pole")
+settings/0/target_node = NodePath("")
+settings/0/pole_node = NodePath("")
 settings/0/root_bone_name = "upperarm_r"
 settings/0/root_bone = 11
 settings/0/middle_bone_name = "lowerarm_r"
@@ -151,8 +159,8 @@ settings/0/end_bone_name = "hand_r"
 settings/0/end_bone = 13
 settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
-settings/1/target_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test hand")
-settings/1/pole_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test pole")
+settings/1/target_node = NodePath("")
+settings/1/pole_node = NodePath("")
 settings/1/root_bone_name = "upperarm_l"
 settings/1/root_bone = 7
 settings/1/middle_bone_name = "lowerarm_l"
@@ -221,10 +229,16 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 compositor = SubResource("Compositor_xqcea")
 fov = 91.1
 size = 0.1
-near = 0.15
 
 [node name="HandRay" type="RayCast3D" parent="GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D" unique_id=658409933]
 target_position = Vector3(0, 0, -2.5)
+
+[node name="AimRay" type="RayCast3D" parent="GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D" unique_id=2025228060]
+enabled = false
+target_position = Vector3(0, 0, -100)
+
+[node name="DefaultAim" type="Marker3D" parent="GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D" unique_id=1773577623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 
 [node name="ShoulderBoneAttachment" type="BoneAttachment3D" parent="GameRig/Armature/Skeleton3D" index="8" unique_id=546385599]
 bone_name = "clavicle_r"
@@ -233,15 +247,8 @@ bone_idx = 10
 [node name="ShoulderPivot" type="Node3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment" unique_id=214883527]
 transform = Transform3D(-0.11132094, -0.85052496, -0.5140185, 3.7252903e-09, 0.5172333, -0.8558445, 0.99378455, -0.095273405, -0.05757889, -0.08296725, 0.16087392, -0.009293757)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot" unique_id=2111995058]
-transform = Transform3D(1, 2.6077032e-08, -5.5522833e-08, 0, 1, -1.1874363e-07, -7.930794e-09, -1.5133992e-08, 0.99999934, 2.3841858e-07, 5.2154064e-08, 0.42797822)
-mesh = SubResource("BoxMesh_ksbbd")
-
-[node name="test hand" type="Marker3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D" unique_id=1760593373]
-transform = Transform3D(1.0000001, -3.7252903e-09, 4.2200554e-10, -3.7252903e-09, 1, 2.3283064e-10, 4.3655746e-11, -2.3283064e-10, 1, 4.4643939e-10, -0.042173184, -0.08701746)
-
-[node name="test pole" type="Marker3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D" unique_id=1242818406]
-transform = Transform3D(1.0000002, -7.450581e-09, 4.3655746e-10, -7.450581e-09, 1, 4.656613e-10, 4.3655746e-11, -4.656613e-10, 1, -0.31752393, 0.07625955, 0.13811909)
+[node name="HandPosition" type="Marker3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot" unique_id=1000605865]
+transform = Transform3D(0.039269473, 0.99894774, -0.023711674, 0.9757572, -0.043449387, -0.21449952, -0.21530384, -0.014713519, -0.9764366, 0.123, -0.013, 0.081)
 
 [node name="lower_body_targets" type="Node3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="1" unique_id=1655675091]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

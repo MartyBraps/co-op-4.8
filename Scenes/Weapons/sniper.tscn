@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ctd7xbnpe77e3" path="res://Scripts/Weapon Scripts/sniper.gd" id="1_hfjfm"]
 [ext_resource type="PackedScene" uid="uid://dgpbmhwobf5ik" path="res://Scenes/Weapons/bullet.tscn" id="2_1xopm"]
 [ext_resource type="PackedScene" uid="uid://dybdj850yo4ua" path="res://Resources/Models/BasicSniper.glb" id="2_4d81l"]
+[ext_resource type="PackedScene" uid="uid://jjbx7kad3nwu" path="res://Scenes/Weapons/Sights/Scope.tscn" id="4_od7cl"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1xopm"]
 properties/0/path = NodePath(".:position")
@@ -12,9 +13,11 @@ properties/1/path = NodePath(".:rotation")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Sniper" type="Node3D" unique_id=706477164]
+[node name="Sniper" type="Node3D" unique_id=706477164 node_paths=PackedStringArray("barrel", "ads_offset")]
 script = ExtResource("1_hfjfm")
 bullet = ExtResource("2_1xopm")
+barrel = NodePath("barrel")
+ads_offset = NodePath("ads_offset")
 
 [node name="BasicSniper" parent="." unique_id=1438347447 instance=ExtResource("2_4d81l")]
 transform = Transform3D(-3.409488e-08, 0, 0.78, 0, 0.78, 0, -0.78, 0, -3.409488e-08, 0, 0, 0)
@@ -36,3 +39,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2763751, -0.29181528, 0.677
 
 [node name="l_pole" type="Marker3D" parent="." unique_id=818322655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37221342, -0.47494423, -0.10273093)
+
+[node name="ads_offset" type="Marker3D" parent="." unique_id=797645456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08509332, 0.086686134)
+
+[node name="PhysicalScope" parent="ads_offset" unique_id=14922580 instance=ExtResource("4_od7cl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.09474506)

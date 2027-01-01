@@ -4,7 +4,7 @@ class_name Bullet
 @onready var lifespan: Timer = $lifespan
 @onready var tracer: Node3D = $TracerOrigin
 
-@export var muzzle_speed : float = 10.0 ## modify this on spawn based on weapon
+@export var muzzle_speed : float = 200.0 ## modify this on spawn based on weapon
 @export var life_time : float = 3.0
 var max_ricochets : int = 3
 
