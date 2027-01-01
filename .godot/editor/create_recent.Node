@@ -1,7 +1,8 @@
+Node3D
 Marker3D
 MeshInstance3D
+BoneAttachment3D
 CSGBox3D
-Node3D
 Node
 Label
 LookAtModifier3D
@@ -11,4 +12,3 @@ BoneTwistDisperser3D
 CopyTransformModifier3D
 TwoBoneIK3D
 MultiplayerSynchronizer
-MultiplayerSpawner

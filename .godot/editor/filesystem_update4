@@ -2,11 +2,4 @@ res://Scenes/Player.tscn
 res://Resources/Mats/tracer.tres
 res://addons/godotsteam/editor/updater.tres
 res://Resources/Mats/Scope.tres
-res://Scripts/Weapon Scripts/bullet.gd
 res://Scripts/player_animation.gd
-res://Scenes/Weapons/sniper.tscn
-res://Scripts/camera_3d.gd
-res://Scripts/player.gd
-res://Scripts/player_input.gd
-res://Scripts/Weapon Scripts/sniper.gd
-res://Scenes/Weapons/bullet.tscn

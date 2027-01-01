@@ -8,18 +8,21 @@ signal health_changed(health)
 @onready var player_animation: PlayerAnimation = $PlayerAnimation
 @onready var player_input: PlayerInput = $PlayerInput
 
-@onready var camera: player_camera = $head/Camera3D
-@onready var nameplate: Label3D = $Nameplate
-@onready var hand_position: Marker3D = $head/Camera3D/HandPosition
-@onready var aim: Marker3D = $head/Camera3D/Aim
-@onready var hand_ray: RayCast3D = $head/Camera3D/HandRay
-@onready var head: Node3D = $head
-@onready var camera_target: Marker3D = $head/camera_target
+@export var player_camera : Camera3D
+@export var nameplate: Label3D
+@export var hand_position: Marker3D 
+@export var aim: Marker3D
+@export var hand_ray: RayCast3D
+@export var head: Node3D 
+@export var game_rig: Node3D
+#@export var camera_target: Marker3D
+@export var spring_look_target: Marker3D
+@export var skeleton_3d : Skeleton3D
 
 const SPEED = 10.0
 const JUMP_VELOCITY = 4.5
 
-@export var head_offset := Vector3(0.0,1.7,0.0)
+@export var head_anchor : Marker3D 
 @export var sensitivity := 1.0
 @export var max_cam_pitch := 75.0
 
@@ -43,27 +46,43 @@ func _enter_tree() -> void:
 func _ready() -> void:
 
 	if is_multiplayer_authority():
-		camera.make_current()
+		player_camera.make_current()
 		nameplate.text = str(multiplayer.get_unique_id())
 		nameplate.text = Steam.getPersonaName()
 		
 	else: 
-		camera.clear_current()
+		player_camera.clear_current()
 		
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_multiplayer_authority(): return
+		
+	player_input.capture_mouse(event)
+	player_input.get_mouse_motion(event)
+
+func _physics_process(delta: float) -> void:
+	
+	if is_multiplayer_authority():
+		default_movement(delta)
+
 func _process(delta: float) -> void:
 	
-	if not is_multiplayer_authority(): return
-	
-	head.global_position = self.global_position + head_offset #moves head node to player
-	mouse_look() #rotates head based on mouse movement
-	camera.face_target() #matches camera rotation to head rotation
-	
-	player_animation.ik_follow_look(delta) 
-	player_animation.ik_hips_rotation()
-	camera.cam_to_head() # moves camera to head bone of skeleton
-	
+	head.global_position = head_anchor.get_global_transform_interpolated().origin # head to smoothed player pos
+	game_rig.global_position = self.get_global_transform_interpolated().origin # rig to smoothed player pos
+	if is_multiplayer_authority():
+		mouse_look() #rotates head based on mouse movement, which in turn sets aim marker position
+	player_animation.ik_hips_rotation() # matches gamerig yrot to head yrot
+	player_animation.ik_look_target_do_spring(delta) # just moves spring look target based on spring function
+	#if equipped_weapon:
+	#	player_animation.ik_aim_from_hip(equipped_weapon) #only affects held weapon, is smooth
 
+	
+	
+	
+	
+	
+	if not is_multiplayer_authority(): return
 	## convert all this to use the player input system
+	
 	if Input.is_action_just_pressed("pause menu"):
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -81,24 +100,6 @@ func _process(delta: float) -> void:
 ##DEBUG
 	if Input.is_action_just_pressed("debug_test"):
 		print("no debug test function rn")
-
-
-func _physics_process(delta: float) -> void:
-	
-	if is_multiplayer_authority():
-
-		default_movement(delta) #moves player which in turn moves skeleton which is parented to it
-	
-		
-	
-	
-	
-
-func _unhandled_input(event: InputEvent) -> void:
-	if not is_multiplayer_authority(): return
-		
-	player_input.capture_mouse(event)
-	player_input.get_mouse_motion(event)
 
 func interact():
 	hand_ray.force_raycast_update()
@@ -165,10 +166,11 @@ func receive_damage():
 func mouse_look():
 	# basic mouse-look to rotate character body for Y and camera x rot for pitch
 	head.global_rotation.y += player_input.yrot
-	head.global_rotation.x = clamp(head.rotation.x + player_input.pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
+	player_input.pitch = clamp(player_input.pitch, -deg_to_rad(max_cam_pitch), deg_to_rad(max_cam_pitch))
+	head.global_rotation.x = player_input.pitch
 	#prevents last input from persisting when there is no mouse motion
 	player_input.yrot = 0.0
-	player_input.pitch = 0.0
+	
 	
 func respawn():
 	global_position = Vector3(0.0, 1.0, 0.0)

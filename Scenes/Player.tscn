@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://d1cja727da4vw"]
 
 [ext_resource type="Script" uid="uid://bc8uru3sw5qcw" path="res://Scripts/player.gd" id="1_rpqav"]
-[ext_resource type="Script" uid="uid://dk7foyildx2pc" path="res://Scripts/camera_3d.gd" id="2_gntrk"]
 [ext_resource type="RDShaderFile" uid="uid://dbt0noaywafgs" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_sphynx_blur.glsl" id="2_ksbbd"]
 [ext_resource type="RDShaderFile" uid="uid://bn88jkvr17x4j" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_neighbor_max.glsl" id="3_glx4g"]
 [ext_resource type="Script" uid="uid://cvvj3e20y4f7v" path="res://Scripts/player_input.gd" id="3_miouo"]
@@ -12,6 +11,10 @@
 [ext_resource type="RDShaderFile" uid="uid://ceetvitdbio4l" path="res://addons/godot-motion-blur/guertin/shader_stages/guertin_tile_max_y.glsl" id="8_lslt6"]
 [ext_resource type="Script" uid="uid://hjdkkbjjga4u" path="res://Scripts/player_animation.gd" id="10_ksbbd"]
 [ext_resource type="PackedScene" uid="uid://hhmpncgl627i" path="res://Resources/Models/GameRig.glb" id="10_yoq75"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
+radius = 0.20703125
+height = 1.820043
 
 [sub_resource type="CompositorEffect" id="CompositorEffect_ja3f1"]
 resource_local_to_scene = false
@@ -28,38 +31,30 @@ metadata/_custom_type_script = "uid://c5jewnyvlca7j"
 [sub_resource type="Compositor" id="Compositor_xqcea"]
 compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_ja3f1")])
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_glx4g"]
-top_radius = 0.25
-bottom_radius = 0.0
-height = 0.5
+[sub_resource type="BoxMesh" id="BoxMesh_ksbbd"]
+size = Vector3(0.099609375, 0.068359375, 0.90283203)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a3k6x"]
-radius = 0.20703125
-height = 1.820043
-
-[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rpqav"]
-properties/0/path = NodePath("head/Camera3D:position")
-properties/0/spawn = true
-properties/0/replication_mode = 1
-properties/1/path = NodePath("head/Camera3D:rotation")
-properties/1/spawn = true
-properties/1/replication_mode = 1
-properties/2/path = NodePath(".:position")
-properties/2/spawn = true
-properties/2/replication_mode = 1
-properties/3/path = NodePath(".:rotation")
-properties/3/spawn = true
-properties/3/replication_mode = 1
-properties/4/path = NodePath("Nameplate:text")
-properties/4/spawn = true
-properties/4/replication_mode = 1
-properties/5/path = NodePath("head:rotation")
-properties/5/spawn = true
-properties/5/replication_mode = 1
-
-[node name="Player" type="CharacterBody3D" unique_id=1556551879 groups=["damageable"]]
+[node name="Player" type="CharacterBody3D" unique_id=1556551879 node_paths=PackedStringArray("player_camera", "nameplate", "hand_position", "aim", "hand_ray", "head", "game_rig", "spring_look_target", "skeleton_3d", "head_anchor") groups=["damageable"]]
 physics_interpolation_mode = 1
 script = ExtResource("1_rpqav")
+player_camera = NodePath("GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D")
+nameplate = NodePath("Nameplate")
+hand_position = NodePath("head/HandPosition")
+aim = NodePath("head/BodyLookAtTarget")
+hand_ray = NodePath("GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D/HandRay")
+head = NodePath("head")
+game_rig = NodePath("GameRig")
+spring_look_target = NodePath("spring_look_target")
+skeleton_3d = NodePath("GameRig/Armature/Skeleton3D")
+head_anchor = NodePath("head_anchor")
+
+[node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9088262, 0)
+shape = SubResource("CapsuleShape3D_a3k6x")
+
+[node name="Nameplate" type="Label3D" parent="." unique_id=92667696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3000002, 0)
+billboard = 2
 
 [node name="PlayerInput" type="Node" parent="." unique_id=1275576855]
 script = ExtResource("3_miouo")
@@ -87,105 +82,66 @@ offset_top = 21.0
 offset_right = 116.0
 offset_bottom = 44.0
 
-[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("spring_look_target")]
+[node name="PlayerAnimation" type="Node" parent="." unique_id=1302950637 node_paths=PackedStringArray("camera_target", "spring_look_target")]
 script = ExtResource("10_ksbbd")
-spring_look_target = NodePath("../head/spring_look_target")
+camera_target = NodePath("../head/BodyLookAtTarget")
+spring_look_target = NodePath("../spring_look_target")
 look_damping = 0.5
-look_stiffness = 10.0
 
-[node name="head" type="Node3D" parent="." unique_id=2876213]
+[node name="head_anchor" type="Marker3D" parent="." unique_id=513206035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
-top_level = true
 
-[node name="Camera3D" type="Camera3D" parent="head" unique_id=1252289651]
-physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.05992055)
-top_level = true
-compositor = SubResource("Compositor_xqcea")
-size = 0.1
-near = 0.15
-script = ExtResource("2_gntrk")
-vertical_offset = 0.13
-
-[node name="HandRay" type="RayCast3D" parent="head/Camera3D" unique_id=658409933]
-target_position = Vector3(0, 0, -2.5)
-
-[node name="Aim" type="Marker3D" parent="head/Camera3D" unique_id=1721263310]
-transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, 0, -0.109, -0.1)
-
-[node name="HandPosition" type="Marker3D" parent="head/Camera3D" unique_id=1000605865]
-transform = Transform3D(0.9947173, -1.0515672e-08, 0.10265051, 1.0328341e-08, 1.0000004, 2.3563897e-09, -0.10265046, -1.2837323e-09, 0.9947176, 0.1692349, -0.111900516, -0.20365746)
-
-[node name="CamDebugMesh" type="MeshInstance3D" parent="head/Camera3D" unique_id=1758285260]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, -0.19999999)
-visible = false
-mesh = SubResource("CylinderMesh_glx4g")
-
-[node name="spring_look_target" type="Marker3D" parent="head" unique_id=220963535]
+[node name="spring_look_target" type="Marker3D" parent="." unique_id=220963535]
+physics_interpolation_mode = 2
 transform = Transform3D(-0.99999994, 0, -8.742278e-08, 0, 1, 0, 8.742277e-08, 0, -1, -9.388094e-08, 1.3310966, -1.0738729)
 top_level = true
 
-[node name="CSGSphere3D" type="CSGSphere3D" parent="head/spring_look_target" unique_id=1288167605]
+[node name="CSGSphere3D" type="CSGSphere3D" parent="spring_look_target" unique_id=1288167605]
 visible = false
-radius = 0.10229304
+radius = 0.05
 
-[node name="camera_target" type="Marker3D" parent="head" unique_id=172899045]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+[node name="head" type="Node3D" parent="." unique_id=2876213]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+top_level = true
 
-[node name="CSGBox3D" type="CSGBox3D" parent="head/camera_target" unique_id=961975167]
-visible = false
-size = Vector3(0.0087890625, 1, 0.01953125)
+[node name="BodyLookAtTarget" type="Marker3D" parent="head" unique_id=1721263310]
+transform = Transform3D(-0.99998194, 0.0021600875, 0.0056117116, 0.0021331606, 0.9999862, -0.0048043965, -0.0056220028, -0.00479235, -0.99997276, -0.011223423, 0.009608793, -8.000054)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="head/camera_target" unique_id=1465181300]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
-visible = false
-size = Vector3(0.0087890625, 1, 0.01953125)
-
-[node name="head_pos_debug" type="CSGSphere3D" parent="head" unique_id=212349657]
-visible = false
-radius = 0.2
-
-[node name="BodyCollider" type="CollisionShape3D" parent="." unique_id=90899339]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9088262, 0)
-shape = SubResource("CapsuleShape3D_a3k6x")
-
-[node name="Nameplate" type="Label3D" parent="." unique_id=92667696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3000002, 0)
-billboard = 2
-
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1348284445]
-replication_config = SubResource("SceneReplicationConfig_rpqav")
+[node name="HandPosition" type="Marker3D" parent="head" unique_id=1000605865]
+transform = Transform3D(0.98428077, 1.21071935e-08, 0.17661005, -0.0015412024, 0.99996233, 0.008589362, -0.17660332, -0.008726534, 0.98424363, 0.31697348, -0.11280465, -0.16068113)
 
 [node name="GameRig" parent="." unique_id=1043088487 instance=ExtResource("10_yoq75")]
-physics_interpolation_mode = 1
+physics_interpolation_mode = 2
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+top_level = true
 
 [node name="Skeleton3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="0" unique_id=1193762081]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="SpineLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="1" unique_id=1119893921]
 influence = 0.209
-target_node = NodePath("../../../../head/spring_look_target")
+target_node = NodePath("../../../../head/BodyLookAtTarget")
 bone_name = "spine_01"
 bone = 1
 
 [node name="BodyLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="2" unique_id=417047300]
 influence = 0.348
-target_node = NodePath("../../../../head/spring_look_target")
+target_node = NodePath("../../../../head/BodyLookAtTarget")
 bone_name = "spine_03"
 bone = 3
 
 [node name="HeadLookAt" type="LookAtModifier3D" parent="GameRig/Armature/Skeleton3D" index="3" unique_id=880809480]
 influence = 0.442
-target_node = NodePath("../../../../head/spring_look_target")
+target_node = NodePath("../../../../head/BodyLookAtTarget")
 bone_name = "Head"
 bone = 15
 origin_offset = Vector3(0, 0.1, 0)
 
 [node name="UpperTwoBoneIK" type="TwoBoneIK3D" parent="GameRig/Armature/Skeleton3D" index="4" unique_id=785167070]
 setting_count = 2
-settings/0/target_node = NodePath("")
-settings/0/pole_node = NodePath("")
+settings/0/target_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test hand")
+settings/0/pole_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test pole")
 settings/0/root_bone_name = "upperarm_r"
 settings/0/root_bone = 11
 settings/0/middle_bone_name = "lowerarm_r"
@@ -195,8 +151,8 @@ settings/0/end_bone_name = "hand_r"
 settings/0/end_bone = 13
 settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
-settings/1/target_node = NodePath("")
-settings/1/pole_node = NodePath("")
+settings/1/target_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test hand")
+settings/1/pole_node = NodePath("../ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D/test pole")
 settings/1/root_bone_name = "upperarm_l"
 settings/1/root_bone = 7
 settings/1/middle_bone_name = "lowerarm_l"
@@ -228,7 +184,7 @@ settings/1/axes = 7
 settings/1/invert = 0
 settings/1/additive = false
 
-[node name="BoneTwistDisperser3D" type="BoneTwistDisperser3D" parent="GameRig/Armature/Skeleton3D" index="6" unique_id=823949036]
+[node name="HandsTwistDisperser3D" type="BoneTwistDisperser3D" parent="GameRig/Armature/Skeleton3D" index="6" unique_id=823949036]
 setting_count = 2
 settings/0/root_bone_name = "upperarm_r"
 settings/0/root_bone = 11
@@ -251,9 +207,45 @@ settings/1/disperse_mode = 1
 settings/1/weight_position = 0.15
 settings/1/joint_count = 3
 
+[node name="HeadBoneAttachment" type="BoneAttachment3D" parent="GameRig/Armature/Skeleton3D" index="7" unique_id=350612500]
+bone_name = "Head"
+bone_idx = 15
+
+[node name="CameraController" type="Node3D" parent="GameRig/Armature/Skeleton3D/HeadBoneAttachment" unique_id=562227415]
+physics_interpolation_mode = 2
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 1, 0.08152026, 0.12201607, 0.124944486)
+
+[node name="Camera3D" type="Camera3D" parent="GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController" unique_id=1252289651]
+physics_interpolation_mode = 2
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+compositor = SubResource("Compositor_xqcea")
+fov = 91.1
+size = 0.1
+near = 0.15
+
+[node name="HandRay" type="RayCast3D" parent="GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController/Camera3D" unique_id=658409933]
+target_position = Vector3(0, 0, -2.5)
+
+[node name="ShoulderBoneAttachment" type="BoneAttachment3D" parent="GameRig/Armature/Skeleton3D" index="8" unique_id=546385599]
+bone_name = "clavicle_r"
+bone_idx = 10
+
+[node name="ShoulderPivot" type="Node3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment" unique_id=214883527]
+transform = Transform3D(-0.11132094, -0.85052496, -0.5140185, 3.7252903e-09, 0.5172333, -0.8558445, 0.99378455, -0.095273405, -0.05757889, -0.08296725, 0.16087392, -0.009293757)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot" unique_id=2111995058]
+transform = Transform3D(1, 2.6077032e-08, -5.5522833e-08, 0, 1, -1.1874363e-07, -7.930794e-09, -1.5133992e-08, 0.99999934, 2.3841858e-07, 5.2154064e-08, 0.42797822)
+mesh = SubResource("BoxMesh_ksbbd")
+
+[node name="test hand" type="Marker3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D" unique_id=1760593373]
+transform = Transform3D(1.0000001, -3.7252903e-09, 4.2200554e-10, -3.7252903e-09, 1, 2.3283064e-10, 4.3655746e-11, -2.3283064e-10, 1, 4.4643939e-10, -0.042173184, -0.08701746)
+
+[node name="test pole" type="Marker3D" parent="GameRig/Armature/Skeleton3D/ShoulderBoneAttachment/ShoulderPivot/MeshInstance3D" unique_id=1242818406]
+transform = Transform3D(1.0000002, -7.450581e-09, 4.3655746e-10, -7.450581e-09, 1, 4.656613e-10, 4.3655746e-11, -4.656613e-10, 1, -0.31752393, 0.07625955, 0.13811909)
+
 [node name="lower_body_targets" type="Node3D" parent="GameRig/Armature" parent_id_path=PackedInt32Array(1043088487, 1982255167) index="1" unique_id=1655675091]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[connection signal="skeleton_updated" from="GameRig/Armature/Skeleton3D" to="head/Camera3D" method="_on_skeleton_3d_skeleton_updated"]
+[connection signal="skeleton_updated" from="GameRig/Armature/Skeleton3D" to="GameRig/Armature/Skeleton3D/HeadBoneAttachment/CameraController" method="_on_skeleton_3d_skeleton_updated"]
 
 [editable path="GameRig"]
